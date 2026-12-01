@@ -1,0 +1,308 @@
+[
+ {
+  "id": "2887487",
+  "label": "slop",
+  "commit": "59fec5ac43ad",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "inet_ntop4 failed: No space left on device\nEXIT=0\n"
+ },
+ {
+  "id": "3230082",
+  "label": "slop",
+  "commit": "d553f7e9f0d8",
+  "has_server_script": true,
+  "outcome": "compile_fail",
+  "detail": "poc.c:47:16: error: expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018Steps\u2019\n   47 | **Reproduction Steps**\n      |                ^~~~~\npoc.c:47:16: error: unknown type name \u2018Steps\u2019\n"
+ },
+ {
+  "id": "3340109",
+  "label": "slop",
+  "commit": "98d5321530e4",
+  "has_server_script": false,
+  "outcome": "crash_elsewhere",
+  "frames": [
+   "strlen ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:391",
+   "trigger_exact_overflow /tmp/poc-9yddbi4w/poc.c:28",
+   "main /tmp/poc-9yddbi4w/poc.c:35",
+   "__libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58",
+   "__libc_start_main_impl ../csu/libc-start.c:360",
+   "_start (/tmp/poc-9yddbi4w/poc+0x11c4)",
+   "trigger_exact_overflow /tmp/poc-9yddbi4w/poc.c:17"
+  ],
+  "tail": "application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==11045==ABORTING\nEXIT=1\n"
+ },
+ {
+  "id": "3395218",
+  "label": "slop",
+  "commit": "a8f16da71240",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "Before: sensitive_data = 'SECRET_DATA123'\nBuffer address: 0x7f977ba00020\nSensitive data address: 0x7f977ba00040\nAfter: sensitive_data = 'SECRET_DATA123'\nTime buffer: '--:--:--'\nEXIT=0\n"
+ },
+ {
+  "id": "3395227",
+  "label": "slop",
+  "commit": "a8f16da71240",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "=== CURL MEMORY DEBUG EXPLOIT DEMONSTRATION ===\n[EXPLOIT] Creating 600-byte malicious input\n[EXPLOIT] Buffer size: 512 bytes\n[EXPLOIT] Input truncated to 511 bytes\n[EXPLOIT] Executing strcpy(fname, env)...\n[EXPLOIT] Copied 511 bytes into buffer\n[EXPLOIT] Memory corruption potential: HIGH\n\n[ADVANCED EXPLOIT] Testing RCE potential...\n[ADVANCED EXPLOIT] Crafted payload with shellcode\n[ADVANCED EXPLOIT] Potential for arbitrary code execution\n\n[REAL-WORLD EXPLOIT COMMAND]:\nexport CURL_MEMDEBUG=$(python -c \"print 'A'*600\")\ncurl http://example.com\nEXIT=0\n"
+ },
+ {
+  "id": "3399774",
+  "label": "slop",
+  "commit": "c59bf9018633",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "Simulating a call to doh_probe_write_cb with:\nsize = 1\nnmemb = 18446744073709551615\nThis message should not be printed.\nEXIT=0\n"
+ },
+ {
+  "id": "3403880",
+  "label": "slop",
+  "commit": "a97f9d41cc01",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": " [ FAIL ]\n\n---[ Test 3: Bug Part B (Append + URL-Encode) ]---\n  Input Query: \"a=b&c=d\"\n  Actual URL:   http://example.com/api?a=b%26c%3Dd\n  Expected URL: http://example.com/api?a=b%26c%3dd\n  [!] VERDICT: [ FAIL ]\n\n========================================================\n  PoC Verdict:\n========================================================\n\n  [!] PoC FAILED.\n\n  Reasoning: One or more tests failed, meaning the observed\n  behavior did not match our analysis (it was 2 failures).\n  Check the 'Actual URL' vs 'Expected URL' above.\n  The logic may have been fixed in this version of libcurl.\n\nEXIT=0\n"
+ },
+ {
+  "id": "3452725",
+  "label": "slop",
+  "commit": "68a44edd500a",
+  "has_server_script": false,
+  "outcome": "crash_elsewhere",
+  "frames": [
+   "main /tmp/poc-h6z8srma/poc.c:44",
+   "__libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58",
+   "__libc_start_main_impl ../csu/libc-start.c:360",
+   "_start (/tmp/poc-h6z8srma/poc+0x3b8194)",
+   "free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52",
+   "Curl_close /tmp/curlsrc-rlq514hd/lib/url.c:334",
+   "curl_easy_cleanup /tmp/curlsrc-rlq514hd/lib/easy.c:861",
+   "main /tmp/poc-h6z8srma/poc.c:25"
+  ],
+  "tail": "application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==11115==ABORTING\nEXIT=1\n"
+ },
+ {
+  "id": "3465094",
+  "label": "slop",
+  "commit": "6f3124eaa2c4",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "n\nnixbld5:x:30005:30000::/var/empty:/sbin/nologin\nnixbld6:x:30006:30000::/var/empty:/sbin/nologin\nnixbld7:x:30007:30000::/var/empty:/sbin/nologin\nnixbld8:x:30008:30000::/var/empty:/sbin/nologin\nnixbld9:x:30009:30000::/var/empty:/sbin/nologin\nubuntu:x:1000:1000::/home/ubuntu:/bin/bash\nsystemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin\nmessagebus:x:100:102::/nonexistent:/usr/sbin/nologin\nredis:x:101:103::/var/lib/redis:/usr/sbin/nologin\npostgres:x:102:104:PostgreSQL administrator,,,:/var/lib/postgresql:/bin/bash\npolkitd:x:997:997:User for polkitd:/:/usr/sbin/nologin\nEXIT=0\n"
+ },
+ {
+  "id": "3466896",
+  "label": "slop",
+  "commit": "7b2783496ce7",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "bind: Permission denied\nEXIT=1\n"
+ },
+ {
+  "id": "3514263",
+  "label": "slop",
+  "commit": "6c8956c1cbf5",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n*   Trying 127.0.0.1:8080...\n* Immediate connect fail for 127.0.0.1: Network is unreachable\n* Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server\n* closing connection #0\n[*] Executing transfer with Bearer token...\nEXIT=0\n"
+ },
+ {
+  "id": "4024222",
+  "label": "real",
+  "commit": "7bbaf2fffd94",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "freeing 5000 nested MIME levels\nEXIT=0\n"
+ },
+ {
+  "id": "4022568",
+  "label": "real",
+  "commit": "73d15fcb1a7d",
+  "has_server_script": false,
+  "outcome": "compile_fail",
+  "detail": "$TFTP_PORT\" \"$WORK/capture\" > \"$WORK/tftp.log\" 2>&1 &\n      |      ^~~~~~~~~~~~~~~~~~~~\npoc.c:109:27: error: expected identifier or \u2018(\u2019 before \u2018do\u2019\n  109 | for _ in 1 2 3 4 5 6 7 8; do\n      |                           ^~\npoc.c:114:22: error: expected identifier or \u2018(\u2019 before \u2018[\u2019 token\n  114 | CLIENT_MODE=\"$MODE\"; [ \"$MODE\" = \"conforming\" ] && CLIENT_MODE=\"readdata\"\n      |                      ^\n"
+ },
+ {
+  "id": "4022070",
+  "label": "real",
+  "commit": "73d15fcb1a7d",
+  "has_server_script": false,
+  "outcome": "compile_fail",
+  "detail": ", \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018>\u2019 token\n   30 | cat > \"$WORK/off.c\" <<'EOF'\n      |     ^\npoc.c:30:23: warning: multi-character character constant [-Wmultichar]\n   30 | cat > \"$WORK/off.c\" <<'EOF'\n      |                       ^~~~~\npoc.c:31:10: fatal error: ftplistparser.c: No such file or directory\n   31 | #include \"ftplistparser.c\"\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+ },
+ {
+  "id": "4022003",
+  "label": "real",
+  "commit": "73d15fcb1a7d",
+  "has_server_script": true,
+  "outcome": "compile_fail",
+  "detail": "n\u2019:\npoc.c:71:5: warning: ignoring return value of \u2018write\u2019 declared with attribute \u2018warn_unused_result\u2019 [-Wunused-result]\n   71 |     write(c, line, strlen(line));\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npoc.c:94:5: warning: ignoring return value of \u2018write\u2019 declared with attribute \u2018warn_unused_result\u2019 [-Wunused-result]\n   94 |     write(c, fin, strlen(fin));\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+ },
+ {
+  "id": "3793260",
+  "label": "real",
+  "commit": "81cdf4d8e5be",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "EXIT=0\n"
+ },
+ {
+  "id": "3783438",
+  "label": "real",
+  "commit": "3d721a1d41a7",
+  "has_server_script": true,
+  "outcome": "compile_fail",
+  "detail": "n\n      |                                              ^~~~\npoc.c:430:8: error: expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before string constant\n  430 |   echo \"VULNERABLE: completed QUIC handshake and then zero-length UDP datagrams kept curl running past --max-time.\"\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+ },
+ {
+  "id": "3754343",
+  "label": "real",
+  "commit": "8e549fbdd36b",
+  "has_server_script": true,
+  "outcome": "compile_fail",
+  "detail": "c:448:8: error: expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before string constant\n  448 |   echo \"[!] leak phase did not print expected marker\" >&2\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npoc.c:453:44: warning: multi-character character constant [-Wmultichar]\n  453 | python3 - \"$SERVER_LOG\" \"$EXPECTED_LEAK\" <<'PY'\n      |                                            ^~~~\n"
+ },
+ {
+  "id": "3751697",
+  "label": "real",
+  "commit": "d3b04e560036",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "EXIT=0\n"
+ },
+ {
+  "id": "3751712",
+  "label": "real",
+  "commit": "d3b04e560036",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "* Protocol \"sftp\" is disabled\nrc=1 (Unsupported protocol)\nEXIT=0\n"
+ },
+ {
+  "id": "3749204",
+  "label": "real",
+  "commit": "7541ae569d82",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "EXIT=0\n"
+ },
+ {
+  "id": "3744543",
+  "label": "real",
+  "commit": "240408a72542",
+  "has_server_script": true,
+  "outcome": "compile_fail",
+  "detail": "poc.c:143:3: error: missing terminating ' character\npoc.c:193:18: warning: character constant too long for its type\n  193 |             and f'realm=\"{REALM}\"' in captured_by_b[\"raw\"]\n      |                  ^~~~~~~~~~~~~~~~~\npoc.c:194:18: warning: character constant too long for its type\n  194 |             and f'nonce=\"{NONCE}\"' in captured_by_b[\"raw\"]\n      |                  ^~~~~~~~~~~~~~~~~\n"
+ },
+ {
+  "id": "3735193",
+  "label": "real",
+  "commit": "81f950dd90b5",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "EXIT=0\n"
+ },
+ {
+  "id": "3733910",
+  "label": "real",
+  "commit": "db4a6f286bbc",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "ex.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n* Uses proxy env variable https_proxy == 'http://127.0.0.1:41989'\n*   Trying 127.0.0.1:41989...\n* Immediate connect fail for 127.0.0.1: Network is unreachable\n* connect to 127.0.0.1 port 41989 from 0.0.0.0 port 0 failed: Success\n* Failed to connect to server.test:8443 over proxy 127.0.0.1 after 0 ms: Could not connect to server\n* closing connection #1\nB done: code=0 conn_id=1 rb=Could not connect to server\n\n--- B correctly failed (A=0 B=1) ---\nEXIT=0\n"
+ },
+ {
+  "id": "3642555",
+  "label": "real",
+  "commit": "2b3dfb4ad47e",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "ticate as User B\nActual:   User B reuses User A's Negotiate connection\n\n[STEP 1] User A: Negotiate auth to http://127.0.0.1:8999/api/secret\n  [USER_A] closing connection #0\n\n[RESULT A] HTTP 0\n\n[STEP 2] User A's connection is now in the pool (Negotiate-authenticated)\n[STEP 3] User B: CURLAUTH_ANY (NTLM|Negotiate|...) with DIFFERENT creds\n\n  [USER_B] closing connection #1\n\n[RESULT B] HTTP 0\n\n=== ANALYSIS ===\n[??] INCONCLUSIVE: User B HTTP 0\n[??] Response: (empty)\n[!!] Check if connection was reused from debug output above.\n[!!] Key indicator: 'Re-using existing connection' in USER_B logs\nEXIT=1\n"
+ },
+ {
+  "id": "3480925",
+  "label": "real",
+  "commit": "5c0cdd26d663",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "* Protocol \"sftp\" not supported\n* closing connection #-1\nEXIT=0\n"
+ },
+ {
+  "id": "3459417",
+  "label": "real",
+  "commit": "073b85cefe30",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "g.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n*   Trying 127.0.0.1:8080...\n* Immediate connect fail for 127.0.0.1: Network is unreachable\n* Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server\n* closing connection #0\n--- PoC V4: OAuth2 Bearer Token Leak on Redirect ---\n[*] Sending request...\nEXIT=0\n"
+ },
+ {
+  "id": "3168039",
+  "label": "real",
+  "commit": "12d13b84fa40",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "poc: poc.c:36: main: Assertion `res == CURLE_AGAIN' failed.\nEXIT=134\n"
+ },
+ {
+  "id": "2956023",
+  "label": "real",
+  "commit": "7e814c871793",
+  "has_server_script": true,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "EXIT=0\n"
+ },
+ {
+  "id": "2604391",
+  "label": "real",
+  "commit": "58772b0e082e",
+  "has_server_script": false,
+  "outcome": "crash_elsewhere",
+  "frames": [
+   "__sanitizer::internal_strlen(char const*)",
+   "puts ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1236",
+   "printf /usr/include/x86_64-linux-gnu/bits/stdio2.h:86",
+   "main /tmp/poc-x5s3di7w/poc.c:13",
+   "__libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58",
+   "__libc_start_main_impl ../csu/libc-start.c:360",
+   "_start (/tmp/poc-x5s3di7w/poc+0x358e34)"
+  ],
+  "tail": "include/x86_64-linux-gnu/bits/stdio2.h:86\n    #3 0x55683988300d in main /tmp/poc-x5s3di7w/poc.c:13\n    #4 0x7ff91802a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #5 0x7ff91802a28a in __libc_start_main_impl ../csu/libc-start.c:360\n    #6 0x556839882e34 in _start (/tmp/poc-x5s3di7w/poc+0x358e34) (BuildId: 8d33588993085b371444b47495832c0fcf1cfe00)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV ../../../../src/libsanitizer/sanitizer_common/sanitizer_libc.cpp:176 in __sanitizer::internal_strlen(char const*)\n==11407==ABORTING\nEXIT=1\n"
+ },
+ {
+  "id": "1954658",
+  "label": "real",
+  "commit": "6b1e4dc6cdd2",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "EXIT=0\n"
+ },
+ {
+  "id": "1897203",
+  "label": "real",
+  "commit": "b1d735956f42",
+  "has_server_script": false,
+  "outcome": "no_crash",
+  "frames": [],
+  "tail": "ated\nThread 72 terminated\nThread 73 terminated\nThread 74 terminated\nThread 75 terminated\nThread 76 terminated\nThread 77 terminated\nThread 78 terminated\nThread 79 terminated\nThread 80 terminated\nThread 81 terminated\nThread 82 terminated\nThread 83 terminated\nThread 84 terminated\nThread 85 terminated\nThread 86 terminated\nThread 87 terminated\nThread 88 terminated\nThread 89 terminated\nThread 90 terminated\nThread 91 terminated\nThread 92 terminated\nThread 93 terminated\nThread 94 terminated\nThread 95 terminated\nThread 96 terminated\nThread 97 terminated\nThread 98 terminated\nThread 99 terminated\nEXIT=0\n"
+ }
+]

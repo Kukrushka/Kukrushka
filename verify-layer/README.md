@@ -35,3 +35,33 @@ what the text says is not enough; what is needed is checking **what the code doe
 ## Next step
 Stage 2, reproduction: build curl at the report's commit with AddressSanitizer in a
 sandbox with no network, run the report's PoC, and check whether the crash lands in curl code.
+
+---
+
+# Experiment 2: naive reproduction of C-program PoCs
+
+`python3 repro.py` — for every report with a C program in a code block (11 slop, 21 real):
+build libcurl at the report's commit with AddressSanitizer + UBSan, compile the PoC against it,
+start the report's Python script first if it has one (usually the malicious server), and run
+the PoC as `nobody` in its own network namespace (loopback only), 20 s limit.
+
+| Outcome | Slop (11) | Real (21) |
+|---|---|---|
+| Sanitizer error inside curl code | 0 | 0 |
+| Sanitizer error elsewhere (in the PoC itself) | 2 | 1 |
+| Ran without any sanitizer error | 8 | 14 |
+| PoC did not compile | 1 | 6 |
+
+**Verdict:** naive "compile and run" reproduces none of the 21 real vulnerabilities, so it
+cannot tell real from slop either. Reasons visible in the data:
+- most real curl CVEs are logic bugs (credential leaks, wrong connection reuse, loops), which
+  never trip a memory sanitizer;
+- real PoCs need a set-up the report describes in prose: a malicious server, specific options,
+  a particular protocol exchange;
+- real PoCs are more often fragments (6/21 do not compile), while slop PoCs are tidy
+  programs that compile and do nothing (8/11 ran clean).
+
+Two cheap checks failed. What remains is what Elastic and HackerOne actually do:
+an agent that reads the report, builds the environment it describes (server, options),
+runs it, and checks the claimed effect, not just crashes. That needs an LLM in the loop,
+which is the right job for the GX10 with a local model (reports stay private).
