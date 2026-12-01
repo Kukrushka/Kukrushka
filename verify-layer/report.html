@@ -1,0 +1,152 @@
+<title>Слой проверки</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research brief and experiment write-up for one reader
+   IDEA a central-bank bulletin: finding first, ruled tables, one sober colour
+   PICTURE paired bars "slop vs real" per signal, the experiment's result at a glance
+   COLOUR white ground, ink #14161a, deep teal #0b5d63 for real reports, muted red for slop
+   TYPE Libre Caslon Text for titles + Inter for text and figures
+   LAYOUT laptop: title and verdict across the top, chart 2/3 + figures column 1/3; phone: title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6166,#9aa7a8);--rule:light-dark(#d9dcdf,#25333a);--teal:light-dark(#0b5d63,#4fb3ba);--red:light-dark(#b23a2e,#e07a6d);--tint:light-dark(#f3f6f6,#132024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--teal)}
+.lede{font-size:18px;margin-top:16px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sig{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.sig .lab{font-size:15px}
+.sig .lab small{display:block;color:var(--mute);font-size:13px}
+.bar{height:14px;border-radius:2px}
+.val{font-variant-numeric:tabular-nums;text-align:right;font-size:15px;white-space:nowrap}
+.figs{border-top:2px solid var(--ink)}
+.fig1{padding:14px 0;border-bottom:1px solid var(--rule)}
+.fig1 b{display:block;font:400 clamp(30px,3.4vw,40px)/1 "Libre Caslon Text",serif;color:var(--teal)}
+.fig1 span{font-size:14px;color:var(--mute)}
+.verdict{background:var(--tint);border-left:4px solid var(--teal);padding:16px 20px;margin-top:24px;max-width:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.src{font-size:13px;color:var(--mute)}
+ol,ul{padding-left:20px;margin:0 0 12px}
+li{margin-bottom:6px;max-width:68ch}
+.thr{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.thr .h{color:var(--mute);font-size:13px}
+.cell{display:flex;align-items:center;gap:8px}
+.cell .bar{flex:0 0 auto}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sig{grid-template-columns:minmax(0,1fr) 3.4em}.sig .lab{grid-column:1/-1}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mute);flex:0 0 40%}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Слой проверки: спрос есть, первая проверка не прошла</h1>
+<p class="lede">Проверять отчёты, а не писать их, — реальная и растущая проблема. Но проверка по одному тексту отчёта отличает ИИ-мусор от настоящих уязвимостей лишь чуть лучше монетки. Нужен следующий шаг: запускать то, что заявлено в отчёте.</p>
+<div class="top">
+ <div>
+  <h3>Эксперимент 1: 152 отчёта в curl, 2023–2026</h3>
+  <div class="legend"><span><i class="sw" style="background:var(--red)"></i>ИИ-мусор, 49</span><span><i class="sw" style="background:var(--teal)"></i>подтверждённые CVE, 103</span></div>
+  <div id="sigs"></div>
+  <p class="src">Каждый отчёт сверялся с кодом curl на дату его отправки. Использован только исходный текст отчёта, без ИИ, результат полностью воспроизводим.</p>
+ </div>
+ <div class="figs">
+  <div class="fig1"><b>0,60</b><span>AUC общей оценки. 0,5 — монетка, 1,0 — идеально</span></div>
+  <div class="fig1"><b>24% / 9%</b><span>при пороге ≥4: найдено мусора / ложных тревог на настоящих</span></div>
+  <div class="fig1"><b>+76%</b><span>рост отчётов на HackerOne за год, март 2026</span></div>
+  <div class="fig1"><b>$2</b><span>цена проверки одного отчёта во внутренней системе Elastic, 85% качества человека</span></div>
+ </div>
+</div>
+<p class="verdict"><b>Вывод.</b> Заранее записанное условие было таким: не меньше 7 из 10 верных ответов и ни одной пропущенной настоящей уязвимости. Проверка по тексту его не выполнила. Почти весь мусор ссылается на <i>настоящий</i> код curl, а ошибается в рассуждениях о нём. Направление не закрыто: следующий шаг проверяет, что код <i>делает</i>, а не что о нём написано.</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+ <div>
+  <h2>Проблема большая и растёт</h2>
+  <ul>
+   <li><b>curl:</b> доля подтверждённых уязвимостей среди отчётов упала с более чем 15% до менее чем 5% в 2025 году. Bug bounty закрыт 31 января 2026.</li>
+   <li>В апреле 2026 curl снова на HackerOne, подтверждённых опять 15–16%, но отчётов <b>вдвое больше</b>, а команда — 7 человек. Проблема сместилась с мусора на объём.</li>
+   <li><b>Turso</b> закрыл bounty на $1,000. У <b>Ghostty</b> плохих вкладов стало в 10 раз больше. <b>tldraw</b> автоматически закрывает внешние PR.</li>
+   <li><b>GitHub</b> назвал это главным фокусом 2026 года и выпустил ограничения на PR. Научная статья июля 2026: «AI Slop is DDoSing Open Source».</li>
+  </ul>
+  <p class="src">Источники: <a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">daniel.haxx.se</a>, <a href="https://xhack.io/blog/why-curl-bug-bounty-ended">xhack.io</a>, <a href="https://turso.tech/blog/the-wonders-of-ai">turso.tech</a>, <a href="https://openresource.dev/articles/ai-slop-contribution-policy/">openresource.dev</a>, <a href="https://github.com/orgs/community/discussions/197319">GitHub</a>, <a href="https://arxiv.org/html/2607.04003v1">arXiv 2607.04003</a>, <a href="https://www.splunk.com/en_us/blog/artificial-intelligence/ai-scales-bug-bounty-reports-product-knowledge-scales-triage.html">Splunk</a>.</p>
+ </div>
+ <div>
+  <h2>Кто уже решает</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Кто</th><th>Что делает</th><th>Чего нет</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Кто"><a href="https://www.hackerone.com/platform/triage">HackerOne Hai</a></td><td data-l="Что">ИИ и аналитики воспроизводят отчёты</td><td data-l="Чего нет">Только для клиентов, дорого</td></tr>
+    <tr><td data-l="Кто"><a href="https://www.elastic.co/security-labs/blog/ai-vulnerability-triage-bug-bounty-hackerone">Elastic</a></td><td data-l="Что">$2 за отчёт, песочница без интернета</td><td data-l="Чего нет">Внутренний, не продаётся</td></tr>
+    <tr><td data-l="Кто">Splunk</td><td data-l="Что">Два независимых ИИ-проверяющих</td><td data-l="Чего нет">Внутренний</td></tr>
+    <tr><td data-l="Кто">CodeRabbit, Cubic</td><td data-l="Что">Ревью и сортировка PR</td><td data-l="Чего нет">Баги не воспроизводят</td></tr>
+    <tr><td data-l="Кто">GitHub</td><td data-l="Что">Лимиты на PR, оценка текста моделью</td><td data-l="Чего нет">Не проверяет факты</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:14px"><b>Свободное место:</b> «CI для баг-отчётов» у открытых проектов и небольших компаний. Как сказано в одном из источников, PR проверяет CI, а отчёт и issue не проверяет никто, кроме человека. Плюс локальная модель: неопубликованная уязвимость не должна уходить в чужое облако.</p>
+ </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+ <div>
+  <h2>Где отчёт попадает под подозрение</h2>
+  <p>Доля отчётов, которые оценка помечает при разных порогах. Цель — много красного при почти нулевом бирюзовом. Этого нет ни на одном пороге.</p>
+  <div class="thr" id="thr"></div>
+ </div>
+ <div>
+  <h2>Что показали данные</h2>
+  <ul>
+   <li><b>Мусор редко выдумывает код.</b> Он указывает на настоящий <code>strcpy</code> в настоящем файле и неверно выводит из этого переполнение буфера.</li>
+   <li><b>Самый сильный сигнал — стек сбоя.</b> В настоящих отчётах кадры совпадают с кодом curl (9 из 9, 10 из 10, 45 из 48). В мусорных «сбой» оказывается в собственном файле автора, например <code>cookie_vulnerability_hunter.c</code>. Выборка пока маленькая.</li>
+   <li><b>Ссылки на строки GitHub:</b> у настоящих рабочие 32 из 32, у мусора 1 из 3.</li>
+   <li><b>Шум в оценке:</b> в 2025 году curl переименовал функции <code>Curl_dyn_*</code>, и честные авторы со старыми именами выглядят подозрительно.</li>
+  </ul>
+  <p class="src">Ограничения: один проект, разметка от команды curl, тексты отчётов могли редактироваться после подачи.</p>
+ </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule);background:var(--tint)"><div class="wrap two">
+ <div>
+  <h2>Следующий шаг: воспроизведение</h2>
+  <ol>
+   <li>Собрать curl на коммите, актуальном на дату отчёта, с AddressSanitizer, в песочнице без сети.</li>
+   <li>Достать из отчёта PoC и запустить его.</li>
+   <li>Проверить, что сбой реален и происходит в коде curl, а не в коде автора.</li>
+   <li>Добавить вторую независимую проверку рассуждений локальной моделью.</li>
+  </ol>
+  <p>Тот же набор из 152 отчётов и то же условие остановки. Плюс замер: у какой доли настоящих отчётов вообще есть запускаемый PoC.</p>
+ </div>
+ <div>
+  <h2>Как повторить</h2>
+  <p>Код и данные лежат в <code>/home/user/verify-layer</code>: <code>grounding.py</code>, <code>evaluate.py</code>, <code>README.md</code>, папки <code>data</code> и <code>results</code>.</p>
+  <p class="src">Облачная среда временная. Чтобы ничего не потерять, файлы нужно сохранить в репозиторий.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Составлено 1 декабря 2026. Данные: публичная подборка мусорных отчётов curl (gist bagder), список CVE curl.se, открытые отчёты HackerOne.</div></footer>
+
+<script>{
+const sigs=[
+ {l:"Названные файлы существуют",s:"чем выше, тем правдоподобнее",slop:42,real:69},
+ {l:"Ссылки на строки GitHub рабочие",s:"мусор 1 из 3, настоящие 32 из 32",slop:33,real:100},
+ {l:"Названные функции не найдены в коде",s:"чем ниже, тем правдоподобнее",slop:21,real:8},
+ {l:"Есть вывод санитайзера (ASan)",s:"мусор подделывает его так же часто",slop:20,real:10}];
+document.getElementById('sigs').innerHTML=sigs.map(x=>`<div class="sig"><div class="lab">${x.l}<small>${x.s}</small></div>
+ <div class="bar" style="background:var(--red);width:${x.slop}%"></div><div class="val">${x.slop}%</div>
+ <div class="lab"></div><div class="bar" style="background:var(--teal);width:${x.real}%"></div><div class="val">${x.real}%</div></div>`).join('');
+const t=[[1,61,50],[2,49,28],[3,33,14],[4,24,9],[5,16,8],[6,10,6]];
+document.getElementById('thr').innerHTML='<div class="h">Порог</div><div class="h">Мусор помечен</div><div class="h">Настоящие помечены</div>'+
+ t.map(([k,a,b])=>`<div class="val" style="text-align:left">≥${k}</div><div class="cell"><div class="bar" style="background:var(--red);width:${a*0.8}%"></div>${a}%</div><div class="cell"><div class="bar" style="background:var(--teal);width:${b*0.8}%"></div>${b}%</div>`).join('');
+}</script>
