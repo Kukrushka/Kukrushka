@@ -1,7 +1,7 @@
 {
  "schema": "system_state/2",
- "version": 2,
- "updated": "2026-12-02T13:18:11",
+ "version": 3,
+ "updated": "2026-12-02T13:20:20",
  "updated_by": "claude_cloud_session, по поручению пользователя",
  "note": "Кэш журнала system/events.jsonl: содержимое = state_after последнего события, которое его несёт. Вручную не править: check_state.py сочтёт это STATE_MISMATCH. Менять через statelog.Store.append.",
  "active": {
@@ -71,7 +71,8 @@
    "note": "копии на другом носителе нет; восстановление проверено только в облаке"
   },
   "restore_tested": {
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "cloud_procedure_check": "e-000013 (облако, не GX10)"
   }
  },
  "evidence_levels": {
@@ -110,7 +111,7 @@
   "model_calls_per_day": 8000,
   "consecutive_errors_stop": 5
  },
- "last_completed_step": "заключительная облачная проверка перед GX10",
+ "last_completed_step": "облачные проверки системного слоя (e-000013, e-000014)",
  "next_step": {
   "what": "резервная копия на другом носителе и проверка восстановления; затем пользователи, папки, файрвол на GX10; затем снимок stage=smoke и smoke через system/guard.py",
   "needs": "доступ к GX10 и разрешение человека на каждый шаг (SYSTEM_PLAN.md, раздел 9)",
@@ -131,6 +132,6 @@
   "claim": "claim_status: VERIFIED/REFUTED/HYPOTHESIS/UNKNOWN/BLOCKED/FAILED/INFO",
   "evidence": "evidence_level: RECORDED < CODE_CHECKED < INDEPENDENTLY_RECHECKED < CONFIRMED_ON_GX10"
  },
- "based_on_event": "e-000012",
- "events_head": "4c883f55f554db85"
+ "based_on_event": "e-000016",
+ "events_head": "a9a1051a0c418db8"
 }
