@@ -1,0 +1,21 @@
+# Copy to config.toml and edit. On the GX10, point base_url at the local server:
+#   Ollama: http://127.0.0.1:11434/v1      vLLM: http://127.0.0.1:8000/v1
+seed = 0
+max_chain = 3          # longest combination of base tools to try
+alpha = 0.05           # significance for the paired McNemar test
+idle_sleep_s = 3600    # wait when every candidate has been tried for this catalog version
+ledger = "data/ledger.jsonl"
+# ntfy_url = "https://ntfy.sh/<your-private-topic>"   # push to the phone (ntfy app); keep the topic secret
+
+[model]                # the model that applies tools to benchmark items
+base_url = "http://127.0.0.1:11434/v1"
+name = "qwen3:30b-a3b"         # example; pick from what the GX10 runs well
+# api_key_env = "OPENAI_API_KEY"  # only for cloud endpoints; the key stays in the environment
+
+# [judge_model]        # optional stronger model that writes tool proposals
+# base_url = "http://127.0.0.1:8000/v1"
+# name = "..."
+
+[bench]
+curl_data_dir = "../verify-layer/data"   # labels.json + reports/*.json
+n_items = 60           # items per comparison; all 152 gives more power but costs more

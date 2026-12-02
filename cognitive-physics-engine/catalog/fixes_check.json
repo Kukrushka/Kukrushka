@@ -1,0 +1,178 @@
+{
+ "BASELINE SHIFT": {
+  "kind": "composite",
+  "steps": [
+   "SCALE",
+   "EQUILIBRIUM"
+  ],
+  "problems": []
+ },
+ "SLOW-BURN FAILURE": {
+  "kind": "composite",
+  "steps": [
+   "FRICTION",
+   "EROSION"
+  ],
+  "problems": []
+ },
+ "PERISCOPE": {
+  "kind": "composite",
+  "steps": [
+   "MIRROR",
+   "LENS"
+  ],
+  "problems": []
+ },
+ "PRISM": {
+  "kind": "composite",
+  "steps": [
+   "REFRACTION",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "HEAT DEATH": {
+  "kind": "composite",
+  "steps": [
+   "ENTROPY",
+   "EROSION"
+  ],
+  "problems": []
+ },
+ "HOLOGRAM": {
+  "kind": "explanation",
+  "steps": [
+   "PROJECTION",
+   "REFRACTION"
+  ],
+  "problems": []
+ },
+ "WEAR FLOOR": {
+  "kind": "pipeline",
+  "steps": [
+   "EROSION",
+   "PROJECTION",
+   "OMEGA",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "GRAVITATIONAL LENS": {
+  "kind": "composite",
+  "steps": [
+   "LENS",
+   "GRAVITY"
+  ],
+  "problems": []
+ },
+ "DOMINANCE ABLATION": {
+  "kind": "composite",
+  "steps": [
+   "GRAVITY",
+   "FILTER"
+  ],
+  "problems": []
+ },
+ "TUNED FILTER": {
+  "kind": "composite",
+  "steps": [
+   "RESONANCE",
+   "FILTER"
+  ],
+  "problems": []
+ },
+ "SMART CONTRACT AUDITOR": {
+  "kind": "pipeline",
+  "steps": [
+   "MIRROR",
+   "PRESSURE",
+   "VALVE",
+   "EQUILIBRIUM",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "TIME MACHINE": {
+  "kind": "pipeline",
+  "steps": [
+   "EROSION",
+   "ENTROPY",
+   "SCALE",
+   "EQUILIBRIUM",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "INSIGHT PRISM": {
+  "kind": "pipeline",
+  "steps": [
+   "REFRACTION",
+   "PROJECTION",
+   "INTERFERENCE",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "DECISION BALANCE": {
+  "kind": "pipeline",
+  "steps": [
+   "CALIBRATION",
+   "TENSION",
+   "FLIP",
+   "EQUILIBRIUM",
+   "CATALYST"
+  ],
+  "problems": []
+ },
+ "LEVERAGE FINDER": {
+  "kind": "pipeline",
+  "steps": [
+   "GRAVITY",
+   "VALVE",
+   "CATALYST",
+   "CALIBRATION"
+  ],
+  "problems": []
+ },
+ "PROOF FORGE": {
+  "kind": "pipeline",
+  "steps": [
+   "PROJECTION",
+   "SCALE",
+   "OMEGA",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "CONSERVATION AUDIT": {
+  "kind": "battery",
+  "steps": [
+   "SYMMETRY BREAK",
+   "PRECISION FRACTURE",
+   "SLOW LEAK",
+   "VALUE EXTRACTION",
+   "INVARIANT FUZZ"
+  ],
+  "problems": []
+ },
+ "LEAK-TO-BOUND": {
+  "kind": "pipeline",
+  "steps": [
+   "SLOW LEAK",
+   "SCALE",
+   "OMEGA",
+   "PARADOX"
+  ],
+  "problems": []
+ },
+ "CLAIM ROBUSTNESS": {
+  "kind": "battery",
+  "steps": [
+   "TRUE ZERO",
+   "PRECISION FRACTURE",
+   "STRESS FRACTURE",
+   "FALSIFIER"
+  ],
+  "problems": []
+ }
+}

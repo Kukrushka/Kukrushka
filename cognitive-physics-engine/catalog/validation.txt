@@ -1,0 +1,50 @@
+
+== composites: type check agrees with auditor on 34/37
+  [both      ] BASELINE SHIFT: J: CALIBRATION -> EQUILIBRIUM does not connect
+  [both      ] SLOW-BURN FAILURE: J: EROSION -> FRICTION does not connect (reverse order connects)
+  [audit only] PERISCOPE: -
+  [both      ] PRISM: J: REFRACTION -> FILTER does not connect
+  [audit only] HEAT DEATH: -
+  [both      ] HOLOGRAM: T: no test is stated
+  [both      ] WEAR FLOOR: J: EROSION -> OMEGA does not connect
+  [both      ] GRAVITATIONAL LENS: J: GRAVITY -> LENS does not connect
+  [audit only] TUNED FILTER: -
+
+== pipelines: type check agrees with auditor on 12/15
+  [both      ] SMART CONTRACT AUDITOR: T: ends with EQUILIBRIUM (['EQUILIBRIUM_STATE']), no check and no stop condition
+  [types only] PROOF FORGE: J: FRICTION -> PARADOX does not connect
+  [both      ] TIME MACHINE: T: ends with EQUILIBRIUM (['EQUILIBRIUM_STATE']), no check and no stop condition
+  [both      ] INSIGHT PRISM: T: ends with FILTER (['FILTERED_DATA']), no check and no stop condition
+  [audit only] DECISION BALANCE: -
+  [both      ] LEVERAGE FINDER: T: ends with INDUCTION (['TRIGGER']), no check and no stop condition
+  [types only] CONSERVATION AUDIT: J: CONSERVATION -> SYMMETRY BREAK does not connect; J: SYMMETRY BREAK -> PRECISION FRACTURE does not connect; J: PRECISION FRACTURE -> SLOW LEAK does not connect; J: SLOW LEAK -> VALUE EXTRACTION does not connect; T: ends with VALUE EXTRACTION (['THREAT_LIST']), no check and no stop condition
+
+== proposed
+  HYPOTHESIS -> PREDICTION -> TEST: OK
+  MODEL DRIFT AUDIT: OK
+  DISCOVERY LADDER: OK
+  LEAK-TO-BOUND: J: CONSERVATION -> SLOW LEAK does not connect
+  INTERVENTION AUDIT: OK
+  CLAIM ROBUSTNESS: J: TRUE ZERO -> PRECISION FRACTURE does not connect; J: PRECISION FRACTURE -> STRESS FRACTURE does not connect
+
+== search space {'base_tools_excluding_EVIDENCE': 24, 'unordered_pairs_total': 276, 'unordered_pairs_used': 37, 'ordered_untried_pairs_that_connect_and_end_in_a_check': 24}
+== fixes re-checked
+  OK  BASELINE SHIFT [composite] SCALE -> EQUILIBRIUM
+  OK  SLOW-BURN FAILURE [composite] FRICTION -> EROSION
+  OK  PERISCOPE [composite] MIRROR -> LENS
+  OK  PRISM [composite] REFRACTION -> PARADOX
+  OK  HEAT DEATH [composite] ENTROPY -> EROSION
+  OK  HOLOGRAM [explanation] PROJECTION -> REFRACTION
+  OK  WEAR FLOOR [pipeline] EROSION -> PROJECTION -> OMEGA -> PARADOX
+  OK  GRAVITATIONAL LENS [composite] LENS -> GRAVITY
+  OK  DOMINANCE ABLATION [composite] GRAVITY -> FILTER
+  OK  TUNED FILTER [composite] RESONANCE -> FILTER
+  OK  SMART CONTRACT AUDITOR [pipeline] MIRROR -> PRESSURE -> VALVE -> EQUILIBRIUM -> PARADOX
+  OK  TIME MACHINE [pipeline] EROSION -> ENTROPY -> SCALE -> EQUILIBRIUM -> PARADOX
+  OK  INSIGHT PRISM [pipeline] REFRACTION -> PROJECTION -> INTERFERENCE -> PARADOX
+  OK  DECISION BALANCE [pipeline] CALIBRATION -> TENSION -> FLIP -> EQUILIBRIUM -> CATALYST
+  OK  LEVERAGE FINDER [pipeline] GRAVITY -> VALVE -> CATALYST -> CALIBRATION
+  OK  PROOF FORGE [pipeline] PROJECTION -> SCALE -> OMEGA -> PARADOX
+  OK  CONSERVATION AUDIT [battery] SYMMETRY BREAK -> PRECISION FRACTURE -> SLOW LEAK -> VALUE EXTRACTION -> INVARIANT FUZZ
+  OK  LEAK-TO-BOUND [pipeline] SLOW LEAK -> SCALE -> OMEGA -> PARADOX
+  OK  CLAIM ROBUSTNESS [battery] TRUE ZERO -> PRECISION FRACTURE -> STRESS FRACTURE -> FALSIFIER

@@ -1,0 +1,331 @@
+{
+ "composites": [
+  {
+   "name": "ADVERSARIAL FUZZING",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "PRECISION FRACTURE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "BASELINE SHIFT",
+   "audit_flag": true,
+   "type_problems": [
+    "J: CALIBRATION -> EQUILIBRIUM does not connect"
+   ]
+  },
+  {
+   "name": "CONSTRAINT FLOW MAP",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "SIGNAL EXTRACTION",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "CASCADE IGNITION",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "CROSS-DOMAIN SUPERPOSITION",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "SLOW-BURN FAILURE",
+   "audit_flag": true,
+   "type_problems": [
+    "J: EROSION -> FRICTION does not connect (reverse order connects)"
+   ]
+  },
+  {
+   "name": "PERISCOPE",
+   "audit_flag": true,
+   "type_problems": []
+  },
+  {
+   "name": "PRISM",
+   "audit_flag": true,
+   "type_problems": [
+    "J: REFRACTION -> FILTER does not connect"
+   ]
+  },
+  {
+   "name": "SHADOW TEST",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "STRESS FRACTURE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "FATIGUE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "BOTTLENECK MAP",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "TUG-OF-WAR",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "GOVERNOR",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "KEYSTONE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "HEAT DEATH",
+   "audit_flag": true,
+   "type_problems": []
+  },
+  {
+   "name": "COUNTERWEIGHT",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "TRUE ZERO",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "FALSIFIER",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "SAFETY VALVE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "ORBIT",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "CRYSTAL SEED",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "HOLOGRAM",
+   "audit_flag": true,
+   "type_problems": [
+    "T: no test is stated"
+   ]
+  },
+  {
+   "name": "MICROSCOPE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "MIRAGE DETECTOR",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "MINIATURE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "DEADLOCK",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "WEAR FLOOR",
+   "audit_flag": true,
+   "type_problems": [
+    "J: EROSION -> OMEGA does not connect"
+   ]
+  },
+  {
+   "name": "GRAVITATIONAL LENS",
+   "audit_flag": true,
+   "type_problems": [
+    "J: GRAVITY -> LENS does not connect"
+   ]
+  },
+  {
+   "name": "TUNED FILTER",
+   "audit_flag": true,
+   "type_problems": []
+  },
+  {
+   "name": "SHOCK TEST",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "INVARIANT FUZZ",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "VALUE EXTRACTION",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "SLOW LEAK",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "SYMMETRY BREAK",
+   "audit_flag": false,
+   "type_problems": []
+  }
+ ],
+ "pipelines": [
+  {
+   "name": "RED TEAM ENGINE",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "SMART CONTRACT AUDITOR",
+   "audit_flag": true,
+   "type_problems": [
+    "T: ends with EQUILIBRIUM (['EQUILIBRIUM_STATE']), no check and no stop condition"
+   ]
+  },
+  {
+   "name": "GROWTH REACTOR",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "PROOF FORGE",
+   "audit_flag": false,
+   "type_problems": [
+    "J: FRICTION -> PARADOX does not connect"
+   ]
+  },
+  {
+   "name": "METRIC TRUTH SERUM",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "TIME MACHINE",
+   "audit_flag": true,
+   "type_problems": [
+    "T: ends with EQUILIBRIUM (['EQUILIBRIUM_STATE']), no check and no stop condition"
+   ]
+  },
+  {
+   "name": "INSIGHT PRISM",
+   "audit_flag": true,
+   "type_problems": [
+    "T: ends with FILTER (['FILTERED_DATA']), no check and no stop condition"
+   ]
+  },
+  {
+   "name": "DECISION BALANCE",
+   "audit_flag": true,
+   "type_problems": []
+  },
+  {
+   "name": "PERFORMANCE SURGEON",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "RESILIENCE LAB",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "LEVERAGE FINDER",
+   "audit_flag": true,
+   "type_problems": [
+    "T: ends with INDUCTION (['TRIGGER']), no check and no stop condition"
+   ]
+  },
+  {
+   "name": "SIGNAL HUNTER",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "HYPOTHESIS GAUNTLET",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "TEAM HEALTH SCAN",
+   "audit_flag": false,
+   "type_problems": []
+  },
+  {
+   "name": "CONSERVATION AUDIT",
+   "audit_flag": false,
+   "type_problems": [
+    "J: CONSERVATION -> SYMMETRY BREAK does not connect",
+    "J: SYMMETRY BREAK -> PRECISION FRACTURE does not connect",
+    "J: PRECISION FRACTURE -> SLOW LEAK does not connect",
+    "J: SLOW LEAK -> VALUE EXTRACTION does not connect",
+    "T: ends with VALUE EXTRACTION (['THREAT_LIST']), no check and no stop condition"
+   ]
+  }
+ ],
+ "proposed": [
+  {
+   "name": "HYPOTHESIS -> PREDICTION -> TEST",
+   "type_problems": []
+  },
+  {
+   "name": "MODEL DRIFT AUDIT",
+   "type_problems": []
+  },
+  {
+   "name": "DISCOVERY LADDER",
+   "type_problems": []
+  },
+  {
+   "name": "LEAK-TO-BOUND",
+   "type_problems": [
+    "J: CONSERVATION -> SLOW LEAK does not connect"
+   ]
+  },
+  {
+   "name": "INTERVENTION AUDIT",
+   "type_problems": []
+  },
+  {
+   "name": "CLAIM ROBUSTNESS",
+   "type_problems": [
+    "J: TRUE ZERO -> PRECISION FRACTURE does not connect",
+    "J: PRECISION FRACTURE -> STRESS FRACTURE does not connect"
+   ]
+  }
+ ],
+ "search_space": {
+  "base_tools_excluding_EVIDENCE": 24,
+  "unordered_pairs_total": 276,
+  "unordered_pairs_used": 37,
+  "ordered_untried_pairs_that_connect_and_end_in_a_check": 24
+ }
+}

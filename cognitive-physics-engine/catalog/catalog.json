@@ -1,0 +1,1714 @@
+{
+ "types": {
+  "CLAIM": "a statement or hypothesis in one sentence",
+  "SYSTEM": "a description or model of the system under study",
+  "DATA": "observations or measurements",
+  "METRIC": "an indicator that is supposed to track an outcome",
+  "PARAM": "a parameter chosen to be changed",
+  "ALT_CLAIM": "the inverted claim",
+  "DISCRIMINATING_TEST": "an observation that separates claim from alternative",
+  "FALSIFIER": "a concrete check or input that would refute the claim",
+  "BOUND": "a lower/upper bound with its derivation",
+  "EVIDENCE_RECORD": "claim, prediction, method, data, verdict",
+  "THREAT_LIST": "targets, threats or weak points seen from another side",
+  "SCALE_VIEWS": "the same phenomenon described at several scales",
+  "ANALOGY_MAP": "an idea translated into another domain",
+  "PREDICTION": "a quantitative or yes/no forecast with conditions",
+  "SIMPLE_MODEL": "a reduced representation plus what it drops",
+  "FILTERED_DATA": "data or candidates kept by an explicit rule",
+  "THRESHOLD": "a measured failure threshold or 'held at load X'",
+  "LOSS_MAP": "where time, energy, money or throughput is lost",
+  "FORCE_MAP": "opposing forces, interests or requirements",
+  "LOOP": "a reinforcing feedback loop with a measurable signal",
+  "LIMITER": "a damping mechanism and its impulse test",
+  "DEGRADATION_FORECAST": "slow-decay mechanism with horizon and forecast",
+  "RELIABILITY": "bias, baseline, error and interval of a measurement",
+  "CONTROL_POINTS": "where a flow can be stopped, limited or changed",
+  "EQUILIBRIUM_STATE": "predicted resting state of the system",
+  "SCALE_CURVE": "behaviour as a function of size (1x, 10x, 100x ...)",
+  "INTERACTION_RESULT": "A alone, B alone, A+B compared",
+  "DOMINANT_FACTOR": "the factor the behaviour gravitates to",
+  "NOISE_ESTIMATE": "a chosen disorder measure and its sources",
+  "INTERVENTION": "a minimal action plus its control comparison",
+  "TRIGGER": "an initial impulse expected to start a named cycle",
+  "INVARIANT": "a quantity or property that must be conserved",
+  "CONSTRAINTS": "requirements written as formal constraints"
+ },
+ "testable": [
+  "BOUND",
+  "DISCRIMINATING_TEST",
+  "EVIDENCE_RECORD",
+  "FALSIFIER",
+  "INTERACTION_RESULT",
+  "INTERVENTION",
+  "LIMITER",
+  "PREDICTION",
+  "RELIABILITY",
+  "SCALE_CURVE",
+  "THRESHOLD"
+ ],
+ "tools": {
+  "FLIP": {
+   "kind": "base",
+   "name": "FLIP",
+   "question": "What if the opposite is true, and which observation separates the two?",
+   "inputs": [
+    "CLAIM",
+    "SYSTEM",
+    "FORCE_MAP",
+    "SCALE_CURVE",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "ALT_CLAIM",
+    "DISCRIMINATING_TEST"
+   ],
+   "prior_art": "Inversion (Jacobi, Munger); TRIZ principle 13 'the other way round'; null hypothesis",
+   "status": "unverified"
+  },
+  "PARADOX": {
+   "kind": "base",
+   "name": "PARADOX",
+   "question": "What concrete observation would refute this?",
+   "inputs": [
+    "CLAIM",
+    "ALT_CLAIM",
+    "PREDICTION",
+    "INVARIANT",
+    "CONSTRAINTS",
+    "ANALOGY_MAP",
+    "SIMPLE_MODEL",
+    "INTERACTION_RESULT",
+    "EQUILIBRIUM_STATE",
+    "SCALE_CURVE",
+    "THRESHOLD",
+    "SCALE_VIEWS",
+    "BOUND"
+   ],
+   "outputs": [
+    "FALSIFIER"
+   ],
+   "prior_art": "Popperian falsification; counterexample search",
+   "status": "unverified"
+  },
+  "OMEGA": {
+   "kind": "base",
+   "name": "OMEGA",
+   "question": "What is the best result the problem, physics or model allows, and why?",
+   "inputs": [
+    "SYSTEM",
+    "METRIC",
+    "RELIABILITY",
+    "SCALE_CURVE",
+    "FILTERED_DATA",
+    "SIMPLE_MODEL"
+   ],
+   "outputs": [
+    "BOUND"
+   ],
+   "prior_art": "Lower bounds (complexity, information theory), Carnot/Shannon limits, Fermi estimates",
+   "status": "unverified"
+  },
+  "EVIDENCE": {
+   "kind": "base",
+   "name": "EVIDENCE",
+   "question": "What was claimed, predicted, run, observed, and what is the verdict?",
+   "inputs": [
+    "*"
+   ],
+   "outputs": [
+    "EVIDENCE_RECORD"
+   ],
+   "prior_art": "Pre-registration, lab notebook, ADR/decision logs",
+   "status": "unverified"
+  },
+  "MIRROR": {
+   "kind": "base",
+   "name": "MIRROR",
+   "question": "How does this look to an attacker, competitor or user?",
+   "inputs": [
+    "SYSTEM",
+    "METRIC",
+    "CLAIM",
+    "RELIABILITY",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "THREAT_LIST"
+   ],
+   "prior_art": "Threat modelling (STRIDE), red teaming, perspective-taking",
+   "status": "unverified"
+  },
+  "LENS": {
+   "kind": "base",
+   "name": "LENS",
+   "question": "At which scale does the pattern appear or vanish?",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "FILTERED_DATA",
+    "THREAT_LIST"
+   ],
+   "outputs": [
+    "SCALE_VIEWS"
+   ],
+   "prior_art": "Multiscale analysis, zoom-in/zoom-out, profiling granularity",
+   "status": "unverified"
+  },
+  "REFRACTION": {
+   "kind": "base",
+   "name": "REFRACTION",
+   "question": "What changes when the idea is moved to another domain?",
+   "inputs": [
+    "CLAIM",
+    "SYSTEM",
+    "SIMPLE_MODEL"
+   ],
+   "outputs": [
+    "ANALOGY_MAP"
+   ],
+   "prior_art": "Analogical reasoning, TRIZ cross-domain transfer, synectics",
+   "status": "unverified"
+  },
+  "PROJECTION": {
+   "kind": "base",
+   "name": "PROJECTION",
+   "question": "Which simpler representation keeps what matters, and what does it lose?",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "ANALOGY_MAP",
+    "SCALE_VIEWS"
+   ],
+   "outputs": [
+    "SIMPLE_MODEL"
+   ],
+   "prior_art": "Abstraction, surrogate models, dimensionality reduction",
+   "status": "unverified"
+  },
+  "FILTER": {
+   "kind": "base",
+   "name": "FILTER",
+   "question": "Which part of the data does an explicit rule keep, and did it drop what matters?",
+   "inputs": [
+    "DATA",
+    "NOISE_ESTIMATE",
+    "INTERACTION_RESULT",
+    "THREAT_LIST",
+    "SCALE_VIEWS"
+   ],
+   "outputs": [
+    "FILTERED_DATA"
+   ],
+   "prior_art": "Feature selection, robustness to subsampling, band-pass filtering",
+   "status": "unverified"
+  },
+  "PRESSURE": {
+   "kind": "base",
+   "name": "PRESSURE",
+   "question": "Where is the failure threshold of this weak point?",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "CONTROL_POINTS",
+    "CLAIM",
+    "INVARIANT",
+    "FALSIFIER",
+    "LIMITER"
+   ],
+   "outputs": [
+    "THRESHOLD"
+   ],
+   "prior_art": "Load/stress testing, fuzzing, boundary-value analysis",
+   "status": "unverified"
+  },
+  "FRICTION": {
+   "kind": "base",
+   "name": "FRICTION",
+   "question": "Where are time, energy, money or throughput lost, and which losses are avoidable?",
+   "inputs": [
+    "SYSTEM",
+    "SCALE_VIEWS",
+    "THREAT_LIST",
+    "THRESHOLD",
+    "EQUILIBRIUM_STATE"
+   ],
+   "outputs": [
+    "LOSS_MAP"
+   ],
+   "prior_art": "Lean 'muda', profiling, value-stream mapping",
+   "status": "unverified"
+  },
+  "TENSION": {
+   "kind": "base",
+   "name": "TENSION",
+   "question": "Which forces or requirements pull the system in different directions?",
+   "inputs": [
+    "SYSTEM",
+    "CONTROL_POINTS",
+    "CLAIM"
+   ],
+   "outputs": [
+    "FORCE_MAP"
+   ],
+   "prior_art": "TRIZ technical/physical contradictions, trade-off analysis",
+   "status": "unverified"
+  },
+  "RESONANCE": {
+   "kind": "base",
+   "name": "RESONANCE",
+   "question": "Which feedback loop amplifies change, and at what rhythm?",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "FILTERED_DATA",
+    "SCALE_VIEWS",
+    "DOMINANT_FACTOR"
+   ],
+   "outputs": [
+    "LOOP"
+   ],
+   "prior_art": "System dynamics reinforcing loops, spectral analysis",
+   "status": "unverified"
+  },
+  "DAMPING": {
+   "kind": "base",
+   "name": "DAMPING",
+   "question": "Which mechanism damps a jump or runaway, and does it survive an impulse?",
+   "inputs": [
+    "SYSTEM",
+    "LOOP",
+    "THRESHOLD",
+    "CONTROL_POINTS",
+    "TRIGGER",
+    "DEGRADATION_FORECAST",
+    "DOMINANT_FACTOR"
+   ],
+   "outputs": [
+    "LIMITER"
+   ],
+   "prior_art": "Control theory (negative feedback), circuit breakers, rate limiting",
+   "status": "unverified"
+  },
+  "EROSION": {
+   "kind": "base",
+   "name": "EROSION",
+   "question": "Which slow mechanism degrades the system, over what horizon?",
+   "inputs": [
+    "SYSTEM",
+    "LOSS_MAP",
+    "THRESHOLD",
+    "NOISE_ESTIMATE",
+    "LIMITER",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "DEGRADATION_FORECAST"
+   ],
+   "prior_art": "Reliability engineering, wear-out curves, technical-debt accounting",
+   "status": "unverified"
+  },
+  "CALIBRATION": {
+   "kind": "base",
+   "name": "CALIBRATION",
+   "question": "How reliable is the instrument or metric itself?",
+   "inputs": [
+    "METRIC",
+    "DATA",
+    "SYSTEM",
+    "INTERVENTION",
+    "DEGRADATION_FORECAST",
+    "SIMPLE_MODEL",
+    "CLAIM"
+   ],
+   "outputs": [
+    "RELIABILITY"
+   ],
+   "prior_art": "Measurement system analysis, calibration curves, baselines",
+   "status": "unverified"
+  },
+  "VALVE": {
+   "kind": "base",
+   "name": "VALVE",
+   "question": "Where are the control points and bottlenecks of the flow?",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DOMINANT_FACTOR",
+    "THRESHOLD"
+   ],
+   "outputs": [
+    "CONTROL_POINTS"
+   ],
+   "prior_art": "Theory of Constraints, choke points, kill switches",
+   "status": "unverified"
+  },
+  "EQUILIBRIUM": {
+   "kind": "base",
+   "name": "EQUILIBRIUM",
+   "question": "Where will the system settle without intervention?",
+   "inputs": [
+    "SYSTEM",
+    "FORCE_MAP",
+    "PARAM",
+    "DOMINANT_FACTOR",
+    "CONTROL_POINTS",
+    "SCALE_CURVE",
+    "ALT_CLAIM"
+   ],
+   "outputs": [
+    "EQUILIBRIUM_STATE"
+   ],
+   "prior_art": "Equilibrium analysis, game-theoretic equilibria, steady states",
+   "status": "unverified"
+  },
+  "SCALE": {
+   "kind": "base",
+   "name": "SCALE",
+   "question": "How does behaviour change at 10x and 100x?",
+   "inputs": [
+    "SYSTEM",
+    "SCALE_VIEWS",
+    "CONTROL_POINTS",
+    "THRESHOLD",
+    "CLAIM",
+    "PARAM",
+    "NOISE_ESTIMATE",
+    "DEGRADATION_FORECAST",
+    "FALSIFIER",
+    "SIMPLE_MODEL",
+    "ALT_CLAIM"
+   ],
+   "outputs": [
+    "SCALE_CURVE"
+   ],
+   "prior_art": "Scaling laws, dimensional analysis, complexity growth",
+   "status": "unverified"
+  },
+  "INTERFERENCE": {
+   "kind": "base",
+   "name": "INTERFERENCE",
+   "question": "Do two factors reinforce or cancel each other?",
+   "inputs": [
+    "SIMPLE_MODEL",
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "INTERACTION_RESULT"
+   ],
+   "prior_art": "Factorial experiments, interaction effects",
+   "status": "unverified"
+  },
+  "GRAVITY": {
+   "kind": "base",
+   "name": "GRAVITY",
+   "question": "Which factor dominates, and does the conclusion change without it?",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DEGRADATION_FORECAST"
+   ],
+   "outputs": [
+    "DOMINANT_FACTOR"
+   ],
+   "prior_art": "Pareto/dominant-term analysis, ablation",
+   "status": "unverified"
+  },
+  "ENTROPY": {
+   "kind": "base",
+   "name": "ENTROPY",
+   "question": "How much noise or disorder is there, measured how, from which sources?",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "DEGRADATION_FORECAST",
+    "INTERVENTION"
+   ],
+   "outputs": [
+    "NOISE_ESTIMATE"
+   ],
+   "prior_art": "Shannon entropy, variance decomposition, noise budgets",
+   "status": "unverified"
+  },
+  "CATALYST": {
+   "kind": "base",
+   "name": "CATALYST",
+   "question": "What minimal intervention starts a visible chain, versus a control?",
+   "inputs": [
+    "SYSTEM",
+    "DOMINANT_FACTOR",
+    "CONTROL_POINTS",
+    "EQUILIBRIUM_STATE",
+    "NOISE_ESTIMATE"
+   ],
+   "outputs": [
+    "INTERVENTION"
+   ],
+   "prior_art": "Leverage points (Meadows), A/B tests with control",
+   "status": "unverified"
+  },
+  "INDUCTION": {
+   "kind": "base",
+   "name": "INDUCTION",
+   "question": "Which initial impulse starts a self-sustaining cycle, defined in advance?",
+   "inputs": [
+    "SYSTEM",
+    "LOOP",
+    "INTERVENTION"
+   ],
+   "outputs": [
+    "TRIGGER"
+   ],
+   "prior_art": "Growth loops, epidemic threshold R0, bootstrapping",
+   "status": "unverified"
+  },
+  "CONSERVATION": {
+   "kind": "base",
+   "name": "CONSERVATION",
+   "question": "What must be conserved, and where could it leak or appear from nowhere?",
+   "inputs": [
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "INVARIANT"
+   ],
+   "prior_art": "Invariants, double-entry accounting, conservation laws, property-based testing",
+   "status": "unverified"
+  },
+  "ADVERSARIAL FUZZING": {
+   "kind": "composite",
+   "number": 1,
+   "name": "ADVERSARIAL FUZZING",
+   "components": [
+    "MIRROR",
+    "PRESSURE"
+   ],
+   "does": "attacker's view, then load the weak points",
+   "test": "generate action sequences and search for one that breaks an invariant",
+   "inputs": [
+    "SYSTEM",
+    "METRIC",
+    "CLAIM",
+    "RELIABILITY",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "THRESHOLD"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "stateful fuzzing, Echidna/Foundry invariant testing",
+   "status": "unverified"
+  },
+  "PRECISION FRACTURE": {
+   "kind": "composite",
+   "number": 2,
+   "name": "PRECISION FRACTURE",
+   "components": [
+    "LENS",
+    "SCALE"
+   ],
+   "does": "unit level vs large scale: rounding and precision loss",
+   "test": "compare f(n*x) with n*f(x) within a tolerance",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "FILTERED_DATA",
+    "THREAT_LIST"
+   ],
+   "outputs": [
+    "SCALE_CURVE"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "metamorphic testing, floating-point error analysis",
+   "status": "unverified"
+  },
+  "BASELINE SHIFT": {
+   "kind": "composite",
+   "number": 3,
+   "name": "BASELINE SHIFT",
+   "components": [
+    "CALIBRATION",
+    "EQUILIBRIUM"
+   ],
+   "does": "change a base parameter, see how equilibrium shifts",
+   "test": "change a parameter by +-10% and compare the change in result",
+   "inputs": [
+    "METRIC",
+    "DATA",
+    "SYSTEM",
+    "INTERVENTION",
+    "DEGRADATION_FORECAST",
+    "SIMPLE_MODEL",
+    "CLAIM"
+   ],
+   "outputs": [
+    "EQUILIBRIUM_STATE"
+   ],
+   "audit_flag": true,
+   "audit_note": "CALIBRATION output does not feed EQUILIBRIUM; the 'change parameter and recompute' step must be explicit",
+   "prior_art": "sensitivity analysis",
+   "status": "unverified"
+  },
+  "CONSTRAINT FLOW MAP": {
+   "kind": "composite",
+   "number": 4,
+   "name": "CONSTRAINT FLOW MAP",
+   "components": [
+    "VALVE",
+    "TENSION"
+   ],
+   "does": "bottlenecks, then opposing forces around them",
+   "test": "toggle control points on a copy and measure behaviour change",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DOMINANT_FACTOR",
+    "THRESHOLD"
+   ],
+   "outputs": [
+    "FORCE_MAP"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "SIGNAL EXTRACTION": {
+   "kind": "composite",
+   "number": 5,
+   "name": "SIGNAL EXTRACTION",
+   "components": [
+    "ENTROPY",
+    "FILTER"
+   ],
+   "does": "estimate noise, check the conclusion survives filtering",
+   "test": "randomly drop 90% of the data many times and compare conclusions",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "DEGRADATION_FORECAST",
+    "INTERVENTION"
+   ],
+   "outputs": [
+    "FILTERED_DATA"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "subsampling/bootstrap robustness",
+   "status": "unverified"
+  },
+  "CASCADE IGNITION": {
+   "kind": "composite",
+   "number": 6,
+   "name": "CASCADE IGNITION",
+   "components": [
+    "RESONANCE",
+    "INDUCTION"
+   ],
+   "does": "minimal start of a self-sustaining loop",
+   "test": "subject-specific: re-entry PoC, or measured propagation coefficient",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "FILTERED_DATA",
+    "SCALE_VIEWS",
+    "DOMINANT_FACTOR"
+   ],
+   "outputs": [
+    "TRIGGER"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "CROSS-DOMAIN SUPERPOSITION": {
+   "kind": "composite",
+   "number": 7,
+   "name": "CROSS-DOMAIN SUPERPOSITION",
+   "components": [
+    "PROJECTION",
+    "INTERFERENCE"
+   ],
+   "does": "two ideas on one axis: reinforce or cancel",
+   "test": "compare A, B and A+B",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "ANALOGY_MAP",
+    "SCALE_VIEWS"
+   ],
+   "outputs": [
+    "INTERACTION_RESULT"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "SLOW-BURN FAILURE": {
+   "kind": "composite",
+   "number": 8,
+   "name": "SLOW-BURN FAILURE",
+   "components": [
+    "EROSION",
+    "FRICTION"
+   ],
+   "does": "small losses that accumulate over time",
+   "test": "simulate a long period and compare accumulated losses with reserves",
+   "inputs": [
+    "SYSTEM",
+    "LOSS_MAP",
+    "THRESHOLD",
+    "NOISE_ESTIMATE",
+    "LIMITER",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "LOSS_MAP"
+   ],
+   "audit_flag": true,
+   "audit_note": "order is wrong: measure friction/losses first, then the accumulation",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "PERISCOPE": {
+   "kind": "composite",
+   "number": 9,
+   "name": "PERISCOPE",
+   "components": [
+    "MIRROR",
+    "LENS"
+   ],
+   "does": "threats from the system's view at several scales",
+   "test": "for each threat, a PoC or other concrete test",
+   "inputs": [
+    "SYSTEM",
+    "METRIC",
+    "CLAIM",
+    "RELIABILITY",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "SCALE_VIEWS"
+   ],
+   "audit_flag": true,
+   "audit_note": "the PoC check resembles PRESSURE and may duplicate ADVERSARIAL FUZZING",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "PRISM": {
+   "kind": "composite",
+   "number": 10,
+   "name": "PRISM",
+   "components": [
+    "REFRACTION",
+    "FILTER"
+   ],
+   "does": "translate into several domains, keep what predicts",
+   "test": "derive a prediction per domain and check it",
+   "inputs": [
+    "CLAIM",
+    "SYSTEM",
+    "SIMPLE_MODEL"
+   ],
+   "outputs": [
+    "FILTERED_DATA"
+   ],
+   "audit_flag": true,
+   "audit_note": "FILTER works on data; analogies must first be turned into concrete predictions",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "SHADOW TEST": {
+   "kind": "composite",
+   "number": 11,
+   "name": "SHADOW TEST",
+   "components": [
+    "PROJECTION",
+    "CALIBRATION"
+   ],
+   "does": "how much accuracy the simplified model keeps",
+   "test": "compare full and simplified model predictions on held-out data",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "ANALOGY_MAP",
+    "SCALE_VIEWS"
+   ],
+   "outputs": [
+    "RELIABILITY"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "surrogate-model validation on held-out data",
+   "status": "unverified"
+  },
+  "STRESS FRACTURE": {
+   "kind": "composite",
+   "number": 12,
+   "name": "STRESS FRACTURE",
+   "components": [
+    "PRESSURE",
+    "SCALE"
+   ],
+   "does": "raise the load, find the breaking scale",
+   "test": "test at 1x, 10x, 100x and above",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "CONTROL_POINTS",
+    "CLAIM",
+    "INVARIANT",
+    "FALSIFIER",
+    "LIMITER"
+   ],
+   "outputs": [
+    "SCALE_CURVE"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "load testing to breaking point",
+   "status": "unverified"
+  },
+  "FATIGUE": {
+   "kind": "composite",
+   "number": 13,
+   "name": "FATIGUE",
+   "components": [
+    "PRESSURE",
+    "EROSION"
+   ],
+   "does": "failure from many small repeated loads",
+   "test": "long run with many operations, tracking state",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "CONTROL_POINTS",
+    "CLAIM",
+    "INVARIANT",
+    "FALSIFIER",
+    "LIMITER"
+   ],
+   "outputs": [
+    "DEGRADATION_FORECAST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "soak testing, fatigue testing",
+   "status": "unverified"
+  },
+  "BOTTLENECK MAP": {
+   "kind": "composite",
+   "number": 14,
+   "name": "BOTTLENECK MAP",
+   "components": [
+    "FRICTION",
+    "VALVE"
+   ],
+   "does": "losses, then the control point that limits the flow",
+   "test": "time each stage, change the suspected bottleneck, compare throughput",
+   "inputs": [
+    "SYSTEM",
+    "SCALE_VIEWS",
+    "THREAT_LIST",
+    "THRESHOLD",
+    "EQUILIBRIUM_STATE"
+   ],
+   "outputs": [
+    "CONTROL_POINTS"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "Theory of Constraints, stage profiling",
+   "status": "unverified"
+  },
+  "TUG-OF-WAR": {
+   "kind": "composite",
+   "number": 15,
+   "name": "TUG-OF-WAR",
+   "components": [
+    "TENSION",
+    "EQUILIBRIUM"
+   ],
+   "does": "opposing forces and where the system stops",
+   "test": "compare predicted state with simulation or observation",
+   "inputs": [
+    "SYSTEM",
+    "CONTROL_POINTS",
+    "CLAIM"
+   ],
+   "outputs": [
+    "EQUILIBRIUM_STATE"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "equilibrium/game-theoretic prediction",
+   "status": "unverified"
+  },
+  "GOVERNOR": {
+   "kind": "composite",
+   "number": 16,
+   "name": "GOVERNOR",
+   "components": [
+    "RESONANCE",
+    "DAMPING"
+   ],
+   "does": "an amplifying loop and its limiter",
+   "test": "apply a large impulse and check the limiter holds the bounds",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "FILTERED_DATA",
+    "SCALE_VIEWS",
+    "DOMINANT_FACTOR"
+   ],
+   "outputs": [
+    "LIMITER"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "negative feedback control, rate limiting",
+   "status": "unverified"
+  },
+  "KEYSTONE": {
+   "kind": "composite",
+   "number": 17,
+   "name": "KEYSTONE",
+   "components": [
+    "GRAVITY",
+    "CATALYST"
+   ],
+   "does": "dominant factor and the minimal action that moves it",
+   "test": "bounded before/after comparison",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DEGRADATION_FORECAST"
+   ],
+   "outputs": [
+    "INTERVENTION"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "leverage points, causal intervention",
+   "status": "unverified"
+  },
+  "HEAT DEATH": {
+   "kind": "composite",
+   "number": 18,
+   "name": "HEAT DEATH",
+   "components": [
+    "ENTROPY",
+    "EROSION"
+   ],
+   "does": "accumulation of disorder and the cost of removing it",
+   "test": "forecast the indicator for the next period and compare",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "DEGRADATION_FORECAST",
+    "INTERVENTION"
+   ],
+   "outputs": [
+    "DEGRADATION_FORECAST"
+   ],
+   "audit_flag": true,
+   "audit_note": "two related estimates rather than a strict input->output chain",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "COUNTERWEIGHT": {
+   "kind": "composite",
+   "number": 19,
+   "name": "COUNTERWEIGHT",
+   "components": [
+    "TENSION",
+    "FLIP"
+   ],
+   "does": "is the conflict of two goals a false choice?",
+   "test": "find an option that improves both goals; if none exists the conflict may be real",
+   "inputs": [
+    "SYSTEM",
+    "CONTROL_POINTS",
+    "CLAIM"
+   ],
+   "outputs": [
+    "ALT_CLAIM",
+    "DISCRIMINATING_TEST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "TRIZ contradiction resolution, Pareto search",
+   "status": "unverified"
+  },
+  "TRUE ZERO": {
+   "kind": "composite",
+   "number": 20,
+   "name": "TRUE ZERO",
+   "components": [
+    "CALIBRATION",
+    "OMEGA"
+   ],
+   "does": "honest baseline and lower bound",
+   "test": "compare against a null or random model",
+   "inputs": [
+    "METRIC",
+    "DATA",
+    "SYSTEM",
+    "INTERVENTION",
+    "DEGRADATION_FORECAST",
+    "SIMPLE_MODEL",
+    "CLAIM"
+   ],
+   "outputs": [
+    "BOUND"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "null/random baselines",
+   "status": "unverified"
+  },
+  "FALSIFIER": {
+   "kind": "composite",
+   "number": 21,
+   "name": "FALSIFIER",
+   "components": [
+    "PRESSURE",
+    "PARADOX"
+   ],
+   "does": "push the hypothesis to a hard case in search of a contradiction",
+   "test": "feed an extreme input and see whether the claim breaks",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "CONTROL_POINTS",
+    "CLAIM",
+    "INVARIANT",
+    "FALSIFIER",
+    "LIMITER"
+   ],
+   "outputs": [
+    "FALSIFIER"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "boundary-value testing, adversarial examples",
+   "status": "unverified"
+  },
+  "SAFETY VALVE": {
+   "kind": "composite",
+   "number": 22,
+   "name": "SAFETY VALVE",
+   "components": [
+    "VALVE",
+    "DAMPING"
+   ],
+   "does": "control points plus damage limiters",
+   "test": "trigger the protection in a test environment and measure maximum damage",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DOMINANT_FACTOR",
+    "THRESHOLD"
+   ],
+   "outputs": [
+    "LIMITER"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "circuit breakers, blast-radius limits",
+   "status": "unverified"
+  },
+  "ORBIT": {
+   "kind": "composite",
+   "number": 23,
+   "name": "ORBIT",
+   "components": [
+    "GRAVITY",
+    "EQUILIBRIUM"
+   ],
+   "does": "which parts stay near the dominant centre",
+   "test": "predict in advance which groups stay, then compare with data",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DEGRADATION_FORECAST"
+   ],
+   "outputs": [
+    "EQUILIBRIUM_STATE"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "CRYSTAL SEED": {
+   "kind": "composite",
+   "number": 24,
+   "name": "CRYSTAL SEED",
+   "components": [
+    "CATALYST",
+    "ENTROPY"
+   ],
+   "does": "a small rule that reduces disorder",
+   "test": "apply the rule and measure disorder before and after",
+   "inputs": [
+    "SYSTEM",
+    "DOMINANT_FACTOR",
+    "CONTROL_POINTS",
+    "EQUILIBRIUM_STATE",
+    "NOISE_ESTIMATE"
+   ],
+   "outputs": [
+    "NOISE_ESTIMATE"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "HOLOGRAM": {
+   "kind": "composite",
+   "number": 25,
+   "name": "HOLOGRAM",
+   "components": [
+    "PROJECTION",
+    "REFRACTION"
+   ],
+   "does": "several simplified views from different domains",
+   "test": "(none: useful for explanation, a comprehension check does not show the model is true)",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "ANALOGY_MAP",
+    "SCALE_VIEWS"
+   ],
+   "outputs": [
+    "ANALOGY_MAP"
+   ],
+   "audit_flag": true,
+   "audit_note": "explanatory only; no test of truth",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "MICROSCOPE": {
+   "kind": "composite",
+   "number": 26,
+   "name": "MICROSCOPE",
+   "components": [
+    "LENS",
+    "FRICTION"
+   ],
+   "does": "zoom into where time or resources are lost",
+   "test": "profile, remove the bottleneck, measure again",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "FILTERED_DATA",
+    "THREAT_LIST"
+   ],
+   "outputs": [
+    "LOSS_MAP"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "profiling",
+   "status": "unverified"
+  },
+  "MIRAGE DETECTOR": {
+   "kind": "composite",
+   "number": 27,
+   "name": "MIRAGE DETECTOR",
+   "components": [
+    "CALIBRATION",
+    "MIRROR"
+   ],
+   "does": "can the metric improve without the outcome improving?",
+   "test": "deliberately try to game the metric",
+   "inputs": [
+    "METRIC",
+    "DATA",
+    "SYSTEM",
+    "INTERVENTION",
+    "DEGRADATION_FORECAST",
+    "SIMPLE_MODEL",
+    "CLAIM"
+   ],
+   "outputs": [
+    "THREAT_LIST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "Goodhart's law, metric gaming / specification gaming tests",
+   "status": "unverified"
+  },
+  "MINIATURE": {
+   "kind": "composite",
+   "number": 28,
+   "name": "MINIATURE",
+   "components": [
+    "SCALE",
+    "FLIP"
+   ],
+   "does": "shrink the problem, test inverse/edge cases for a minimal failure",
+   "test": "empty, minimal and extreme input",
+   "inputs": [
+    "SYSTEM",
+    "SCALE_VIEWS",
+    "CONTROL_POINTS",
+    "THRESHOLD",
+    "CLAIM",
+    "PARAM",
+    "NOISE_ESTIMATE",
+    "DEGRADATION_FORECAST",
+    "FALSIFIER",
+    "SIMPLE_MODEL",
+    "ALT_CLAIM"
+   ],
+   "outputs": [
+    "ALT_CLAIM",
+    "DISCRIMINATING_TEST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "delta debugging, minimal reproducers",
+   "status": "unverified"
+  },
+  "DEADLOCK": {
+   "kind": "composite",
+   "number": 29,
+   "name": "DEADLOCK",
+   "components": [
+    "INTERFERENCE",
+    "PARADOX"
+   ],
+   "does": "requirements that contradict each other",
+   "test": "write them as formal constraints and ask a solver whether a joint solution exists",
+   "inputs": [
+    "SIMPLE_MODEL",
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "FALSIFIER"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "SAT/SMT satisfiability of requirements",
+   "status": "unverified"
+  },
+  "WEAR FLOOR": {
+   "kind": "composite",
+   "number": 30,
+   "name": "WEAR FLOOR",
+   "components": [
+    "EROSION",
+    "OMEGA"
+   ],
+   "does": "unavoidable minimum wear rate or maintenance cost",
+   "test": "justify why the rate cannot go lower",
+   "inputs": [
+    "SYSTEM",
+    "LOSS_MAP",
+    "THRESHOLD",
+    "NOISE_ESTIMATE",
+    "LIMITER",
+    "INVARIANT"
+   ],
+   "outputs": [
+    "BOUND"
+   ],
+   "audit_flag": true,
+   "audit_note": "a historical minimum does not prove a lower bound",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "GRAVITATIONAL LENS": {
+   "kind": "composite",
+   "number": 31,
+   "name": "GRAVITATIONAL LENS",
+   "components": [
+    "GRAVITY",
+    "LENS"
+   ],
+   "does": "how the dominant factor shapes observation across scales",
+   "test": "remove the dominant factor and redo the analysis",
+   "inputs": [
+    "SYSTEM",
+    "DATA",
+    "THREAT_LIST",
+    "LOSS_MAP",
+    "DEGRADATION_FORECAST"
+   ],
+   "outputs": [
+    "SCALE_VIEWS"
+   ],
+   "audit_flag": true,
+   "audit_note": "the proposed test is closer to GRAVITY + FILTER; the tool needs refining",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "TUNED FILTER": {
+   "kind": "composite",
+   "number": 32,
+   "name": "TUNED FILTER",
+   "components": [
+    "FILTER",
+    "RESONANCE"
+   ],
+   "does": "keep signals at a chosen frequency or rhythm",
+   "test": "compare a held-out forecast with the unfiltered version",
+   "inputs": [
+    "DATA",
+    "NOISE_ESTIMATE",
+    "INTERACTION_RESULT",
+    "THREAT_LIST",
+    "SCALE_VIEWS"
+   ],
+   "outputs": [
+    "LOOP"
+   ],
+   "audit_flag": true,
+   "audit_note": "the 'frequency' must be defined numerically in advance",
+   "prior_art": "",
+   "status": "unverified"
+  },
+  "SHOCK TEST": {
+   "kind": "composite",
+   "number": 33,
+   "name": "SHOCK TEST",
+   "components": [
+    "PRESSURE",
+    "DAMPING"
+   ],
+   "does": "a sharp disruption and the recovery",
+   "test": "switch off a component in a test environment, compare recovery with an SLO",
+   "inputs": [
+    "SYSTEM",
+    "THREAT_LIST",
+    "CONTROL_POINTS",
+    "CLAIM",
+    "INVARIANT",
+    "FALSIFIER",
+    "LIMITER"
+   ],
+   "outputs": [
+    "LIMITER"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "chaos engineering",
+   "status": "unverified"
+  },
+  "INVARIANT FUZZ": {
+   "kind": "composite",
+   "number": 34,
+   "name": "INVARIANT FUZZ",
+   "components": [
+    "CONSERVATION",
+    "PRESSURE"
+   ],
+   "does": "state the invariant, hit it with random action sequences",
+   "test": "check the invariant after every action",
+   "inputs": [
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "THRESHOLD"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "property-based testing, invariant fuzzing",
+   "status": "unverified"
+  },
+  "VALUE EXTRACTION": {
+   "kind": "composite",
+   "number": 35,
+   "name": "VALUE EXTRACTION",
+   "components": [
+    "CONSERVATION",
+    "MIRROR"
+   ],
+   "does": "can an attacker gain value without a matching debit?",
+   "test": "compare the attacker's final balance with initial plus allowed income",
+   "inputs": [
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "THREAT_LIST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "economic exploit analysis in smart-contract audits",
+   "status": "unverified"
+  },
+  "SLOW LEAK": {
+   "kind": "composite",
+   "number": 36,
+   "name": "SLOW LEAK",
+   "components": [
+    "CONSERVATION",
+    "EROSION"
+   ],
+   "does": "a small leak of a conserved quantity accumulating over time",
+   "test": "repeat the operation cycle and check everything is accounted for",
+   "inputs": [
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "DEGRADATION_FORECAST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "reconciliation, leak detection",
+   "status": "unverified"
+  },
+  "SYMMETRY BREAK": {
+   "kind": "composite",
+   "number": 37,
+   "name": "SYMMETRY BREAK",
+   "components": [
+    "CONSERVATION",
+    "FLIP"
+   ],
+   "does": "an action and its inverse must return the state",
+   "test": "test the round-trip on many states",
+   "inputs": [
+    "SYSTEM",
+    "CLAIM"
+   ],
+   "outputs": [
+    "ALT_CLAIM",
+    "DISCRIMINATING_TEST"
+   ],
+   "audit_flag": false,
+   "audit_note": "",
+   "prior_art": "round-trip / metamorphic testing",
+   "status": "unverified"
+  }
+ },
+ "pipelines": [
+  {
+   "kind": "pipeline",
+   "number": 1,
+   "name": "RED TEAM ENGINE",
+   "steps": [
+    "MIRROR",
+    "VALVE",
+    "PRESSURE",
+    "DAMPING"
+   ],
+   "purpose": "threats, control points, failure threshold, are consequences bounded",
+   "audit_flag": false,
+   "audit_note": "",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 2,
+   "name": "SMART CONTRACT AUDITOR",
+   "steps": [
+    "MIRROR",
+    "PRESSURE",
+    "FRICTION",
+    "VALVE",
+    "EQUILIBRIUM"
+   ],
+   "purpose": "attack surface, thresholds and costs, control points, participant behaviour",
+   "audit_flag": true,
+   "audit_note": "FRICTION should be a separate branch, not a mandatory link",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 3,
+   "name": "GROWTH REACTOR",
+   "steps": [
+    "GRAVITY",
+    "RESONANCE",
+    "INDUCTION",
+    "DAMPING"
+   ],
+   "purpose": "dominant factor, growth loop trigger, check it does not run away",
+   "audit_flag": false,
+   "audit_note": "",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 4,
+   "name": "PROOF FORGE",
+   "steps": [
+    "PROJECTION",
+    "SCALE",
+    "EQUILIBRIUM",
+    "FRICTION",
+    "PARADOX"
+   ],
+   "purpose": "simplify a claim, test across sizes and conditions, search for a counterexample",
+   "audit_flag": false,
+   "audit_note": "",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 5,
+   "name": "METRIC TRUTH SERUM",
+   "steps": [
+    "CALIBRATION",
+    "MIRROR",
+    "FILTER",
+    "OMEGA"
+   ],
+   "purpose": "metric quality, try to game it, filter the signal, lower bound",
+   "audit_flag": false,
+   "audit_note": "",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 6,
+   "name": "TIME MACHINE",
+   "steps": [
+    "EROSION",
+    "ENTROPY",
+    "SCALE",
+    "EQUILIBRIUM"
+   ],
+   "purpose": "slow decay and disorder, forecast over time",
+   "audit_flag": true,
+   "audit_note": "needs an early check date",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 7,
+   "name": "INSIGHT PRISM",
+   "steps": [
+    "REFRACTION",
+    "PROJECTION",
+    "INTERFERENCE",
+    "FILTER"
+   ],
+   "purpose": "move an idea across domains, simplify, combine, select",
+   "audit_flag": true,
+   "audit_note": "must end with a test of the selected conclusion",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 8,
+   "name": "DECISION BALANCE",
+   "steps": [
+    "TENSION",
+    "FLIP",
+    "EQUILIBRIUM",
+    "CATALYST"
+   ],
+   "purpose": "goal conflict, inverse position, predicted state, small action",
+   "audit_flag": true,
+   "audit_note": "needs a measurable goal and a recheck date",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 9,
+   "name": "PERFORMANCE SURGEON",
+   "steps": [
+    "LENS",
+    "FRICTION",
+    "VALVE",
+    "SCALE"
+   ],
+   "purpose": "losses, bottleneck, behaviour under more load",
+   "audit_flag": false,
+   "audit_note": "stop: measure effect at normal and raised load",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 10,
+   "name": "RESILIENCE LAB",
+   "steps": [
+    "PRESSURE",
+    "DAMPING",
+    "EROSION",
+    "CALIBRATION"
+   ],
+   "purpose": "shock, long wear, can monitoring notice",
+   "audit_flag": false,
+   "audit_note": "",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 11,
+   "name": "LEVERAGE FINDER",
+   "steps": [
+    "GRAVITY",
+    "VALVE",
+    "CATALYST",
+    "INDUCTION"
+   ],
+   "purpose": "main constraint and minimal action that starts a useful cycle",
+   "audit_flag": true,
+   "audit_note": "step connectivity needs work; the result of the action must be measured",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 12,
+   "name": "SIGNAL HUNTER",
+   "steps": [
+    "ENTROPY",
+    "FILTER",
+    "LENS",
+    "RESONANCE"
+   ],
+   "purpose": "noise, filter, scale, recurring rhythm",
+   "audit_flag": false,
+   "audit_note": "stop: the signal must hold on held-out data",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 13,
+   "name": "HYPOTHESIS GAUNTLET",
+   "steps": [
+    "CALIBRATION",
+    "PRESSURE",
+    "PARADOX",
+    "SCALE",
+    "OMEGA"
+   ],
+   "purpose": "measurements, load, refute, scaling, compare to lower bound",
+   "audit_flag": false,
+   "audit_note": "",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 14,
+   "name": "TEAM HEALTH SCAN",
+   "steps": [
+    "MIRROR",
+    "FRICTION",
+    "EROSION",
+    "GRAVITY",
+    "DAMPING"
+   ],
+   "purpose": "viewpoints, losses, slow problems, centres of influence, measures",
+   "audit_flag": false,
+   "audit_note": "MIRROR needs surveys or data; opinions alone are not enough",
+   "status": "unverified"
+  },
+  {
+   "kind": "pipeline",
+   "number": 15,
+   "name": "CONSERVATION AUDIT",
+   "steps": [
+    "CONSERVATION",
+    "SYMMETRY BREAK",
+    "PRECISION FRACTURE",
+    "SLOW LEAK",
+    "VALUE EXTRACTION"
+   ],
+   "purpose": "invariants, reversibility, scale, long-term leak, value extraction",
+   "audit_flag": false,
+   "audit_note": "each invariant needs its own check",
+   "status": "unverified"
+  }
+ ],
+ "proposed": [
+  {
+   "kind": "proposed",
+   "name": "HYPOTHESIS -> PREDICTION -> TEST",
+   "steps": [
+    "REFRACTION",
+    "PARADOX",
+    "EVIDENCE"
+   ],
+   "purpose": "turn an idea into a refutable prediction, try to refute it, record",
+   "status": "proposal"
+  },
+  {
+   "kind": "proposed",
+   "name": "MODEL DRIFT AUDIT",
+   "steps": [
+    "CALIBRATION",
+    "EROSION",
+    "SCALE",
+    "PARADOX"
+   ],
+   "purpose": "does model accuracy decay over time or scale",
+   "status": "proposal"
+  },
+  {
+   "kind": "proposed",
+   "name": "DISCOVERY LADDER",
+   "steps": [
+    "ENTROPY",
+    "FILTER",
+    "LENS",
+    "PARADOX",
+    "EVIDENCE"
+   ],
+   "purpose": "separate noise, find a stable signal, view at scales, try to refute",
+   "status": "proposal"
+  },
+  {
+   "kind": "proposed",
+   "name": "LEAK-TO-BOUND",
+   "steps": [
+    "CONSERVATION",
+    "SLOW LEAK",
+    "SCALE",
+    "OMEGA",
+    "PARADOX"
+   ],
+   "purpose": "find a leak, measure its growth, bound it, try to refute",
+   "status": "proposal"
+  },
+  {
+   "kind": "proposed",
+   "name": "INTERVENTION AUDIT",
+   "steps": [
+    "GRAVITY",
+    "VALVE",
+    "CATALYST",
+    "CALIBRATION"
+   ],
+   "purpose": "dominant factor, intervention point, small action, did the metric catch it",
+   "status": "proposal"
+  },
+  {
+   "kind": "proposed",
+   "name": "CLAIM ROBUSTNESS",
+   "steps": [
+    "TRUE ZERO",
+    "PRECISION FRACTURE",
+    "STRESS FRACTURE",
+    "PARADOX"
+   ],
+   "purpose": "baseline, precision, scale, extreme load",
+   "status": "proposal"
+  }
+ ]
+}
