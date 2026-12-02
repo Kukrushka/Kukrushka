@@ -1,5 +1,5 @@
 {
- "note": "A record here does NOT mean the program is installed, verified or allowed. status stays UNKNOWN until its test_example passes on the GX10 and the result is recorded.",
+ "note": "A record here does NOT mean the program is installed, verified or allowed. Every field marked UNKNOWN is filled in only when the program is installed on the GX10 with human permission. status becomes VERIFIED only when verification.test passes on the GX10 without network and the result is logged (system/events.jsonl, evidence_level CONFIRMED_ON_GX10). The model never runs an executor itself and never gets a shell: the orchestrator passes only the listed inputs into the executor's own work folder.",
  "executors": [
   {
    "name": "Python 3 (standard library)",
@@ -28,7 +28,32 @@
    ],
    "test_example": "fractions.Fraction sum of 10^4 floats equals the exact rational value",
    "status": "UNKNOWN",
-   "notes": "present in the cloud container used for development (3.13); not checked on the GX10"
+   "notes": "present in the cloud container used for development (3.13); not checked on the GX10",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "fractions.Fraction sum of 10^4 floats equals the exact rational value",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "NumPy",
@@ -55,7 +80,32 @@
    ],
    "test_example": "float32 naive vs Kahan sum of 10^6 values compared with an exact reference",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "float32 naive vs Kahan sum of 10^6 values compared with an exact reference",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "SciPy",
@@ -84,7 +134,32 @@
    ],
    "test_example": "solve damped oscillator ODE and compare decay rate with the analytic value",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "solve damped oscillator ODE and compare decay rate with the analytic value",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "SymPy / mpmath",
@@ -111,7 +186,32 @@
    ],
    "test_example": "mpmath 50-digit reference for a series; float64 error within the predicted bound",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "mpmath 50-digit reference for a series; float64 error within the predicted bound",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "Hypothesis (property-based testing)",
@@ -139,7 +239,32 @@
    ],
    "test_example": "finds the known counterexample to a deliberately broken round-trip function",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "finds the known counterexample to a deliberately broken round-trip function",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "Z3 (SMT solver)",
@@ -166,7 +291,32 @@
    ],
    "test_example": "two contradictory requirements -> unsat; relaxed -> sat with a model",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "two contradictory requirements -> unsat; relaxed -> sat with a model",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "NetworkX",
@@ -194,7 +344,32 @@
    ],
    "test_example": "max-flow/min-cut on a 6-node example equals the hand-computed value",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "max-flow/min-cut on a 6-node example equals the hand-computed value",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "pandas",
@@ -221,7 +396,32 @@
    ],
    "test_example": "group-by aggregate on a fixture matches a hand-computed table",
    "status": "UNKNOWN",
-   "notes": ""
+   "notes": "",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "group-by aggregate on a fixture matches a hand-computed table",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "Blender (headless, bpy)",
@@ -249,7 +449,32 @@
    ],
    "test_example": "headless script builds a cube of edge 2, reports volume 8.0 and renders a PNG of the expected size",
    "status": "UNKNOWN",
-   "notes": "only for tasks that genuinely need geometry or 3D visualisation; official Linux ARM64 build availability for the GX10: UNKNOWN"
+   "notes": "only for tasks that genuinely need geometry or 3D visualisation; official Linux ARM64 build availability for the GX10: UNKNOWN",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "none"
+   },
+   "paths": {
+    "read": "only the inputs passed for this task",
+    "write": "only the task work folder"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "cpe-exec (proposed, UNKNOWN)",
+   "verification": {
+    "test": "headless script builds a cube of edge 2, reports volume 8.0 and renders a PNG of the expected size",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   },
   {
    "name": "Local model server (Ollama, vLLM or llama.cpp)",
@@ -274,7 +499,44 @@
    ],
    "test_example": "engine/run.py smoke passes on 127.0.0.1 with outbound traffic blocked",
    "status": "UNKNOWN",
-   "notes": "the experiment's current requirement; exact server, model and version not chosen yet"
+   "notes": "the experiment's current requirement; exact server, model and version not chosen yet",
+   "source": "UNKNOWN",
+   "sha256": "UNKNOWN",
+   "arch": "UNKNOWN",
+   "network": {
+    "allowed": false,
+    "note": "loopback only, model downloaded before the firewall rule"
+   },
+   "paths": {
+    "read": "model directory",
+    "write": "its own model directory"
+   },
+   "limits": {
+    "cpu_seconds": "UNKNOWN",
+    "memory_mb": "UNKNOWN",
+    "wall_seconds": "UNKNOWN",
+    "disk_mb": "UNKNOWN"
+   },
+   "run_as": "ollama (or the server's own user)",
+   "verification": {
+    "test": "engine/run.py smoke passes on 127.0.0.1 with outbound traffic blocked",
+    "where_required": "gx10, network closed",
+    "required_for_VERIFIED": true,
+    "result": "UNKNOWN",
+    "logged_event": null
+   }
   }
- ]
+ ],
+ "boundary_fields": {
+  "source": "where the program comes from (package index, distribution, official site) - UNKNOWN until install",
+  "sha256": "checksum of the installed archive or wheel - UNKNOWN until install",
+  "version": "exact version",
+  "license": "license of the program and its dependencies, re-checked at install",
+  "arch": "architecture it was built for and checked on (GX10: aarch64)",
+  "network": "false for every executor; no exception without human permission",
+  "paths": "read: only the inputs given for this task; write: only the task's own work folder",
+  "limits": "cpu seconds, memory, wall time, disk for one call",
+  "run_as": "operating-system user the executor runs as",
+  "verification": "the test that must pass on the GX10 before status VERIFIED, and its logged result"
+ }
 }

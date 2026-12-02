@@ -1,11 +1,9 @@
 {
- "schema": "system_state/1",
- "version": 1,
- "updated": "2026-12-02T13:04:09",
+ "schema": "system_state/2",
+ "version": 2,
+ "updated": "2026-12-02T13:18:11",
  "updated_by": "claude_cloud_session, по поручению пользователя",
- "based_on_event": "e-000009",
- "events_head": "4e56081547eb8e36",
- "note": "Текущее состояние. Решения принимаются по этому файлу и по явно выбранному снимку эксперимента, а не по старым записям журнала. Меняется только вместе с новой записью в system/events.jsonl.",
+ "note": "Кэш журнала system/events.jsonl: содержимое = state_after последнего события, которое его несёт. Вручную не править: check_state.py сочтёт это STATE_MISMATCH. Менять через statelog.Store.append.",
  "active": {
   "project": "cognitive-physics-engine",
   "experiment": "curl-triage",
@@ -14,7 +12,7 @@
  },
  "repo": {
   "branch": "claude/inspiring-cannon-ptf75w",
-  "commit_basis": "47fc971",
+  "commit_basis": "53bc45e",
   "commit_basis_note": "последний коммит до этого файла; коммит, который его содержит, новее"
  },
  "catalog": {
@@ -40,7 +38,8 @@
    "engine/run.py"
   ],
   "code_drift_note": "изменения раунда 5 (report, select-baseline); политика фиксации разрешает правки кода только для DEV, каждый прогон записывает версию кода",
-  "holdout_touched": false
+  "holdout_touched": false,
+  "confirm_code_identity": "run.py сравнивает код по `git short HEAD` (+dirty) прогона DEV и confirm, а не по хэшам FREEZE.json. Хэши FREEZE.json — запись состояния кода на 2026-12-02, не требование к confirm. Перед confirm: снимок stage=confirm (system/snapshot.py) с полными sha256 кода, чистое дерево, тот же коммит, что у прошедшего DEV; проверяет system/guard.py"
  },
  "model": {
   "status": "NOT_SELECTED",
@@ -68,7 +67,8 @@
    "check": "sudo ops/check_firewall.sh"
   },
   "backup": {
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "note": "копии на другом носителе нет; восстановление проверено только в облаке"
   },
   "restore_tested": {
    "status": "UNKNOWN"
@@ -110,15 +110,27 @@
   "model_calls_per_day": 8000,
   "consecutive_errors_stop": 5
  },
- "last_completed_step": "SYSTEM_PLAN.md и структура состояния (e-000009)",
+ "last_completed_step": "заключительная облачная проверка перед GX10",
  "next_step": {
-  "what": "резервная копия, затем проверка пользователей, папок и файрвола на GX10",
+  "what": "резервная копия на другом носителе и проверка восстановления; затем пользователи, папки, файрвол на GX10; затем снимок stage=smoke и smoke через system/guard.py",
   "needs": "доступ к GX10 и разрешение человека на каждый шаг (SYSTEM_PLAN.md, раздел 9)",
   "status": "BLOCKED"
  },
  "open_questions": [
   "какая модель: имя, версия, источник, лицензия весов",
   "поддерживает ли выбранный сервер модели Linux ARM64 на GX10",
-  "куда делать резервную копию (второй диск или внешний носитель)"
- ]
+  "куда делать резервную копию (второй диск или внешний носитель)",
+  "как закрыть для пользователя cpe прямой запуск engine/run.py в обход guard.py"
+ ],
+ "snapshots": {
+  "dir": "system/snapshots/curl-triage",
+  "count": 0,
+  "rule": "манифест создаётся и проверяется ДО первого запроса к модели, включая smoke"
+ },
+ "status_semantics": {
+  "claim": "claim_status: VERIFIED/REFUTED/HYPOTHESIS/UNKNOWN/BLOCKED/FAILED/INFO",
+  "evidence": "evidence_level: RECORDED < CODE_CHECKED < INDEPENDENTLY_RECHECKED < CONFIRMED_ON_GX10"
+ },
+ "based_on_event": "e-000012",
+ "events_head": "4c883f55f554db85"
 }
