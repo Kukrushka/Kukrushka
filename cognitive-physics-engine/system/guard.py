@@ -21,6 +21,9 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import snapshot, statelog
 
+# Commands this guard version runs at all. confirm, loop, once and purge-raw are deliberately absent.
+ALLOWED = {"smoke", "pilot", "report", "candidates", "select-baseline"}
+NEEDS_APPROVAL = {"select-baseline"}           # one-time ADDENDUM write
 FROZEN_KEYS = ("code", "model", "model_version", "generation", "data", "prompt", "rules", "mask_time")
 
 
@@ -32,6 +35,10 @@ def confirm_preconditions(manifest, ledger_entries, name):
     miss = [k for k in snapshot.CRITICAL if snapshot.flatten(manifest).get(k) in (snapshot.U, False, None)]
     if miss:
         why.append(f"unknown or unclean: {miss}")
+    sys.path.insert(0, HERE); import model_inventory
+    inv_miss = model_inventory.complete(manifest.get("model", {}).get("inventory", {}))
+    if inv_miss:
+        why.append(f"model inventory incomplete: {inv_miss}")
     if manifest.get("git", {}).get("dirty_files"):
         why.append("experiment code has uncommitted changes")
     if not manifest.get("split", {}).get("holdout_equal_to_freeze"):
@@ -49,7 +56,7 @@ def confirm_preconditions(manifest, ledger_entries, name):
     dev = [e for e in ledger_entries if e.get("kind") == "dev_result" and e.get("name") == name
            and e.get("decision", {}).get("passed") and e["provenance"].get("code") == code
            and e["provenance"].get("model") == manifest["model"]["name"]
-           and e["provenance"].get("model_version") == manifest["model"]["version"]
+           and e["provenance"].get("model_version") == manifest["model"]["config_version"]
            and e["provenance"].get("rules") == manifest.get("rules_hash")
            and e["provenance"].get("data") == manifest["data"]["data_hash"]]
     if not dev:
@@ -62,6 +69,11 @@ def main():
         sys.exit(__doc__)
     mpath = sys.argv[sys.argv.index("--manifest") + 1]
     cmd = sys.argv[sys.argv.index("--") + 1:]
+    if not cmd or cmd[0] not in ALLOWED:
+        sys.exit(f"{cmd[0] if cmd else '(none)'} is blocked in this guard version. Only {sorted(ALLOWED)} may run. "
+                 "confirm, loop and once stay blocked until the bypass of this guard is closed on the GX10 "
+                 "(SYSTEM_PLAN.md section 5); enabling them is a code change to ALLOWED with its own commit, "
+                 "snapshot and human review, never an environment variable")
     cfg_path = os.path.join(ROOT, "config.toml")
     if "--config" in cmd:
         cfg_path = cmd[cmd.index("--config") + 1]
@@ -69,15 +81,23 @@ def main():
     status, detail = store.verify()
     if status not in statelog.GOOD:
         sys.exit(f"log/state not consistent: {status}: {detail}")
-    m = json.load(open(mpath))
-    cur = snapshot.build(m["stage"], cfg_path, m["model"]["weights_digest"], m["model"]["license"],
-                         m["model"]["source"], m["model"]["server"], [e["name"] for e in m["executors"]])
+    real = os.path.realpath(mpath)
+    if not real.startswith(os.path.join(HERE, "snapshots") + os.sep):
+        sys.exit("the manifest must be one written by snapshot.py under system/snapshots/")
+    events, _, _, _ = store.parse()
+    if not any(e.get("kind") == "snapshot_created" and e.get("refs", {}).get("sha256") == snapshot.fsha(real)
+               for e in events):
+        sys.exit("this manifest is not recorded in the project log (snapshot_created): refusing")
+    m = json.load(open(real))
+    cur = snapshot.rebuild(m, cfg_path)          # re-hashes every model file
     diff = snapshot.compare(m, cur)
+    why = snapshot.refusal(cur)
+    if why:
+        sys.exit("setup not runnable: " + "; ".join(why))
     if diff:
         sys.exit(f"setup differs from {mpath}: {diff}; make a new snapshot (a new version) instead")
-    if cmd and cmd[0] in ("loop", "confirm", "purge-raw", "select-baseline"):
-        if os.environ.get("CPE_HUMAN_APPROVED") != cmd[0]:
-            sys.exit(f"{cmd[0]} needs explicit human permission: set CPE_HUMAN_APPROVED={cmd[0]} for this one run")
+    if cmd[0] in NEEDS_APPROVAL and os.environ.get("CPE_HUMAN_APPROVED") != cmd[0]:
+        sys.exit(f"{cmd[0]} needs explicit human permission: set CPE_HUMAN_APPROVED={cmd[0]} for this one run")
     if cmd and cmd[0] == "confirm":
         if m["stage"] != "confirm":
             sys.exit("confirm needs a confirm-stage snapshot")

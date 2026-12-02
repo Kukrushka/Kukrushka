@@ -1,8 +1,13 @@
 """Experiment snapshots: written and checked BEFORE the first model request of a run (smoke included).
 
-  python3 system/snapshot.py create --stage smoke|pilot|confirm [--config config.toml]
-          [--model-digest sha256:...] [--model-license ...] [--model-source ...] [--server "ollama 0.x"]
+  python3 system/snapshot.py create --stage smoke|pilot|confirm --model-kind ollama|dir --model-store PATH
+          [--config config.toml] [--executor NAME ...]
   python3 system/snapshot.py check  system/snapshots/curl-triage/v001/manifest.json [--config ...]
+
+The model is described by system/model_inventory.py from the actual files (every weight blob re-hashed),
+not by a typed-in hash. `create` refuses for every real stage when the inventory is incomplete (model not
+installed, a blob missing or changed, source/quantization/license unknown) or when the inventory name
+differs from config [model].name.
 
 `create` writes system/snapshots/<experiment>/vNNN/manifest.json once (never overwritten; a change makes
 vNNN+1) and records an event. `check` recomputes everything and lists every difference; it changes
@@ -16,8 +21,7 @@ ROOT = os.path.dirname(HERE)
 EXPERIMENT = "curl-triage"
 U = "UNKNOWN"
 # fields that may not be UNKNOWN for a confirm snapshot
-CRITICAL = ["model.name", "model.version", "model.weights_digest", "model.license", "model.source",
-            "git.clean_experiment_code"]
+CRITICAL = ["model.name", "git.clean_experiment_code"]      # plus a complete model inventory
 
 
 def fsha(p):
@@ -36,7 +40,8 @@ def load_cfg(path):
     return p, tomllib.load(open(p, "rb"))
 
 
-def build(stage, cfg_path, model_digest=U, model_license=U, model_source=U, server=U, executors_used=()):
+def build(stage, cfg_path, model_kind=None, model_store=None, executors_used=()):
+    sys.path.insert(0, HERE); import model_inventory
     sys.path.insert(0, os.path.join(ROOT, "engine")); sys.path.insert(0, os.path.join(ROOT, "catalog"))
     import core, run, contracts, bench_curl
     from bench_curl import CurlTriage
@@ -77,8 +82,9 @@ def build(stage, cfg_path, model_digest=U, model_license=U, model_source=U, serv
                     generation=cfg.get("generation", {}), bench=cfg.get("bench", {}), limits=cfg.get("limits", {}),
                     seed=cfg.get("seed", 0)),
         model=dict(name=U if (not name or name.startswith("REPLACE")) else name,
-                   version=m.get("version", U) or U, base_url=m.get("base_url", U),
-                   weights_digest=model_digest, license=model_license, source=model_source, server=server),
+                   config_version=m.get("version", U) or U, base_url=m.get("base_url", U),
+                   store=dict(kind=model_kind or U, path=model_store or U),
+                   inventory=model_inventory.inventory(model_kind, model_store, name)),
         executors=[dict(name=e["name"], version=e.get("version", U), sha256=e.get("sha256", U), status=e["status"])
                    for e in reg if e["name"] in executors_used],
         host=dict(machine=platform.machine() or U, system=platform.system() or U, python=platform.python_version()),
@@ -107,6 +113,31 @@ def unknowns(manifest):
     return sorted(k for k, v in flatten(manifest).items() if v == U)
 
 
+def refusal(m):
+    """Reasons a snapshot for a real run may not be made (empty = may be made)."""
+    sys.path.insert(0, HERE); import model_inventory
+    why = []
+    inv = m["model"]["inventory"]
+    miss = model_inventory.complete(inv)
+    if miss:
+        why.append(f"model inventory incomplete: {miss} {inv.get('problems', [])}")
+    if m["model"]["name"] == U:
+        why.append("config [model].name is not set")
+    elif inv.get("kind") == "ollama" and inv.get("name") not in (m["model"]["name"], m["model"]["name"] + ":latest"):
+        why.append(f"config names {m['model']['name']} but the inventory is of {inv.get('name')}")
+    if m["stage"] == "confirm" and not m["git"]["clean_experiment_code"]:
+        why.append("experiment code has uncommitted changes")
+    if m["stage"] == "confirm" and m["executors"] and any(e["status"] != "VERIFIED" for e in m["executors"]):
+        why.append("an executor is not VERIFIED")
+    return why
+
+
+def rebuild(m, cfg_path):
+    return build(m["stage"], cfg_path, m["model"]["store"]["kind"] if m["model"]["store"]["kind"] != U else None,
+                 m["model"]["store"]["path"] if m["model"]["store"]["path"] != U else None,
+                 [e["name"] for e in m["executors"]])
+
+
 def next_dir():
     base = os.path.join(HERE, "snapshots", EXPERIMENT)
     n = len(glob.glob(os.path.join(base, "v[0-9][0-9][0-9]"))) + 1
@@ -119,19 +150,18 @@ def main():
     ap.add_argument("manifest", nargs="?")
     ap.add_argument("--stage", choices=["smoke", "pilot", "confirm"])
     ap.add_argument("--config", default=os.path.join(ROOT, "config.toml"))
-    ap.add_argument("--model-digest", default=U); ap.add_argument("--model-license", default=U)
-    ap.add_argument("--model-source", default=U); ap.add_argument("--server", default=U)
+    ap.add_argument("--model-kind", choices=["ollama", "dir"]); ap.add_argument("--model-store")
     ap.add_argument("--executor", action="append", default=[])
     a = ap.parse_args()
     if a.cmd == "create":
         if not a.stage:
             sys.exit("--stage is required")
-        m = build(a.stage, a.config, a.model_digest, a.model_license, a.model_source, a.server, a.executor)
+        m = build(a.stage, a.config, a.model_kind, a.model_store, a.executor)
         import time
         m["created"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-        miss = [k for k in CRITICAL if flatten(m).get(k) in (U, False)]
-        if a.stage == "confirm" and miss:
-            sys.exit(f"a confirm snapshot needs these known and clean: {miss}")
+        why = refusal(m)
+        if why:
+            sys.exit("snapshot refused: " + "; ".join(why))
         d = next_dir(); os.makedirs(d)
         path = os.path.join(d, "manifest.json")
         with open(path, "x", encoding="utf-8") as f:            # write-once
@@ -145,8 +175,7 @@ def main():
         print(path); print("UNKNOWN fields:", unknowns(m))
     else:
         m = json.load(open(a.manifest))
-        cur = build(m["stage"], a.config, m["model"]["weights_digest"], m["model"]["license"], m["model"]["source"],
-                    m["model"]["server"], [e["name"] for e in m["executors"]])
+        cur = rebuild(m, a.config)
         diff = compare(m, cur)
         print("differences:", diff or "none"); print("UNKNOWN fields:", unknowns(m))
         sys.exit(1 if diff else 0)

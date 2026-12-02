@@ -50,6 +50,28 @@ def test_crash_between_event_and_state_is_recovered():
     assert s.recover() == ("OK", "nothing to do")           # recover is idempotent
 
 
+def test_crash_before_state_rename_leaves_old_state_and_is_recovered():
+    s = fresh()
+    try:
+        s.append(EV, state_after=dict(BASE_STATE, version=2), _crash_before_rename=True)
+    except SystemExit:
+        pass
+    assert os.path.exists(s.state + ".tmp") and s.read_state()["version"] == 1   # old state intact, never half written
+    assert s.verify()[0] == "STATE_BEHIND_LOG"
+    assert s.recover()[0] == "OK" and not os.path.exists(s.state + ".tmp") and s.read_state()["version"] == 2
+
+
+def test_two_crashes_in_a_row_then_one_recover():
+    s = fresh()
+    for v in (2, 3):
+        try:
+            s.append(EV, state_after=dict(BASE_STATE, version=v), _crash_after_event=True)
+        except (SystemExit, RuntimeError):
+            pass
+    assert s.verify()[0] == "STATE_BEHIND_LOG"     # second append was refused, log has only one extra event
+    assert s.recover()[0] == "OK" and s.read_state()["version"] == 2
+
+
 def test_stale_tmp_state_is_ignored():
     s = fresh()
     open(s.state + ".tmp", "w").write("{half")
@@ -72,6 +94,12 @@ def test_partial_last_line_is_detected_and_only_quarantined_on_request():
     assert st == "OK", (st, msg)
     side = [f for f in os.listdir(s.dir) if f.startswith("events.partial-")]
     assert len(side) == 1 and open(os.path.join(s.dir, side[0])).read().startswith('{"id": "e-000003"')
+    assert oct(os.stat(os.path.join(s.dir, side[0])).st_mode)[-3:] == "600"
+    events, _, _, _ = s.parse()
+    rep = events[-1]
+    assert rep["kind"] == "repair" and rep["refs"]["fragment_sha256"] == hashlib.sha256(
+        open(os.path.join(s.dir, side[0]), "rb").read()).hexdigest()            # repair is logged with the fragment hash
+    assert s.quarantine_partial()[1] == "no partial line"                     # second call: nothing to do
     s.append(EV); assert s.verify()[0] == "OK"
 
 
@@ -136,7 +164,7 @@ def test_snapshot_detects_changes_and_lists_unknowns():
     m["created"] = "2026-12-02T00:00:00"
     again = snapshot.build("smoke", os.path.join(ROOT, "config.example.toml"))
     assert snapshot.compare(m, again) == []
-    assert "model.weights_digest" in snapshot.unknowns(m) and "model.name" in snapshot.unknowns(m)
+    assert "model.inventory.weights_sha256" in snapshot.unknowns(m) and "model.name" in snapshot.unknowns(m)
     assert m["split"]["holdout_equal_to_freeze"] is True and m["split"]["holdout_n"] == 46
     changed = json.loads(json.dumps(m)); changed["code_files"]["engine/core.py"] = "0" * 64
     assert "code_files.engine/core.py" in snapshot.compare(changed, again)
@@ -149,7 +177,9 @@ def _confirm_manifest(**kw):
              git=dict(clean_experiment_code=True, dirty_files=[]),
              split=dict(holdout_equal_to_freeze=True), rules_hash="R", freeze=dict(rules_hash="R"),
              addendum=dict(content=dict(strongest_baseline=dict(value="year_rule"))), data=dict(data_hash="D"),
-             model=dict(name="m", version="v", weights_digest="sha256:1", license="L", source="S", server="srv"))
+             model=dict(name="m", config_version="v",
+                        inventory=dict(source="S", revision="sha256:r", format="gguf", quantization="Q4_K_M",
+                                       weights_sha256="w", license_sha256="l", all_files_verified=True)))
     m.update(kw); return m
 
 
@@ -165,11 +195,27 @@ def test_confirm_guard_accepts_only_the_fully_matching_setup():
                                        "PARADOX")                                                  # dirty refused
     assert guard.confirm_preconditions(_confirm_manifest(), [dict(DEV_OK, provenance=dict(DEV_OK["provenance"], code="def5678"))],
                                        "PARADOX")                                                  # other commit
-    m = _confirm_manifest(); m["model"]["weights_digest"] = "UNKNOWN"
+    m = _confirm_manifest(); m["model"]["inventory"]["weights_sha256"] = "UNKNOWN"
     assert guard.confirm_preconditions(m, [DEV_OK], "PARADOX")                                    # unknown digest
     assert guard.confirm_preconditions(_confirm_manifest(addendum=dict(content={})), [DEV_OK], "PARADOX")
     early = dict(kind="holdout_result", t="2026-12-05T00:00:00")
     assert guard.confirm_preconditions(_confirm_manifest(), [DEV_OK, early], "PARADOX")           # holdout used before
+
+
+def test_guard_blocks_confirm_loop_once_before_any_other_step():
+    """Shows: guard.py refuses these commands first, without reading a manifest or touching the log.
+    Does not show: that run.py cannot be started some other way (that is the OS layer, test_os_boundaries)."""
+    for c in ("confirm", "loop", "once", "purge-raw"):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "guard.py"), "--manifest", "/nonexistent", "--", c],
+                           capture_output=True, text=True)
+        assert r.returncode != 0 and "blocked in this guard version" in r.stderr, (c, r.stderr)
+
+
+def test_guard_rejects_a_manifest_not_made_by_snapshot_py():
+    tmp = tempfile.mkdtemp(); fake = os.path.join(tmp, "manifest.json"); open(fake, "w").write("{}")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "guard.py"), "--manifest", fake, "--", "smoke"],
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "under system/snapshots" in r.stderr, r.stderr
 
 
 def test_engine_code_version_cannot_tell_two_dirty_edits_apart():

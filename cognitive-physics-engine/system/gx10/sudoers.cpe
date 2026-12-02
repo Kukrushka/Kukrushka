@@ -1,0 +1,10 @@
+# Proposed sudo rule for the GX10 (NOT installed; install with: sudo visudo -f /etc/sudoers.d/cpe).
+# Users (UNKNOWN until created on the GX10, see GX10_CHECKLIST.md step 2):
+#   cpe-op   operator account (the human, or a Claude Code session started by the human)
+#   cpe      engine account: owns the project and data/ (mode 700); the only one allowed to reach the model port
+#   cpe-exec executor account: no home, no shell, no network
+# cpe-op cannot read the project or run engine/run.py; it may only start guard.py as cpe.
+# guard.py itself refuses confirm, loop and once in this version.
+Defaults:cpe-op !setenv, env_reset, secure_path="/usr/bin:/bin"
+cpe-op ALL=(cpe) NOPASSWD: /usr/bin/python3 -I /srv/cpe/repo/cognitive-physics-engine/system/guard.py *
+cpe ALL=(cpe-exec) NOPASSWD: /usr/bin/python3 -I /srv/cpe/exec/executor_runner.py *

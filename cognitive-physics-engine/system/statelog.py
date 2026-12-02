@@ -130,12 +130,14 @@ class Store:
         return [l for l in self.read_raw().split("\n") if l.strip()][: len(events)]
 
     # ------------------------------------------------------------ writing
-    def _write_state(self, st):
+    def _write_state(self, st, _crash_before_rename=False):
         tmp = self.state + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(st, f, ensure_ascii=False, indent=1)
             f.write("\n")
             f.flush(); os.fsync(f.fileno())
+        if _crash_before_rename:                         # test hook: crash after the tmp file, before rename
+            raise SystemExit("simulated crash before rename")
         os.replace(tmp, self.state)
         d = os.open(self.dir, os.O_RDONLY)
         try:
@@ -143,7 +145,7 @@ class Store:
         finally:
             os.close(d)
 
-    def append(self, event, state_after=None, _crash_after_event=False):
+    def append(self, event, state_after=None, _crash_after_event=False, _crash_before_rename=False):
         """Append one event; state_after (full new state content, without based_on_event/events_head)
         is required when the state changes. Returns the event id."""
         with self.lock():
@@ -167,7 +169,7 @@ class Store:
             if _crash_after_event:                       # test hook: simulate a crash in the window
                 raise SystemExit("simulated crash after the event was committed")
             events.append(e)
-            self._write_state(self.expected_state(events, line_hash(line)))
+            self._write_state(self.expected_state(events, line_hash(line)), _crash_before_rename)
             return e["id"]
 
     def recover(self):
@@ -198,11 +200,20 @@ class Store:
             cut = raw.rstrip("\n").rfind("\n") + 1 if raw.endswith("\n") else raw.rfind("\n") + 1
             frag = raw[cut:]
             side = os.path.join(self.dir, f"events.partial-{time.strftime('%Y%m%dT%H%M%S')}.txt")
-            with open(side, "w", encoding="utf-8") as f:
+            with open(side, "x", encoding="utf-8") as f:
                 f.write(frag); f.flush(); os.fsync(f.fileno())
+            os.chmod(side, 0o600)
             with open(self.events, "r+b") as f:
                 f.truncate(len(raw[:cut].encode("utf-8"))); f.flush(); os.fsync(f.fileno())
-            return self.verify()[0], f"fragment saved to {os.path.basename(side)}"
+        status = self.verify()[0]
+        if status in GOOD:                               # record the repair itself, so it is not silent
+            self.append(dict(kind="repair", actor="human", where="unknown", claim_status="INFO",
+                             evidence_level="RECORDED",
+                             summary="incomplete last line moved aside by quarantine_partial",
+                             refs=dict(fragment_file=os.path.basename(side),
+                                       fragment_sha256=hashlib.sha256(frag.encode()).hexdigest(),
+                                       fragment_bytes=len(frag.encode()))))
+        return status, f"fragment saved to {os.path.basename(side)}"
 
 
 def schema_problem(e, n, earlier):
