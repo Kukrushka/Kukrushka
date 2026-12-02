@@ -1,0 +1,280 @@
+{
+ "note": "A record here does NOT mean the program is installed, verified or allowed. status stays UNKNOWN until its test_example passes on the GX10 and the result is recorded.",
+ "executors": [
+  {
+   "name": "Python 3 (standard library)",
+   "purpose": "glue code, exact integer/fraction arithmetic, simple simulations, statistics",
+   "inputs": "script + input files",
+   "outputs": "stdout, JSON, files in sandbox",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "small",
+   "time_per_call": "UNKNOWN",
+   "license": "PSF-2.0 (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "SCALE",
+    "STRESS FRACTURE",
+    "MINIATURE",
+    "CONSERVATION",
+    "SYMMETRY BREAK"
+   ],
+   "test_example": "fractions.Fraction sum of 10^4 floats equals the exact rational value",
+   "status": "UNKNOWN",
+   "notes": "present in the cloud container used for development (3.13); not checked on the GX10"
+  },
+  {
+   "name": "NumPy",
+   "purpose": "vectorised numerics, float32/float64 behaviour",
+   "inputs": "arrays",
+   "outputs": "arrays, error statistics",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "depends on array size",
+   "time_per_call": "UNKNOWN",
+   "license": "BSD-3-Clause (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "PRECISION FRACTURE",
+    "SCALE",
+    "ENTROPY"
+   ],
+   "test_example": "float32 naive vs Kahan sum of 10^6 values compared with an exact reference",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "SciPy",
+   "purpose": "statistics, optimisation, ODE solvers, signal processing",
+   "inputs": "arrays, functions",
+   "outputs": "fits, test statistics, trajectories",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "moderate",
+   "time_per_call": "UNKNOWN",
+   "license": "BSD-3-Clause (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "EQUILIBRIUM",
+    "RESONANCE",
+    "DAMPING",
+    "TUNED FILTER",
+    "SIGNAL EXTRACTION"
+   ],
+   "test_example": "solve damped oscillator ODE and compare decay rate with the analytic value",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "SymPy / mpmath",
+   "purpose": "symbolic algebra, arbitrary precision reference values",
+   "inputs": "expressions",
+   "outputs": "simplified expressions, high-precision numbers",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "small",
+   "time_per_call": "UNKNOWN",
+   "license": "BSD-3-Clause (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "OMEGA",
+    "PARADOX",
+    "PRECISION FRACTURE"
+   ],
+   "test_example": "mpmath 50-digit reference for a series; float64 error within the predicted bound",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "Hypothesis (property-based testing)",
+   "purpose": "generate inputs that try to break a stated invariant",
+   "inputs": "Python function + property",
+   "outputs": "counterexample or 'not found within N examples'",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "small",
+   "time_per_call": "UNKNOWN",
+   "license": "MPL-2.0 (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "INVARIANT FUZZ",
+    "FALSIFIER",
+    "SYMMETRY BREAK",
+    "ADVERSARIAL FUZZING"
+   ],
+   "test_example": "finds the known counterexample to a deliberately broken round-trip function",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "Z3 (SMT solver)",
+   "purpose": "decide whether constraints can be satisfied together",
+   "inputs": "constraints",
+   "outputs": "sat + model, or unsat",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "small to large (problem dependent)",
+   "time_per_call": "UNKNOWN",
+   "license": "MIT (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "DEADLOCK",
+    "COUNTERWEIGHT",
+    "TENSION"
+   ],
+   "test_example": "two contradictory requirements -> unsat; relaxed -> sat with a model",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "NetworkX",
+   "purpose": "graphs: flows, bottlenecks, dependencies",
+   "inputs": "graph description",
+   "outputs": "cuts, paths, centrality",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "small",
+   "time_per_call": "UNKNOWN",
+   "license": "BSD-3-Clause (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "VALVE",
+    "BOTTLENECK MAP",
+    "GRAVITY",
+    "CONSTRAINT FLOW MAP"
+   ],
+   "test_example": "max-flow/min-cut on a 6-node example equals the hand-computed value",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "pandas",
+   "purpose": "tabular data handling for real datasets",
+   "inputs": "CSV/JSON",
+   "outputs": "tables, aggregates",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "depends on data",
+   "time_per_call": "UNKNOWN",
+   "license": "BSD-3-Clause (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "FILTER",
+    "LENS",
+    "SIGNAL EXTRACTION"
+   ],
+   "test_example": "group-by aggregate on a fixture matches a hand-computed table",
+   "status": "UNKNOWN",
+   "notes": ""
+  },
+  {
+   "name": "Blender (headless, bpy)",
+   "purpose": "geometry, 3D models, rendering, rigid-body physics where geometry matters",
+   "inputs": "Python script for bpy + assets",
+   "outputs": ".blend/.glb/.png files, measured geometry",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "large (GB-scale install, GPU optional)",
+   "time_per_call": "UNKNOWN",
+   "license": "GPL-2.0-or-later (bpy scripts distributed together with Blender fall under GPL; check before selling plugins) (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "PROJECTION",
+    "LENS",
+    "SCALE (geometric)",
+    "STRESS FRACTURE (geometric)"
+   ],
+   "test_example": "headless script builds a cube of edge 2, reports volume 8.0 and renders a PNG of the expected size",
+   "status": "UNKNOWN",
+   "notes": "only for tasks that genuinely need geometry or 3D visualisation; official Linux ARM64 build availability for the GX10: UNKNOWN"
+  },
+  {
+   "name": "Local model server (Ollama, vLLM or llama.cpp)",
+   "purpose": "run the language model locally",
+   "inputs": "prompts over an OpenAI-compatible local endpoint",
+   "outputs": "text",
+   "version": "UNKNOWN",
+   "gx10_arm64_compatibility": "UNKNOWN",
+   "install_size": "UNKNOWN",
+   "memory": "large (model dependent)",
+   "time_per_call": "UNKNOWN",
+   "license": "Ollama MIT / vLLM Apache-2.0 / llama.cpp MIT; MODEL WEIGHTS have their own licences (re-verify at install)",
+   "local_only": true,
+   "permissions": {
+    "network": false,
+    "install": false,
+    "write": "sandbox directory only",
+    "gpu": "only if listed"
+   },
+   "used_by_tools": [
+    "all (layer 1)"
+   ],
+   "test_example": "engine/run.py smoke passes on 127.0.0.1 with outbound traffic blocked",
+   "status": "UNKNOWN",
+   "notes": "the experiment's current requirement; exact server, model and version not chosen yet"
+  }
+ ]
+}
