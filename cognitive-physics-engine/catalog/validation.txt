@@ -27,7 +27,7 @@
   INTERVENTION AUDIT: OK
   CLAIM ROBUSTNESS: J: TRUE ZERO -> PRECISION FRACTURE does not connect; J: PRECISION FRACTURE -> STRESS FRACTURE does not connect
 
-== search space {'base_tools_excluding_EVIDENCE': 24, 'unordered_pairs_total': 276, 'unordered_pairs_used': 37, 'ordered_untried_pairs_that_connect_and_end_in_a_check': 24}
+== search space {'base_tools_in_search': 24, 'excluded_from_search': ['EVIDENCE'], 'unordered_pairs': 276, 'unordered_pairs_used_by_composites': 37, 'ordered_pairs': 552, 'ordered_pairs_new': 28, 'of_which_reversals_of_existing': 4}
 == semantic fields complete for 0/25 base tools (types alone do not check meaning)
 == fixes re-checked
   OK  BASELINE SHIFT [composite] SCALE -> EQUILIBRIUM

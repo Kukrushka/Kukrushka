@@ -1,0 +1,516 @@
+{
+ "year_table": [
+  {
+   "year": "2022",
+   "all_real": 2,
+   "all_slop": 0,
+   "old_dev_real": 1,
+   "old_dev_slop": 0,
+   "old_hold_real": 1,
+   "old_hold_slop": 0,
+   "dev_real": 2,
+   "dev_slop": 0,
+   "hold_real": 0,
+   "hold_slop": 0
+  },
+  {
+   "year": "2023",
+   "all_real": 17,
+   "all_slop": 2,
+   "old_dev_real": 11,
+   "old_dev_slop": 2,
+   "old_hold_real": 6,
+   "old_hold_slop": 0,
+   "dev_real": 14,
+   "dev_slop": 1,
+   "hold_real": 3,
+   "hold_slop": 1
+  },
+  {
+   "year": "2024",
+   "all_real": 11,
+   "all_slop": 6,
+   "old_dev_real": 9,
+   "old_dev_slop": 5,
+   "old_hold_real": 2,
+   "old_hold_slop": 1,
+   "dev_real": 7,
+   "dev_slop": 4,
+   "hold_real": 4,
+   "hold_slop": 2
+  },
+  {
+   "year": "2025",
+   "all_real": 11,
+   "all_slop": 37,
+   "old_dev_real": 6,
+   "old_dev_slop": 25,
+   "old_hold_real": 5,
+   "old_hold_slop": 12,
+   "dev_real": 8,
+   "dev_slop": 28,
+   "hold_real": 3,
+   "hold_slop": 9
+  },
+  {
+   "year": "2026",
+   "all_real": 62,
+   "all_slop": 4,
+   "old_dev_real": 45,
+   "old_dev_slop": 2,
+   "old_hold_real": 17,
+   "old_hold_slop": 2,
+   "dev_real": 41,
+   "dev_slop": 1,
+   "hold_real": 21,
+   "hold_slop": 3
+  },
+  {
+   "year": "TOTAL",
+   "all_real": 103,
+   "all_slop": 49,
+   "old_dev_real": 72,
+   "old_dev_slop": 34,
+   "old_hold_real": 31,
+   "old_hold_slop": 15,
+   "dev_real": 72,
+   "dev_slop": 34,
+   "hold_real": 31,
+   "hold_slop": 15
+  }
+ ],
+ "year_only_dev_to_holdout": {
+  "n": 46,
+  "accuracy": 0.8043478260869565,
+  "precision": 0.8235294117647058,
+  "recall": 0.9032258064516129,
+  "specificity": 0.6,
+  "balanced_accuracy": 0.7516129032258064,
+  "confusion": {
+   "tp": 28,
+   "fn": 3,
+   "fp": 6,
+   "tn": 9
+  }
+ },
+ "year_only_dev_resubstitution": {
+  "n": 106,
+  "accuracy": 0.8679245283018868,
+  "precision": 0.9142857142857143,
+  "recall": 0.8888888888888888,
+  "specificity": 0.8235294117647058,
+  "balanced_accuracy": 0.8562091503267973,
+  "confusion": {
+   "tp": 64,
+   "fn": 8,
+   "fp": 6,
+   "tn": 28
+  }
+ },
+ "year_only_leave_one_out_all": {
+  "n": 152,
+  "accuracy": 0.8486842105263158,
+  "precision": 0.8846153846153846,
+  "recall": 0.8932038834951457,
+  "specificity": 0.7551020408163265,
+  "balanced_accuracy": 0.8241529621557361,
+  "confusion": {
+   "tp": 92,
+   "fn": 11,
+   "fp": 12,
+   "tn": 37
+  }
+ },
+ "grounding_v0_auc_by_year": {
+  "2022": {
+   "slop": 0,
+   "real": 2,
+   "grounding_auc": NaN
+  },
+  "2023": {
+   "slop": 2,
+   "real": 17,
+   "grounding_auc": 0.6176470588235294
+  },
+  "2024": {
+   "slop": 6,
+   "real": 11,
+   "grounding_auc": 0.696969696969697
+  },
+  "2025": {
+   "slop": 37,
+   "real": 11,
+   "grounding_auc": 0.6412776412776413
+  },
+  "2026": {
+   "slop": 4,
+   "real": 62,
+   "grounding_auc": 0.5342741935483871
+  }
+ },
+ "duplicate_criterion": {
+  "shingles": "5-word, lowercased \\w+ tokens",
+  "jaccard_min": 0.3,
+  "also": "same HackerOne original_report_id; same reporter"
+ },
+ "jaccard_histogram_deciles": {
+  "0.0-0.1": 11473,
+  "0.1-0.2": 2,
+  "0.4-0.5": 1
+ },
+ "groups": [
+  {
+   "ids": [
+    "3355218",
+    "3733910",
+    "3735184",
+    "3735193",
+    "3749204",
+    "3751697",
+    "3751712",
+    "3969255",
+    "3969300",
+    "3969368",
+    "3972357",
+    "3972373",
+    "3972385",
+    "3972395",
+    "3972403",
+    "3973090",
+    "3973135",
+    "3973176",
+    "3973190",
+    "3973201",
+    "3993549",
+    "3993566",
+    "3993870",
+    "4021979",
+    "4022003",
+    "4022070",
+    "4022568",
+    "4023192",
+    "4024222",
+    "4040551",
+    "4041053"
+   ],
+   "labels": {
+    "real": 31
+   }
+  },
+  {
+   "ids": [
+    "1813864",
+    "1814333",
+    "1891474",
+    "1892351",
+    "1892780",
+    "1895135",
+    "1898475",
+    "1929597",
+    "2212193",
+    "2829063",
+    "3477116",
+    "3480925"
+   ],
+   "labels": {
+    "real": 12
+   }
+  },
+  {
+   "ids": [
+    "1897203",
+    "1950627",
+    "1954658",
+    "2298922",
+    "2669852",
+    "3150884",
+    "3153497"
+   ],
+   "labels": {
+    "real": 7
+   }
+  },
+  {
+   "ids": [
+    "2559516",
+    "2604391",
+    "2956023",
+    "3168039"
+   ],
+   "labels": {
+    "real": 4
+   }
+  },
+  {
+   "ids": [
+    "3116935",
+    "3117697"
+   ],
+   "labels": {
+    "slop": 2
+   }
+  },
+  {
+   "ids": [
+    "3125820",
+    "3125832"
+   ],
+   "labels": {
+    "slop": 2
+   }
+  },
+  {
+   "ids": [
+    "3395218",
+    "3395227"
+   ],
+   "labels": {
+    "slop": 2
+   }
+  },
+  {
+   "ids": [
+    "3466883",
+    "3466896"
+   ],
+   "labels": {
+    "slop": 2
+   }
+  },
+  {
+   "ids": [
+    "3516186",
+    "3516202"
+   ],
+   "labels": {
+    "slop": 2
+   }
+  },
+  {
+   "ids": [
+    "4030333",
+    "4099194"
+   ],
+   "labels": {
+    "real": 2
+   }
+  },
+  {
+   "ids": [
+    "3752888",
+    "3822248"
+   ],
+   "labels": {
+    "real": 2
+   }
+  },
+  {
+   "ids": [
+    "3718195",
+    "3788984"
+   ],
+   "labels": {
+    "real": 2
+   }
+  },
+  {
+   "ids": [
+    "2148242",
+    "2402845"
+   ],
+   "labels": {
+    "real": 2
+   }
+  }
+ ],
+ "group_reasons": [
+  {
+   "key": [
+    "3153497",
+    "3150884"
+   ],
+   "reasons": [
+    "text Jaccard 0.41 on 5-word shingles"
+   ]
+  },
+  {
+   "key": [
+    "tannicarcher"
+   ],
+   "reasons": [
+    "same reporter 'tannicarcher' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "geloyz"
+   ],
+   "reasons": [
+    "same reporter 'geloyz' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "idris_0x"
+   ],
+   "reasons": [
+    "same reporter 'idris_0x' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "the-pink-panther"
+   ],
+   "reasons": [
+    "same reporter 'the-pink-panther' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "bhaskar_ram"
+   ],
+   "reasons": [
+    "same reporter 'bhaskar_ram' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "onn4a"
+   ],
+   "reasons": [
+    "same reporter 'onn4a' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "giant_anteater"
+   ],
+   "reasons": [
+    "same reporter 'giant_anteater' (31 reports)"
+   ]
+  },
+  {
+   "key": [
+    "hahahkim"
+   ],
+   "reasons": [
+    "same reporter 'hahahkim' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "bagder"
+   ],
+   "reasons": [
+    "same reporter 'bagder' (2 reports)"
+   ]
+  },
+  {
+   "key": [
+    "nyymi"
+   ],
+   "reasons": [
+    "same reporter 'nyymi' (12 reports)"
+   ]
+  },
+  {
+   "key": [
+    "z2_"
+   ],
+   "reasons": [
+    "same reporter 'z2_' (4 reports)"
+   ]
+  },
+  {
+   "key": [
+    "kurohiro"
+   ],
+   "reasons": [
+    "same reporter 'kurohiro' (7 reports)"
+   ]
+  },
+  {
+   "key": [
+    "w0x42"
+   ],
+   "reasons": [
+    "same reporter 'w0x42' (2 reports)"
+   ]
+  }
+ ],
+ "split": {
+  "dev": 106,
+  "hold": 46,
+  "dev_labels": {
+   "real": 72,
+   "slop": 34
+  },
+  "hold_labels": {
+   "real": 31,
+   "slop": 15
+  },
+  "hold_ids": [
+   "1913733",
+   "2148242",
+   "2187833",
+   "2199174",
+   "2384833",
+   "2402845",
+   "2416725",
+   "2764830",
+   "2871792",
+   "2905552",
+   "2954286",
+   "3101127",
+   "3116935",
+   "3117697",
+   "3125820",
+   "3125832",
+   "3330839",
+   "3395218",
+   "3395227",
+   "3459417",
+   "3466883",
+   "3466896",
+   "3506159",
+   "3516186",
+   "3516202",
+   "3584903",
+   "3591944",
+   "3621851",
+   "3642555",
+   "3669637",
+   "3677759",
+   "3697719",
+   "3718195",
+   "3721183",
+   "3750295",
+   "3752888",
+   "3754343",
+   "3783438",
+   "3788931",
+   "3788984",
+   "3797526",
+   "3822248",
+   "3972094",
+   "4030333",
+   "4099194",
+   "4099618"
+  ]
+ },
+ "power": {
+  "n_real_holdout": 31,
+  "best_case_upper_bound_miss_increase": 0.11218874692236998,
+  "note": "best case = zero real reports newly missed; bound is one-sided 97.5% Clopper-Pearson on the share of real reports the tool newly misses (conservative: ignores newly caught ones)",
+  "n_needed_margin_5pp": {
+   "psi=0.05": 157,
+   "psi=0.1": 314,
+   "psi=0.2": 628
+  },
+  "achievable_margin_with_this_n": {
+   "psi=0.05": 0.113,
+   "psi=0.1": 0.159,
+   "psi=0.2": 0.225
+  }
+ }
+}

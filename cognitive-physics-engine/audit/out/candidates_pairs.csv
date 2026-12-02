@@ -1,0 +1,553 @@
+chain,status,reason
+FLIP -> PARADOX,new,type-checks and ends in a check
+FLIP -> OMEGA,excluded,no type link FLIP->OMEGA
+FLIP -> MIRROR,excluded,no type link FLIP->MIRROR
+FLIP -> LENS,excluded,no type link FLIP->LENS
+FLIP -> REFRACTION,excluded,no type link FLIP->REFRACTION
+FLIP -> PROJECTION,excluded,no type link FLIP->PROJECTION
+FLIP -> FILTER,excluded,no type link FLIP->FILTER
+FLIP -> PRESSURE,excluded,no type link FLIP->PRESSURE
+FLIP -> FRICTION,excluded,no type link FLIP->FRICTION
+FLIP -> TENSION,excluded,no type link FLIP->TENSION
+FLIP -> RESONANCE,excluded,no type link FLIP->RESONANCE
+FLIP -> DAMPING,excluded,no type link FLIP->DAMPING
+FLIP -> EROSION,excluded,no type link FLIP->EROSION
+FLIP -> CALIBRATION,excluded,no type link FLIP->CALIBRATION
+FLIP -> VALVE,excluded,no type link FLIP->VALVE
+FLIP -> EQUILIBRIUM,excluded,ends with EQUILIBRIUM whose outputs ['EQUILIBRIUM_STATE'] are not a check
+FLIP -> SCALE,new,reversal of an existing composite
+FLIP -> INTERFERENCE,excluded,no type link FLIP->INTERFERENCE
+FLIP -> GRAVITY,excluded,no type link FLIP->GRAVITY
+FLIP -> ENTROPY,excluded,no type link FLIP->ENTROPY
+FLIP -> CATALYST,excluded,no type link FLIP->CATALYST
+FLIP -> INDUCTION,excluded,no type link FLIP->INDUCTION
+FLIP -> CONSERVATION,excluded,no type link FLIP->CONSERVATION
+PARADOX -> FLIP,excluded,no type link PARADOX->FLIP
+PARADOX -> OMEGA,excluded,no type link PARADOX->OMEGA
+PARADOX -> MIRROR,excluded,no type link PARADOX->MIRROR
+PARADOX -> LENS,excluded,no type link PARADOX->LENS
+PARADOX -> REFRACTION,excluded,no type link PARADOX->REFRACTION
+PARADOX -> PROJECTION,excluded,no type link PARADOX->PROJECTION
+PARADOX -> FILTER,excluded,no type link PARADOX->FILTER
+PARADOX -> PRESSURE,new,reversal of an existing composite
+PARADOX -> FRICTION,excluded,no type link PARADOX->FRICTION
+PARADOX -> TENSION,excluded,no type link PARADOX->TENSION
+PARADOX -> RESONANCE,excluded,no type link PARADOX->RESONANCE
+PARADOX -> DAMPING,excluded,no type link PARADOX->DAMPING
+PARADOX -> EROSION,excluded,no type link PARADOX->EROSION
+PARADOX -> CALIBRATION,excluded,no type link PARADOX->CALIBRATION
+PARADOX -> VALVE,excluded,no type link PARADOX->VALVE
+PARADOX -> EQUILIBRIUM,excluded,no type link PARADOX->EQUILIBRIUM
+PARADOX -> SCALE,new,type-checks and ends in a check
+PARADOX -> INTERFERENCE,excluded,no type link PARADOX->INTERFERENCE
+PARADOX -> GRAVITY,excluded,no type link PARADOX->GRAVITY
+PARADOX -> ENTROPY,excluded,no type link PARADOX->ENTROPY
+PARADOX -> CATALYST,excluded,no type link PARADOX->CATALYST
+PARADOX -> INDUCTION,excluded,no type link PARADOX->INDUCTION
+PARADOX -> CONSERVATION,excluded,no type link PARADOX->CONSERVATION
+OMEGA -> FLIP,excluded,no type link OMEGA->FLIP
+OMEGA -> PARADOX,new,type-checks and ends in a check
+OMEGA -> MIRROR,excluded,no type link OMEGA->MIRROR
+OMEGA -> LENS,excluded,no type link OMEGA->LENS
+OMEGA -> REFRACTION,excluded,no type link OMEGA->REFRACTION
+OMEGA -> PROJECTION,excluded,no type link OMEGA->PROJECTION
+OMEGA -> FILTER,excluded,no type link OMEGA->FILTER
+OMEGA -> PRESSURE,excluded,no type link OMEGA->PRESSURE
+OMEGA -> FRICTION,excluded,no type link OMEGA->FRICTION
+OMEGA -> TENSION,excluded,no type link OMEGA->TENSION
+OMEGA -> RESONANCE,excluded,no type link OMEGA->RESONANCE
+OMEGA -> DAMPING,excluded,no type link OMEGA->DAMPING
+OMEGA -> EROSION,excluded,no type link OMEGA->EROSION
+OMEGA -> CALIBRATION,excluded,no type link OMEGA->CALIBRATION
+OMEGA -> VALVE,excluded,no type link OMEGA->VALVE
+OMEGA -> EQUILIBRIUM,excluded,no type link OMEGA->EQUILIBRIUM
+OMEGA -> SCALE,excluded,no type link OMEGA->SCALE
+OMEGA -> INTERFERENCE,excluded,no type link OMEGA->INTERFERENCE
+OMEGA -> GRAVITY,excluded,no type link OMEGA->GRAVITY
+OMEGA -> ENTROPY,excluded,no type link OMEGA->ENTROPY
+OMEGA -> CATALYST,excluded,no type link OMEGA->CATALYST
+OMEGA -> INDUCTION,excluded,no type link OMEGA->INDUCTION
+OMEGA -> CONSERVATION,excluded,no type link OMEGA->CONSERVATION
+MIRROR -> FLIP,excluded,no type link MIRROR->FLIP
+MIRROR -> PARADOX,excluded,no type link MIRROR->PARADOX
+MIRROR -> OMEGA,excluded,no type link MIRROR->OMEGA
+MIRROR -> LENS,excluded,already a composite or pipeline
+MIRROR -> REFRACTION,excluded,no type link MIRROR->REFRACTION
+MIRROR -> PROJECTION,excluded,no type link MIRROR->PROJECTION
+MIRROR -> FILTER,excluded,ends with FILTER whose outputs ['FILTERED_DATA'] are not a check
+MIRROR -> PRESSURE,excluded,already a composite or pipeline
+MIRROR -> FRICTION,excluded,ends with FRICTION whose outputs ['LOSS_MAP'] are not a check
+MIRROR -> TENSION,excluded,no type link MIRROR->TENSION
+MIRROR -> RESONANCE,excluded,no type link MIRROR->RESONANCE
+MIRROR -> DAMPING,excluded,no type link MIRROR->DAMPING
+MIRROR -> EROSION,excluded,no type link MIRROR->EROSION
+MIRROR -> CALIBRATION,excluded,no type link MIRROR->CALIBRATION
+MIRROR -> VALVE,excluded,ends with VALVE whose outputs ['CONTROL_POINTS'] are not a check
+MIRROR -> EQUILIBRIUM,excluded,no type link MIRROR->EQUILIBRIUM
+MIRROR -> SCALE,excluded,no type link MIRROR->SCALE
+MIRROR -> INTERFERENCE,excluded,no type link MIRROR->INTERFERENCE
+MIRROR -> GRAVITY,excluded,ends with GRAVITY whose outputs ['DOMINANT_FACTOR'] are not a check
+MIRROR -> ENTROPY,excluded,no type link MIRROR->ENTROPY
+MIRROR -> CATALYST,excluded,no type link MIRROR->CATALYST
+MIRROR -> INDUCTION,excluded,no type link MIRROR->INDUCTION
+MIRROR -> CONSERVATION,excluded,no type link MIRROR->CONSERVATION
+LENS -> FLIP,excluded,no type link LENS->FLIP
+LENS -> PARADOX,new,type-checks and ends in a check
+LENS -> OMEGA,excluded,no type link LENS->OMEGA
+LENS -> MIRROR,excluded,no type link LENS->MIRROR
+LENS -> REFRACTION,excluded,no type link LENS->REFRACTION
+LENS -> PROJECTION,excluded,ends with PROJECTION whose outputs ['SIMPLE_MODEL'] are not a check
+LENS -> FILTER,excluded,ends with FILTER whose outputs ['FILTERED_DATA'] are not a check
+LENS -> PRESSURE,excluded,no type link LENS->PRESSURE
+LENS -> FRICTION,excluded,already a composite or pipeline
+LENS -> TENSION,excluded,no type link LENS->TENSION
+LENS -> RESONANCE,excluded,ends with RESONANCE whose outputs ['LOOP'] are not a check
+LENS -> DAMPING,excluded,no type link LENS->DAMPING
+LENS -> EROSION,excluded,no type link LENS->EROSION
+LENS -> CALIBRATION,excluded,no type link LENS->CALIBRATION
+LENS -> VALVE,excluded,no type link LENS->VALVE
+LENS -> EQUILIBRIUM,excluded,no type link LENS->EQUILIBRIUM
+LENS -> SCALE,excluded,already a composite or pipeline
+LENS -> INTERFERENCE,excluded,no type link LENS->INTERFERENCE
+LENS -> GRAVITY,excluded,no type link LENS->GRAVITY
+LENS -> ENTROPY,excluded,no type link LENS->ENTROPY
+LENS -> CATALYST,excluded,no type link LENS->CATALYST
+LENS -> INDUCTION,excluded,no type link LENS->INDUCTION
+LENS -> CONSERVATION,excluded,no type link LENS->CONSERVATION
+REFRACTION -> FLIP,excluded,no type link REFRACTION->FLIP
+REFRACTION -> PARADOX,new,type-checks and ends in a check
+REFRACTION -> OMEGA,excluded,no type link REFRACTION->OMEGA
+REFRACTION -> MIRROR,excluded,no type link REFRACTION->MIRROR
+REFRACTION -> LENS,excluded,no type link REFRACTION->LENS
+REFRACTION -> PROJECTION,excluded,ends with PROJECTION whose outputs ['SIMPLE_MODEL'] are not a check
+REFRACTION -> FILTER,excluded,already a composite or pipeline
+REFRACTION -> PRESSURE,excluded,no type link REFRACTION->PRESSURE
+REFRACTION -> FRICTION,excluded,no type link REFRACTION->FRICTION
+REFRACTION -> TENSION,excluded,no type link REFRACTION->TENSION
+REFRACTION -> RESONANCE,excluded,no type link REFRACTION->RESONANCE
+REFRACTION -> DAMPING,excluded,no type link REFRACTION->DAMPING
+REFRACTION -> EROSION,excluded,no type link REFRACTION->EROSION
+REFRACTION -> CALIBRATION,excluded,no type link REFRACTION->CALIBRATION
+REFRACTION -> VALVE,excluded,no type link REFRACTION->VALVE
+REFRACTION -> EQUILIBRIUM,excluded,no type link REFRACTION->EQUILIBRIUM
+REFRACTION -> SCALE,excluded,no type link REFRACTION->SCALE
+REFRACTION -> INTERFERENCE,excluded,no type link REFRACTION->INTERFERENCE
+REFRACTION -> GRAVITY,excluded,no type link REFRACTION->GRAVITY
+REFRACTION -> ENTROPY,excluded,no type link REFRACTION->ENTROPY
+REFRACTION -> CATALYST,excluded,no type link REFRACTION->CATALYST
+REFRACTION -> INDUCTION,excluded,no type link REFRACTION->INDUCTION
+REFRACTION -> CONSERVATION,excluded,no type link REFRACTION->CONSERVATION
+PROJECTION -> FLIP,excluded,no type link PROJECTION->FLIP
+PROJECTION -> PARADOX,new,type-checks and ends in a check
+PROJECTION -> OMEGA,new,type-checks and ends in a check
+PROJECTION -> MIRROR,excluded,no type link PROJECTION->MIRROR
+PROJECTION -> LENS,excluded,no type link PROJECTION->LENS
+PROJECTION -> REFRACTION,excluded,already a composite or pipeline
+PROJECTION -> FILTER,excluded,no type link PROJECTION->FILTER
+PROJECTION -> PRESSURE,excluded,no type link PROJECTION->PRESSURE
+PROJECTION -> FRICTION,excluded,no type link PROJECTION->FRICTION
+PROJECTION -> TENSION,excluded,no type link PROJECTION->TENSION
+PROJECTION -> RESONANCE,excluded,no type link PROJECTION->RESONANCE
+PROJECTION -> DAMPING,excluded,no type link PROJECTION->DAMPING
+PROJECTION -> EROSION,excluded,no type link PROJECTION->EROSION
+PROJECTION -> CALIBRATION,excluded,already a composite or pipeline
+PROJECTION -> VALVE,excluded,no type link PROJECTION->VALVE
+PROJECTION -> EQUILIBRIUM,excluded,no type link PROJECTION->EQUILIBRIUM
+PROJECTION -> SCALE,new,type-checks and ends in a check
+PROJECTION -> INTERFERENCE,excluded,already a composite or pipeline
+PROJECTION -> GRAVITY,excluded,no type link PROJECTION->GRAVITY
+PROJECTION -> ENTROPY,excluded,no type link PROJECTION->ENTROPY
+PROJECTION -> CATALYST,excluded,no type link PROJECTION->CATALYST
+PROJECTION -> INDUCTION,excluded,no type link PROJECTION->INDUCTION
+PROJECTION -> CONSERVATION,excluded,no type link PROJECTION->CONSERVATION
+FILTER -> FLIP,excluded,no type link FILTER->FLIP
+FILTER -> PARADOX,excluded,no type link FILTER->PARADOX
+FILTER -> OMEGA,new,type-checks and ends in a check
+FILTER -> MIRROR,excluded,no type link FILTER->MIRROR
+FILTER -> LENS,excluded,ends with LENS whose outputs ['SCALE_VIEWS'] are not a check
+FILTER -> REFRACTION,excluded,no type link FILTER->REFRACTION
+FILTER -> PROJECTION,excluded,no type link FILTER->PROJECTION
+FILTER -> PRESSURE,excluded,no type link FILTER->PRESSURE
+FILTER -> FRICTION,excluded,no type link FILTER->FRICTION
+FILTER -> TENSION,excluded,no type link FILTER->TENSION
+FILTER -> RESONANCE,excluded,already a composite or pipeline
+FILTER -> DAMPING,excluded,no type link FILTER->DAMPING
+FILTER -> EROSION,excluded,no type link FILTER->EROSION
+FILTER -> CALIBRATION,excluded,no type link FILTER->CALIBRATION
+FILTER -> VALVE,excluded,no type link FILTER->VALVE
+FILTER -> EQUILIBRIUM,excluded,no type link FILTER->EQUILIBRIUM
+FILTER -> SCALE,excluded,no type link FILTER->SCALE
+FILTER -> INTERFERENCE,excluded,no type link FILTER->INTERFERENCE
+FILTER -> GRAVITY,excluded,no type link FILTER->GRAVITY
+FILTER -> ENTROPY,excluded,no type link FILTER->ENTROPY
+FILTER -> CATALYST,excluded,no type link FILTER->CATALYST
+FILTER -> INDUCTION,excluded,no type link FILTER->INDUCTION
+FILTER -> CONSERVATION,excluded,no type link FILTER->CONSERVATION
+PRESSURE -> FLIP,excluded,no type link PRESSURE->FLIP
+PRESSURE -> PARADOX,excluded,already a composite or pipeline
+PRESSURE -> OMEGA,excluded,no type link PRESSURE->OMEGA
+PRESSURE -> MIRROR,excluded,no type link PRESSURE->MIRROR
+PRESSURE -> LENS,excluded,no type link PRESSURE->LENS
+PRESSURE -> REFRACTION,excluded,no type link PRESSURE->REFRACTION
+PRESSURE -> PROJECTION,excluded,no type link PRESSURE->PROJECTION
+PRESSURE -> FILTER,excluded,no type link PRESSURE->FILTER
+PRESSURE -> FRICTION,excluded,ends with FRICTION whose outputs ['LOSS_MAP'] are not a check
+PRESSURE -> TENSION,excluded,no type link PRESSURE->TENSION
+PRESSURE -> RESONANCE,excluded,no type link PRESSURE->RESONANCE
+PRESSURE -> DAMPING,excluded,already a composite or pipeline
+PRESSURE -> EROSION,excluded,already a composite or pipeline
+PRESSURE -> CALIBRATION,excluded,no type link PRESSURE->CALIBRATION
+PRESSURE -> VALVE,excluded,ends with VALVE whose outputs ['CONTROL_POINTS'] are not a check
+PRESSURE -> EQUILIBRIUM,excluded,no type link PRESSURE->EQUILIBRIUM
+PRESSURE -> SCALE,excluded,already a composite or pipeline
+PRESSURE -> INTERFERENCE,excluded,no type link PRESSURE->INTERFERENCE
+PRESSURE -> GRAVITY,excluded,no type link PRESSURE->GRAVITY
+PRESSURE -> ENTROPY,excluded,no type link PRESSURE->ENTROPY
+PRESSURE -> CATALYST,excluded,no type link PRESSURE->CATALYST
+PRESSURE -> INDUCTION,excluded,no type link PRESSURE->INDUCTION
+PRESSURE -> CONSERVATION,excluded,no type link PRESSURE->CONSERVATION
+FRICTION -> FLIP,excluded,no type link FRICTION->FLIP
+FRICTION -> PARADOX,excluded,no type link FRICTION->PARADOX
+FRICTION -> OMEGA,excluded,no type link FRICTION->OMEGA
+FRICTION -> MIRROR,excluded,no type link FRICTION->MIRROR
+FRICTION -> LENS,excluded,no type link FRICTION->LENS
+FRICTION -> REFRACTION,excluded,no type link FRICTION->REFRACTION
+FRICTION -> PROJECTION,excluded,no type link FRICTION->PROJECTION
+FRICTION -> FILTER,excluded,no type link FRICTION->FILTER
+FRICTION -> PRESSURE,excluded,no type link FRICTION->PRESSURE
+FRICTION -> TENSION,excluded,no type link FRICTION->TENSION
+FRICTION -> RESONANCE,excluded,no type link FRICTION->RESONANCE
+FRICTION -> DAMPING,excluded,no type link FRICTION->DAMPING
+FRICTION -> EROSION,excluded,ends with EROSION whose outputs ['DEGRADATION_FORECAST'] are not a check
+FRICTION -> CALIBRATION,excluded,no type link FRICTION->CALIBRATION
+FRICTION -> VALVE,excluded,already a composite or pipeline
+FRICTION -> EQUILIBRIUM,excluded,no type link FRICTION->EQUILIBRIUM
+FRICTION -> SCALE,excluded,no type link FRICTION->SCALE
+FRICTION -> INTERFERENCE,excluded,no type link FRICTION->INTERFERENCE
+FRICTION -> GRAVITY,excluded,ends with GRAVITY whose outputs ['DOMINANT_FACTOR'] are not a check
+FRICTION -> ENTROPY,excluded,no type link FRICTION->ENTROPY
+FRICTION -> CATALYST,excluded,no type link FRICTION->CATALYST
+FRICTION -> INDUCTION,excluded,no type link FRICTION->INDUCTION
+FRICTION -> CONSERVATION,excluded,no type link FRICTION->CONSERVATION
+TENSION -> FLIP,excluded,already a composite or pipeline
+TENSION -> PARADOX,excluded,no type link TENSION->PARADOX
+TENSION -> OMEGA,excluded,no type link TENSION->OMEGA
+TENSION -> MIRROR,excluded,no type link TENSION->MIRROR
+TENSION -> LENS,excluded,no type link TENSION->LENS
+TENSION -> REFRACTION,excluded,no type link TENSION->REFRACTION
+TENSION -> PROJECTION,excluded,no type link TENSION->PROJECTION
+TENSION -> FILTER,excluded,no type link TENSION->FILTER
+TENSION -> PRESSURE,excluded,no type link TENSION->PRESSURE
+TENSION -> FRICTION,excluded,no type link TENSION->FRICTION
+TENSION -> RESONANCE,excluded,no type link TENSION->RESONANCE
+TENSION -> DAMPING,excluded,no type link TENSION->DAMPING
+TENSION -> EROSION,excluded,no type link TENSION->EROSION
+TENSION -> CALIBRATION,excluded,no type link TENSION->CALIBRATION
+TENSION -> VALVE,excluded,no type link TENSION->VALVE
+TENSION -> EQUILIBRIUM,excluded,already a composite or pipeline
+TENSION -> SCALE,excluded,no type link TENSION->SCALE
+TENSION -> INTERFERENCE,excluded,no type link TENSION->INTERFERENCE
+TENSION -> GRAVITY,excluded,no type link TENSION->GRAVITY
+TENSION -> ENTROPY,excluded,no type link TENSION->ENTROPY
+TENSION -> CATALYST,excluded,no type link TENSION->CATALYST
+TENSION -> INDUCTION,excluded,no type link TENSION->INDUCTION
+TENSION -> CONSERVATION,excluded,no type link TENSION->CONSERVATION
+RESONANCE -> FLIP,excluded,no type link RESONANCE->FLIP
+RESONANCE -> PARADOX,excluded,no type link RESONANCE->PARADOX
+RESONANCE -> OMEGA,excluded,no type link RESONANCE->OMEGA
+RESONANCE -> MIRROR,excluded,no type link RESONANCE->MIRROR
+RESONANCE -> LENS,excluded,no type link RESONANCE->LENS
+RESONANCE -> REFRACTION,excluded,no type link RESONANCE->REFRACTION
+RESONANCE -> PROJECTION,excluded,no type link RESONANCE->PROJECTION
+RESONANCE -> FILTER,excluded,no type link RESONANCE->FILTER
+RESONANCE -> PRESSURE,excluded,no type link RESONANCE->PRESSURE
+RESONANCE -> FRICTION,excluded,no type link RESONANCE->FRICTION
+RESONANCE -> TENSION,excluded,no type link RESONANCE->TENSION
+RESONANCE -> DAMPING,excluded,already a composite or pipeline
+RESONANCE -> EROSION,excluded,no type link RESONANCE->EROSION
+RESONANCE -> CALIBRATION,excluded,no type link RESONANCE->CALIBRATION
+RESONANCE -> VALVE,excluded,no type link RESONANCE->VALVE
+RESONANCE -> EQUILIBRIUM,excluded,no type link RESONANCE->EQUILIBRIUM
+RESONANCE -> SCALE,excluded,no type link RESONANCE->SCALE
+RESONANCE -> INTERFERENCE,excluded,no type link RESONANCE->INTERFERENCE
+RESONANCE -> GRAVITY,excluded,no type link RESONANCE->GRAVITY
+RESONANCE -> ENTROPY,excluded,no type link RESONANCE->ENTROPY
+RESONANCE -> CATALYST,excluded,no type link RESONANCE->CATALYST
+RESONANCE -> INDUCTION,excluded,already a composite or pipeline
+RESONANCE -> CONSERVATION,excluded,no type link RESONANCE->CONSERVATION
+DAMPING -> FLIP,excluded,no type link DAMPING->FLIP
+DAMPING -> PARADOX,excluded,no type link DAMPING->PARADOX
+DAMPING -> OMEGA,excluded,no type link DAMPING->OMEGA
+DAMPING -> MIRROR,excluded,no type link DAMPING->MIRROR
+DAMPING -> LENS,excluded,no type link DAMPING->LENS
+DAMPING -> REFRACTION,excluded,no type link DAMPING->REFRACTION
+DAMPING -> PROJECTION,excluded,no type link DAMPING->PROJECTION
+DAMPING -> FILTER,excluded,no type link DAMPING->FILTER
+DAMPING -> PRESSURE,new,reversal of an existing composite
+DAMPING -> FRICTION,excluded,no type link DAMPING->FRICTION
+DAMPING -> TENSION,excluded,no type link DAMPING->TENSION
+DAMPING -> RESONANCE,excluded,no type link DAMPING->RESONANCE
+DAMPING -> EROSION,excluded,ends with EROSION whose outputs ['DEGRADATION_FORECAST'] are not a check
+DAMPING -> CALIBRATION,excluded,no type link DAMPING->CALIBRATION
+DAMPING -> VALVE,excluded,no type link DAMPING->VALVE
+DAMPING -> EQUILIBRIUM,excluded,no type link DAMPING->EQUILIBRIUM
+DAMPING -> SCALE,excluded,no type link DAMPING->SCALE
+DAMPING -> INTERFERENCE,excluded,no type link DAMPING->INTERFERENCE
+DAMPING -> GRAVITY,excluded,no type link DAMPING->GRAVITY
+DAMPING -> ENTROPY,excluded,no type link DAMPING->ENTROPY
+DAMPING -> CATALYST,excluded,no type link DAMPING->CATALYST
+DAMPING -> INDUCTION,excluded,no type link DAMPING->INDUCTION
+DAMPING -> CONSERVATION,excluded,no type link DAMPING->CONSERVATION
+EROSION -> FLIP,excluded,no type link EROSION->FLIP
+EROSION -> PARADOX,excluded,no type link EROSION->PARADOX
+EROSION -> OMEGA,excluded,already a composite or pipeline
+EROSION -> MIRROR,excluded,no type link EROSION->MIRROR
+EROSION -> LENS,excluded,no type link EROSION->LENS
+EROSION -> REFRACTION,excluded,no type link EROSION->REFRACTION
+EROSION -> PROJECTION,excluded,no type link EROSION->PROJECTION
+EROSION -> FILTER,excluded,no type link EROSION->FILTER
+EROSION -> PRESSURE,excluded,no type link EROSION->PRESSURE
+EROSION -> FRICTION,excluded,already a composite or pipeline
+EROSION -> TENSION,excluded,no type link EROSION->TENSION
+EROSION -> RESONANCE,excluded,no type link EROSION->RESONANCE
+EROSION -> DAMPING,new,type-checks and ends in a check
+EROSION -> CALIBRATION,new,type-checks and ends in a check
+EROSION -> VALVE,excluded,no type link EROSION->VALVE
+EROSION -> EQUILIBRIUM,excluded,no type link EROSION->EQUILIBRIUM
+EROSION -> SCALE,new,type-checks and ends in a check
+EROSION -> INTERFERENCE,excluded,no type link EROSION->INTERFERENCE
+EROSION -> GRAVITY,excluded,ends with GRAVITY whose outputs ['DOMINANT_FACTOR'] are not a check
+EROSION -> ENTROPY,excluded,ends with ENTROPY whose outputs ['NOISE_ESTIMATE'] are not a check
+EROSION -> CATALYST,excluded,no type link EROSION->CATALYST
+EROSION -> INDUCTION,excluded,no type link EROSION->INDUCTION
+EROSION -> CONSERVATION,excluded,no type link EROSION->CONSERVATION
+CALIBRATION -> FLIP,excluded,no type link CALIBRATION->FLIP
+CALIBRATION -> PARADOX,excluded,no type link CALIBRATION->PARADOX
+CALIBRATION -> OMEGA,excluded,already a composite or pipeline
+CALIBRATION -> MIRROR,excluded,already a composite or pipeline
+CALIBRATION -> LENS,excluded,no type link CALIBRATION->LENS
+CALIBRATION -> REFRACTION,excluded,no type link CALIBRATION->REFRACTION
+CALIBRATION -> PROJECTION,excluded,no type link CALIBRATION->PROJECTION
+CALIBRATION -> FILTER,excluded,no type link CALIBRATION->FILTER
+CALIBRATION -> PRESSURE,excluded,no type link CALIBRATION->PRESSURE
+CALIBRATION -> FRICTION,excluded,no type link CALIBRATION->FRICTION
+CALIBRATION -> TENSION,excluded,no type link CALIBRATION->TENSION
+CALIBRATION -> RESONANCE,excluded,no type link CALIBRATION->RESONANCE
+CALIBRATION -> DAMPING,excluded,no type link CALIBRATION->DAMPING
+CALIBRATION -> EROSION,excluded,no type link CALIBRATION->EROSION
+CALIBRATION -> VALVE,excluded,no type link CALIBRATION->VALVE
+CALIBRATION -> EQUILIBRIUM,excluded,already a composite or pipeline
+CALIBRATION -> SCALE,excluded,no type link CALIBRATION->SCALE
+CALIBRATION -> INTERFERENCE,excluded,no type link CALIBRATION->INTERFERENCE
+CALIBRATION -> GRAVITY,excluded,no type link CALIBRATION->GRAVITY
+CALIBRATION -> ENTROPY,excluded,no type link CALIBRATION->ENTROPY
+CALIBRATION -> CATALYST,excluded,no type link CALIBRATION->CATALYST
+CALIBRATION -> INDUCTION,excluded,no type link CALIBRATION->INDUCTION
+CALIBRATION -> CONSERVATION,excluded,no type link CALIBRATION->CONSERVATION
+VALVE -> FLIP,excluded,no type link VALVE->FLIP
+VALVE -> PARADOX,excluded,no type link VALVE->PARADOX
+VALVE -> OMEGA,excluded,no type link VALVE->OMEGA
+VALVE -> MIRROR,excluded,no type link VALVE->MIRROR
+VALVE -> LENS,excluded,no type link VALVE->LENS
+VALVE -> REFRACTION,excluded,no type link VALVE->REFRACTION
+VALVE -> PROJECTION,excluded,no type link VALVE->PROJECTION
+VALVE -> FILTER,excluded,no type link VALVE->FILTER
+VALVE -> PRESSURE,new,type-checks and ends in a check
+VALVE -> FRICTION,excluded,no type link VALVE->FRICTION
+VALVE -> TENSION,excluded,already a composite or pipeline
+VALVE -> RESONANCE,excluded,no type link VALVE->RESONANCE
+VALVE -> DAMPING,excluded,already a composite or pipeline
+VALVE -> EROSION,excluded,no type link VALVE->EROSION
+VALVE -> CALIBRATION,excluded,no type link VALVE->CALIBRATION
+VALVE -> EQUILIBRIUM,excluded,ends with EQUILIBRIUM whose outputs ['EQUILIBRIUM_STATE'] are not a check
+VALVE -> SCALE,new,type-checks and ends in a check
+VALVE -> INTERFERENCE,excluded,no type link VALVE->INTERFERENCE
+VALVE -> GRAVITY,excluded,no type link VALVE->GRAVITY
+VALVE -> ENTROPY,excluded,no type link VALVE->ENTROPY
+VALVE -> CATALYST,new,type-checks and ends in a check
+VALVE -> INDUCTION,excluded,no type link VALVE->INDUCTION
+VALVE -> CONSERVATION,excluded,no type link VALVE->CONSERVATION
+EQUILIBRIUM -> FLIP,excluded,no type link EQUILIBRIUM->FLIP
+EQUILIBRIUM -> PARADOX,new,type-checks and ends in a check
+EQUILIBRIUM -> OMEGA,excluded,no type link EQUILIBRIUM->OMEGA
+EQUILIBRIUM -> MIRROR,excluded,no type link EQUILIBRIUM->MIRROR
+EQUILIBRIUM -> LENS,excluded,no type link EQUILIBRIUM->LENS
+EQUILIBRIUM -> REFRACTION,excluded,no type link EQUILIBRIUM->REFRACTION
+EQUILIBRIUM -> PROJECTION,excluded,no type link EQUILIBRIUM->PROJECTION
+EQUILIBRIUM -> FILTER,excluded,no type link EQUILIBRIUM->FILTER
+EQUILIBRIUM -> PRESSURE,excluded,no type link EQUILIBRIUM->PRESSURE
+EQUILIBRIUM -> FRICTION,excluded,ends with FRICTION whose outputs ['LOSS_MAP'] are not a check
+EQUILIBRIUM -> TENSION,excluded,no type link EQUILIBRIUM->TENSION
+EQUILIBRIUM -> RESONANCE,excluded,no type link EQUILIBRIUM->RESONANCE
+EQUILIBRIUM -> DAMPING,excluded,no type link EQUILIBRIUM->DAMPING
+EQUILIBRIUM -> EROSION,excluded,no type link EQUILIBRIUM->EROSION
+EQUILIBRIUM -> CALIBRATION,excluded,no type link EQUILIBRIUM->CALIBRATION
+EQUILIBRIUM -> VALVE,excluded,no type link EQUILIBRIUM->VALVE
+EQUILIBRIUM -> SCALE,excluded,no type link EQUILIBRIUM->SCALE
+EQUILIBRIUM -> INTERFERENCE,excluded,no type link EQUILIBRIUM->INTERFERENCE
+EQUILIBRIUM -> GRAVITY,excluded,no type link EQUILIBRIUM->GRAVITY
+EQUILIBRIUM -> ENTROPY,excluded,no type link EQUILIBRIUM->ENTROPY
+EQUILIBRIUM -> CATALYST,new,type-checks and ends in a check
+EQUILIBRIUM -> INDUCTION,excluded,no type link EQUILIBRIUM->INDUCTION
+EQUILIBRIUM -> CONSERVATION,excluded,no type link EQUILIBRIUM->CONSERVATION
+SCALE -> FLIP,excluded,already a composite or pipeline
+SCALE -> PARADOX,new,type-checks and ends in a check
+SCALE -> OMEGA,new,type-checks and ends in a check
+SCALE -> MIRROR,excluded,no type link SCALE->MIRROR
+SCALE -> LENS,excluded,no type link SCALE->LENS
+SCALE -> REFRACTION,excluded,no type link SCALE->REFRACTION
+SCALE -> PROJECTION,excluded,no type link SCALE->PROJECTION
+SCALE -> FILTER,excluded,no type link SCALE->FILTER
+SCALE -> PRESSURE,excluded,no type link SCALE->PRESSURE
+SCALE -> FRICTION,excluded,no type link SCALE->FRICTION
+SCALE -> TENSION,excluded,no type link SCALE->TENSION
+SCALE -> RESONANCE,excluded,no type link SCALE->RESONANCE
+SCALE -> DAMPING,excluded,no type link SCALE->DAMPING
+SCALE -> EROSION,excluded,no type link SCALE->EROSION
+SCALE -> CALIBRATION,excluded,no type link SCALE->CALIBRATION
+SCALE -> VALVE,excluded,no type link SCALE->VALVE
+SCALE -> EQUILIBRIUM,excluded,ends with EQUILIBRIUM whose outputs ['EQUILIBRIUM_STATE'] are not a check
+SCALE -> INTERFERENCE,excluded,no type link SCALE->INTERFERENCE
+SCALE -> GRAVITY,excluded,no type link SCALE->GRAVITY
+SCALE -> ENTROPY,excluded,no type link SCALE->ENTROPY
+SCALE -> CATALYST,excluded,no type link SCALE->CATALYST
+SCALE -> INDUCTION,excluded,no type link SCALE->INDUCTION
+SCALE -> CONSERVATION,excluded,no type link SCALE->CONSERVATION
+INTERFERENCE -> FLIP,excluded,no type link INTERFERENCE->FLIP
+INTERFERENCE -> PARADOX,excluded,already a composite or pipeline
+INTERFERENCE -> OMEGA,excluded,no type link INTERFERENCE->OMEGA
+INTERFERENCE -> MIRROR,excluded,no type link INTERFERENCE->MIRROR
+INTERFERENCE -> LENS,excluded,no type link INTERFERENCE->LENS
+INTERFERENCE -> REFRACTION,excluded,no type link INTERFERENCE->REFRACTION
+INTERFERENCE -> PROJECTION,excluded,no type link INTERFERENCE->PROJECTION
+INTERFERENCE -> FILTER,excluded,ends with FILTER whose outputs ['FILTERED_DATA'] are not a check
+INTERFERENCE -> PRESSURE,excluded,no type link INTERFERENCE->PRESSURE
+INTERFERENCE -> FRICTION,excluded,no type link INTERFERENCE->FRICTION
+INTERFERENCE -> TENSION,excluded,no type link INTERFERENCE->TENSION
+INTERFERENCE -> RESONANCE,excluded,no type link INTERFERENCE->RESONANCE
+INTERFERENCE -> DAMPING,excluded,no type link INTERFERENCE->DAMPING
+INTERFERENCE -> EROSION,excluded,no type link INTERFERENCE->EROSION
+INTERFERENCE -> CALIBRATION,excluded,no type link INTERFERENCE->CALIBRATION
+INTERFERENCE -> VALVE,excluded,no type link INTERFERENCE->VALVE
+INTERFERENCE -> EQUILIBRIUM,excluded,no type link INTERFERENCE->EQUILIBRIUM
+INTERFERENCE -> SCALE,excluded,no type link INTERFERENCE->SCALE
+INTERFERENCE -> GRAVITY,excluded,no type link INTERFERENCE->GRAVITY
+INTERFERENCE -> ENTROPY,excluded,no type link INTERFERENCE->ENTROPY
+INTERFERENCE -> CATALYST,excluded,no type link INTERFERENCE->CATALYST
+INTERFERENCE -> INDUCTION,excluded,no type link INTERFERENCE->INDUCTION
+INTERFERENCE -> CONSERVATION,excluded,no type link INTERFERENCE->CONSERVATION
+GRAVITY -> FLIP,excluded,no type link GRAVITY->FLIP
+GRAVITY -> PARADOX,excluded,no type link GRAVITY->PARADOX
+GRAVITY -> OMEGA,excluded,no type link GRAVITY->OMEGA
+GRAVITY -> MIRROR,excluded,no type link GRAVITY->MIRROR
+GRAVITY -> LENS,excluded,already a composite or pipeline
+GRAVITY -> REFRACTION,excluded,no type link GRAVITY->REFRACTION
+GRAVITY -> PROJECTION,excluded,no type link GRAVITY->PROJECTION
+GRAVITY -> FILTER,excluded,no type link GRAVITY->FILTER
+GRAVITY -> PRESSURE,excluded,no type link GRAVITY->PRESSURE
+GRAVITY -> FRICTION,excluded,no type link GRAVITY->FRICTION
+GRAVITY -> TENSION,excluded,no type link GRAVITY->TENSION
+GRAVITY -> RESONANCE,excluded,ends with RESONANCE whose outputs ['LOOP'] are not a check
+GRAVITY -> DAMPING,new,type-checks and ends in a check
+GRAVITY -> EROSION,excluded,no type link GRAVITY->EROSION
+GRAVITY -> CALIBRATION,excluded,no type link GRAVITY->CALIBRATION
+GRAVITY -> VALVE,excluded,ends with VALVE whose outputs ['CONTROL_POINTS'] are not a check
+GRAVITY -> EQUILIBRIUM,excluded,already a composite or pipeline
+GRAVITY -> SCALE,excluded,no type link GRAVITY->SCALE
+GRAVITY -> INTERFERENCE,excluded,no type link GRAVITY->INTERFERENCE
+GRAVITY -> ENTROPY,excluded,no type link GRAVITY->ENTROPY
+GRAVITY -> CATALYST,excluded,already a composite or pipeline
+GRAVITY -> INDUCTION,excluded,no type link GRAVITY->INDUCTION
+GRAVITY -> CONSERVATION,excluded,no type link GRAVITY->CONSERVATION
+ENTROPY -> FLIP,excluded,no type link ENTROPY->FLIP
+ENTROPY -> PARADOX,excluded,no type link ENTROPY->PARADOX
+ENTROPY -> OMEGA,excluded,no type link ENTROPY->OMEGA
+ENTROPY -> MIRROR,excluded,no type link ENTROPY->MIRROR
+ENTROPY -> LENS,excluded,no type link ENTROPY->LENS
+ENTROPY -> REFRACTION,excluded,no type link ENTROPY->REFRACTION
+ENTROPY -> PROJECTION,excluded,no type link ENTROPY->PROJECTION
+ENTROPY -> FILTER,excluded,already a composite or pipeline
+ENTROPY -> PRESSURE,excluded,no type link ENTROPY->PRESSURE
+ENTROPY -> FRICTION,excluded,no type link ENTROPY->FRICTION
+ENTROPY -> TENSION,excluded,no type link ENTROPY->TENSION
+ENTROPY -> RESONANCE,excluded,no type link ENTROPY->RESONANCE
+ENTROPY -> DAMPING,excluded,no type link ENTROPY->DAMPING
+ENTROPY -> EROSION,excluded,already a composite or pipeline
+ENTROPY -> CALIBRATION,excluded,no type link ENTROPY->CALIBRATION
+ENTROPY -> VALVE,excluded,no type link ENTROPY->VALVE
+ENTROPY -> EQUILIBRIUM,excluded,no type link ENTROPY->EQUILIBRIUM
+ENTROPY -> SCALE,new,type-checks and ends in a check
+ENTROPY -> INTERFERENCE,excluded,no type link ENTROPY->INTERFERENCE
+ENTROPY -> GRAVITY,excluded,no type link ENTROPY->GRAVITY
+ENTROPY -> CATALYST,new,reversal of an existing composite
+ENTROPY -> INDUCTION,excluded,no type link ENTROPY->INDUCTION
+ENTROPY -> CONSERVATION,excluded,no type link ENTROPY->CONSERVATION
+CATALYST -> FLIP,excluded,no type link CATALYST->FLIP
+CATALYST -> PARADOX,excluded,no type link CATALYST->PARADOX
+CATALYST -> OMEGA,excluded,no type link CATALYST->OMEGA
+CATALYST -> MIRROR,excluded,no type link CATALYST->MIRROR
+CATALYST -> LENS,excluded,no type link CATALYST->LENS
+CATALYST -> REFRACTION,excluded,no type link CATALYST->REFRACTION
+CATALYST -> PROJECTION,excluded,no type link CATALYST->PROJECTION
+CATALYST -> FILTER,excluded,no type link CATALYST->FILTER
+CATALYST -> PRESSURE,excluded,no type link CATALYST->PRESSURE
+CATALYST -> FRICTION,excluded,no type link CATALYST->FRICTION
+CATALYST -> TENSION,excluded,no type link CATALYST->TENSION
+CATALYST -> RESONANCE,excluded,no type link CATALYST->RESONANCE
+CATALYST -> DAMPING,excluded,no type link CATALYST->DAMPING
+CATALYST -> EROSION,excluded,no type link CATALYST->EROSION
+CATALYST -> CALIBRATION,new,type-checks and ends in a check
+CATALYST -> VALVE,excluded,no type link CATALYST->VALVE
+CATALYST -> EQUILIBRIUM,excluded,no type link CATALYST->EQUILIBRIUM
+CATALYST -> SCALE,excluded,no type link CATALYST->SCALE
+CATALYST -> INTERFERENCE,excluded,no type link CATALYST->INTERFERENCE
+CATALYST -> GRAVITY,excluded,no type link CATALYST->GRAVITY
+CATALYST -> ENTROPY,excluded,already a composite or pipeline
+CATALYST -> INDUCTION,excluded,ends with INDUCTION whose outputs ['TRIGGER'] are not a check
+CATALYST -> CONSERVATION,excluded,no type link CATALYST->CONSERVATION
+INDUCTION -> FLIP,excluded,no type link INDUCTION->FLIP
+INDUCTION -> PARADOX,excluded,no type link INDUCTION->PARADOX
+INDUCTION -> OMEGA,excluded,no type link INDUCTION->OMEGA
+INDUCTION -> MIRROR,excluded,no type link INDUCTION->MIRROR
+INDUCTION -> LENS,excluded,no type link INDUCTION->LENS
+INDUCTION -> REFRACTION,excluded,no type link INDUCTION->REFRACTION
+INDUCTION -> PROJECTION,excluded,no type link INDUCTION->PROJECTION
+INDUCTION -> FILTER,excluded,no type link INDUCTION->FILTER
+INDUCTION -> PRESSURE,excluded,no type link INDUCTION->PRESSURE
+INDUCTION -> FRICTION,excluded,no type link INDUCTION->FRICTION
+INDUCTION -> TENSION,excluded,no type link INDUCTION->TENSION
+INDUCTION -> RESONANCE,excluded,no type link INDUCTION->RESONANCE
+INDUCTION -> DAMPING,new,type-checks and ends in a check
+INDUCTION -> EROSION,excluded,no type link INDUCTION->EROSION
+INDUCTION -> CALIBRATION,excluded,no type link INDUCTION->CALIBRATION
+INDUCTION -> VALVE,excluded,no type link INDUCTION->VALVE
+INDUCTION -> EQUILIBRIUM,excluded,no type link INDUCTION->EQUILIBRIUM
+INDUCTION -> SCALE,excluded,no type link INDUCTION->SCALE
+INDUCTION -> INTERFERENCE,excluded,no type link INDUCTION->INTERFERENCE
+INDUCTION -> GRAVITY,excluded,no type link INDUCTION->GRAVITY
+INDUCTION -> ENTROPY,excluded,no type link INDUCTION->ENTROPY
+INDUCTION -> CATALYST,excluded,no type link INDUCTION->CATALYST
+INDUCTION -> CONSERVATION,excluded,no type link INDUCTION->CONSERVATION
+CONSERVATION -> FLIP,excluded,already a composite or pipeline
+CONSERVATION -> PARADOX,new,type-checks and ends in a check
+CONSERVATION -> OMEGA,excluded,no type link CONSERVATION->OMEGA
+CONSERVATION -> MIRROR,excluded,already a composite or pipeline
+CONSERVATION -> LENS,excluded,no type link CONSERVATION->LENS
+CONSERVATION -> REFRACTION,excluded,no type link CONSERVATION->REFRACTION
+CONSERVATION -> PROJECTION,excluded,no type link CONSERVATION->PROJECTION
+CONSERVATION -> FILTER,excluded,no type link CONSERVATION->FILTER
+CONSERVATION -> PRESSURE,excluded,already a composite or pipeline
+CONSERVATION -> FRICTION,excluded,no type link CONSERVATION->FRICTION
+CONSERVATION -> TENSION,excluded,no type link CONSERVATION->TENSION
+CONSERVATION -> RESONANCE,excluded,no type link CONSERVATION->RESONANCE
+CONSERVATION -> DAMPING,excluded,no type link CONSERVATION->DAMPING
+CONSERVATION -> EROSION,excluded,already a composite or pipeline
+CONSERVATION -> CALIBRATION,excluded,no type link CONSERVATION->CALIBRATION
+CONSERVATION -> VALVE,excluded,no type link CONSERVATION->VALVE
+CONSERVATION -> EQUILIBRIUM,excluded,no type link CONSERVATION->EQUILIBRIUM
+CONSERVATION -> SCALE,excluded,no type link CONSERVATION->SCALE
+CONSERVATION -> INTERFERENCE,excluded,no type link CONSERVATION->INTERFERENCE
+CONSERVATION -> GRAVITY,excluded,no type link CONSERVATION->GRAVITY
+CONSERVATION -> ENTROPY,excluded,no type link CONSERVATION->ENTROPY
+CONSERVATION -> CATALYST,excluded,no type link CONSERVATION->CATALYST
+CONSERVATION -> INDUCTION,excluded,no type link CONSERVATION->INDUCTION

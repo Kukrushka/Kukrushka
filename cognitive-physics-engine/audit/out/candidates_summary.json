@@ -1,0 +1,17 @@
+{
+ "ordered_2_chains": {
+  "total": 552,
+  "new: type-checks and ends in a check": 24,
+  "excluded: no type": 463,
+  "excluded: ends with": 24,
+  "new: reversal of an existing composite": 4,
+  "excluded: already a": 37
+ },
+ "ordered_3_chains": {
+  "total": 12144,
+  "excluded: no type": 11878,
+  "new: type-checks and ends in a check": 150,
+  "excluded: ends with": 116
+ },
+ "unordered_pairs_of_24": 276
+}

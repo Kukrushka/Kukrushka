@@ -1,36 +1,44 @@
-# Copy to config.toml. The [rules] block is the pre-registration: fix it before the first real run,
-# never change it after looking at results (its hash is stored with every result).
+# Copy to config.toml. [rules] is the pre-registration: fix it before the first real run and never change
+# it after seeing results (its hash is stored with every result; a change after a holdout look makes the
+# holdout count as tuning data and blocks further confirmations).
 seed = 0
 max_chain = 3
 ledger = "data/ledger.jsonl"
-notify_candidates = false          # DEV candidates are exploratory; only holdout results are pushed
 ntfy_url_env = "CPE_NTFY_URL"      # name of the env variable holding the ntfy topic URL (a secret)
 
-[model]                            # the model that applies tools to benchmark items
+[model]                            # the model that applies tools to reports
 base_url = "http://127.0.0.1:11434/v1"   # Ollama; vLLM is usually http://127.0.0.1:8000/v1
-name = "REPLACE-with-the-model-installed-on-the-GX10"
+name = "REPLACE-with-exact-model-tag"
+version = "UNKNOWN"                # record the exact digest/revision, e.g. from `ollama show --modelfile`
 # api_key_env = "OPENAI_API_KEY"   # cloud endpoints only
 
-# [judge_model]                    # optional, writes the proposals
-# base_url = "http://127.0.0.1:8000/v1"
-# name = "..."
+[generation]                       # identical for every condition and item
+temperature = 0.0
+top_p = 1.0
+seed = 0                           # honoured by some servers only; repeatability is measured by `smoke`
+max_tokens = 700
 
 [bench]
 curl_data_dir = "../verify-layer/data"
-n_items = 0                        # 0 = whole DEV split (about 107 items)
+n_items = 0                        # 0 = whole DEV split (106)
+mask_time = false                  # robustness run: replace versions, dates, years, CVE ids, hashes
 
 [rules]
 split_seed = 20261202
-holdout_frac = 0.30                # about 46 items sealed: 15 slop, 31 real
-primary = "paired accuracy, exact McNemar"
+holdout_frac = 0.30                # 46 items: 31 real, 15 slop
+jaccard_min = 0.30                 # near-duplicate threshold on 5-word shingles
+max_group_in_holdout = 3           # bigger groups (prolific reporters) stay in DEV
+primary = "tool vs CHECKLIST, paired accuracy, exact McNemar; Newcombe CI for the difference"
 alpha_dev = 0.05                   # DEV: exploratory screen, no claim
-alpha_holdout = 0.05               # HOLDOUT: divided by holdout_budget (Bonferroni)
-holdout_budget = 5                 # at most 5 confirmations ever on this holdout
-miss_margin = 0.05                 # upper 95% bound on increase in missed-real rate must be <= 5 points
+alpha_holdout = 0.05               # HOLDOUT: divided by holdout_budget (Bonferroni over the family)
+holdout_budget = 5                 # family = all confirmations ever run on this holdout
+miss_margin = 0.05                 # non-inferiority margin on recall of real reports
 max_unparsed_frac = 0.05
-repeats = 1                        # majority vote over N calls per item (use 3 if the model is not deterministic)
+min_contract_ok = 0.90             # share of items where the tool returned all contract fields
+repeats = 1                        # majority vote over N calls; raise to 3 if smoke shows non-repeatable answers
 
 [limits]
-max_rounds_per_day = 40
+max_rounds_per_day = 20
+max_model_calls_per_day = 8000
 max_consecutive_errors = 5
 idle_sleep_s = 3600

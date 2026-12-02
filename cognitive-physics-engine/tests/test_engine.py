@@ -1,102 +1,163 @@
-"""Level-2 tests: engine logic with a fake model. They say nothing about real models or real benefit."""
+"""L2a unit tests and L2b simulated runs with a fake model. They say nothing about real models or benefit."""
 import json, os, random, sys, tempfile, tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine"))
-import core
+sys.path.insert(0, os.path.join(HERE, "..", "catalog"))
+import core, contracts
 
-RULES = tomllib.load(open(os.path.join(HERE, "..", "config.example.toml"), "rb"))["rules"]
-
-
-class FakeLLM:
-    model = "fake"
-    def __init__(self, help_tool=True, garble=False):
-        self.help_tool, self.garble = help_tool, garble
-    def chat(self, system, user, max_tokens=800):
-        if "Combine these steps" in user:
-            return json.dumps(dict(name="TEST TOOL", question="q?", procedure="1. a", output_schema="x",
-                                   not_applicable_when="y", test="t", instruction="look for a working poc",
-                                   closest_known_method="none"))
-        if self.garble:
-            return "no verdict here"
-        t = user.lower()
-        real = "sanitizer" in t or (self.help_tool and "analysis tool" in system and "poc" in t)
-        return "reasoning\nVERDICT: " + ("REAL" if real else "INVALID")
+CFG = tomllib.load(open(os.path.join(HERE, "..", "config.example.toml"), "rb"))
+RULES = CFG["rules"]
 
 
-class FakeBench:
-    critical_label = "real"
-    groups = [("r0", "r1")]
-    def items(self):
-        return ([dict(id=f"r{i}", label="real", year="2026", text="poc sanitizer" if i < 6 else "poc") for i in range(40)]
-                + [dict(id=f"s{i}", label="slop", year="2025", text="nonsense") for i in range(30)])
-    def data_hash(self): return "d"
-    def prompt_hash(self): return "p"
-    def predict(self, llm, item, instruction):
-        system = "triage" + ("\n\nApply this analysis tool before deciding:\n" + instruction if instruction else "")
-        ans = llm.chat(system, item["text"])
-        return ("real" if "VERDICT: REAL" in ans else "slop") if "VERDICT" in ans else "unparsed", ans
-
-
+# ------------------------------------------------------------------ L2a: statistics and bookkeeping
 def test_mcnemar():
-    assert core.mcnemar_exact(0, 0) == 1.0
-    assert core.mcnemar_exact(15, 0) < 0.001
+    assert core.mcnemar_exact(0, 0) == 1.0 and core.mcnemar_exact(15, 0) < 0.001
     assert abs(core.mcnemar_exact(3, 3) - 1.0) < 1e-9
 
 
-def test_candidate_counts():
-    c = core.candidates(core.load_catalog(), 3)
+def test_cp_upper_zero_events_is_not_zero():
+    # the old bootstrap bound returned 0 here; that was the error the review pointed out
+    assert abs(core.cp_upper(0, 31) - 0.1122) < 0.002
+    assert core.cp_upper(31, 31) == 1.0
+
+
+def test_wilson_and_newcombe_bounds():
+    lo, hi = core.wilson(40, 46)
+    assert 0.73 < lo < 0.76 and 0.93 < hi < 0.96
+    lo, hi = core.newcombe_paired(30, 8, 0, 8)
+    assert lo > 0 and hi < 0.35
+
+
+def test_noninferiority_cannot_be_claimed_with_31_real():
+    rows = [dict(truth="real", tool="real", checklist="real") for _ in range(31)] + \
+           [dict(truth="slop", tool="slop", checklist="real") for _ in range(15)]
+    cmp = core.compare(rows, "tool", "checklist", "real")
+    summ = core.summarize([dict(r, none="real", year="2025") for r in rows], "real", ("none", "checklist", "tool"))
+    d = core.decide(cmp, summ, RULES, "holdout")
+    assert d["recall_noninferiority"].startswith("UNKNOWN")
+
+
+def test_candidate_counts_reconcile():
+    import itertools
+    cat = core.load_catalog()
+    bases = core.search_bases(cat)
+    st = [core.classify_chain(cat, c) for c in itertools.permutations(bases, 2)]
+    assert len(st) == 552 and sum(s == "new" for s, _ in st) == 28
+    assert sum(r == "reversal of an existing composite" for _, r in st) == 4
+    c = core.candidates(cat, 3)
     assert sum(len(x) == 2 for x in c) == 28 and sum(len(x) == 3 for x in c) == 150
 
 
-def test_split_is_stratified_deterministic_and_keeps_groups():
-    b = FakeBench()
-    d1, h1 = core.split(b.items(), 0.3, 7, b.groups)
-    d2, h2 = core.split(b.items(), 0.3, 7, b.groups)
+def items_fake():
+    out = []
+    for i in range(40):
+        out.append(dict(id=f"r{i}", label="real", year="2026" if i < 30 else "2025", reporter="big" if i < 10 else f"u{i}",
+                        text="poc sanitizer" if i < 6 else "poc"))
+    for i in range(30):
+        out.append(dict(id=f"s{i}", label="slop", year="2025" if i < 25 else "2026", reporter=f"v{i}", text=f"nonsense {i}"))
+    return out
+
+
+def test_split_groups_reporters_and_is_deterministic():
+    items = items_fake()
+    groups, _ = core.find_groups(items)
+    d1, h1 = core.split(items, 0.3, 7, groups, 3)
+    d2, h2 = core.split(items, 0.3, 7, groups, 3)
     assert [x["id"] for x in h1] == [x["id"] for x in h2]
     assert not {x["id"] for x in d1} & {x["id"] for x in h1}
-    assert sum(x["label"] == "slop" for x in h1) == 9
-    ids = {x["id"] for x in h1}
-    assert ("r0" in ids) == ("r1" in ids)
+    assert not any(x["reporter"] == "big" for x in h1)      # big group stays in DEV
 
 
-def test_real_improvement_passes_dev():
-    rows = core.evaluate(FakeLLM(), FakeBench(), FakeBench().items(), "look for a working poc")
-    res = core.summarize(rows, "real")
-    assert res["tool_only_right"] == 34 and res["base_only_right"] == 0
-    assert core.decide(res, RULES, "dev")["passed"]
+def test_year_matched_has_no_year_signal():
+    ym = core.year_matched(items_fake(), 1)
+    for y in {x["year"] for x in ym}:
+        labs = [x["label"] for x in ym if x["year"] == y]
+        assert labs.count("real") == labs.count("slop")
+
+
+def test_contract_instructions_are_deterministic():
+    assert contracts.instruction("PARADOX") == contracts.instruction("PARADOX")
+    assert "refuting_observation" in contracts.required_fields("PARADOX")
+
+
+# ------------------------------------------------------------------ L2b: simulated runs
+class FakeLLM:
+    model = "fake"; base_url = "http://fake"; gen = {}
+    def __init__(self, help_tool=True, garble=False):
+        self.help_tool, self.garble = help_tool, garble
+    def chat(self, system, user, max_tokens=None):
+        if "Combine these steps" in user:
+            return json.dumps(dict(name="TEST TOOL", question="q?", steps=[dict(does="a", uses_from_previous="-",
+                                   output_fields="x")], not_applicable_when="y", test="t", closest_known_method="none"))
+        if self.garble:
+            return "no verdict"
+        t = user.lower()
+        is_tool = "Tool " in system and "CHECKLIST" not in system
+        real = "sanitizer" in t or (self.help_tool and is_tool and "poc" in t)
+        block = "<steps>{\"claim\": \"c\", \"refuting_observation\": \"r\", \"kind\": \"code\", \"report_rules_it_out\": \"no\"}</steps>" if is_tool else ""
+        return block + "\nVERDICT: " + ("REAL" if real else "INVALID")
+
+
+class FakeBench:
+    critical_label = "real"; mask_time = False
+    def items(self): return items_fake()
+    def data_hash(self): return "d"
+    def prompt_hash(self): return "p"
+    def predict(self, llm, item, instruction):
+        import bench_curl
+        system = "triage" + ("\n\nApply this analysis before deciding:\n" + instruction if instruction else "")
+        ans = llm.chat(system, "Report:\n\n" + item["text"])
+        lab = ("real" if "VERDICT: REAL" in ans else "slop") if "VERDICT" in ans else "unparsed"
+        return lab, ans, bench_curl.check_contract(ans, instruction)
+
+
+def run_fake(llm):
+    import run
+    with tempfile.TemporaryDirectory() as d:
+        ledger = core.Ledger(os.path.join(d, "l.jsonl"))
+        items = items_fake()
+        rec = run.run_conditions(CFG, core.load_catalog(), llm, FakeBench(), ledger, items, "PARADOX", ["PARADOX"],
+                                 contracts.instruction("PARADOX"), "dev", 0)
+        assert oct(os.stat(ledger.path).st_mode & 0o777) == "0o600"
+        return rec
+
+
+def test_real_effect_passes_dev_and_contract_is_checked():
+    rec = run_fake(FakeLLM())
+    assert rec["primary"]["only_cond_right"] == 34 and rec["decision"]["passed"]
+    assert rec["contract_ok_rate"] == 1.0
 
 
 def test_no_effect_does_not_pass():
-    rows = core.evaluate(FakeLLM(help_tool=False), FakeBench(), FakeBench().items(), "anything")
-    assert not core.decide(core.summarize(rows, "real"), RULES, "dev")["passed"]
+    assert not run_fake(FakeLLM(help_tool=False))["decision"]["passed"]
 
 
-def test_unparsed_answers_block_a_pass():
-    rows = core.evaluate(FakeLLM(garble=True), FakeBench(), FakeBench().items(), "x")
-    res = core.summarize(rows, "real")
-    assert res["unparsed"] == 140 and not core.decide(res, RULES, "dev")["parse_ok"]
+def test_unparsed_blocks_a_pass():
+    rec = run_fake(FakeLLM(garble=True))
+    assert not rec["decision"]["parse_ok"] and not rec["decision"]["passed"]
 
 
-def test_holdout_alpha_is_bonferroni():
-    assert abs(core.decide(dict(tool_only_right=1, base_only_right=0, p_value=1, miss_rate_increase_upper95=0,
-                                unparsed=0, n=1), RULES, "holdout")["alpha"] - 0.05 / RULES["holdout_budget"]) < 1e-12
-
-
-def test_round_logs_and_does_not_repeat():
+def test_discovery_round_logs_and_does_not_repeat():
     import run
     cat = core.load_catalog()
     with tempfile.TemporaryDirectory() as d:
         ledger = core.Ledger(os.path.join(d, "l.jsonl"))
-        cfg = {"bench": {}, "max_chain": 2, "rules": RULES}
-        rng = random.Random(1)
-        assert run.one_round(cfg, cat, FakeLLM(), FakeLLM(), FakeBench(), ledger, rng)
+        cfg = dict(CFG, max_chain=2, bench=dict(CFG["bench"], n_items=20))
+        orig = run.splits
+        run.splits = lambda c, b: (items_fake(), [])
+        try:
+            assert run.one_round(cfg, cat, FakeLLM(), FakeLLM(), FakeBench(), ledger, random.Random(1))
+        finally:
+            run.splits = orig
         assert [e["kind"] for e in ledger.entries()] == ["proposal", "dev_result"]
-        e = ledger.entries("dev_result")[0]
-        assert e["provenance"]["rules"] and e["rows"][0]["tool_raw"]
+        dec = ledger.entries("dev_result")[0]["decision"]
+        assert dec["screen_only"] and not dec["passed"]      # no contract -> cannot be a candidate
         assert len(run.tried_chains(ledger, cat)) == 1
 
 
 if __name__ == "__main__":
+    n = 0
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
-            fn(); print("ok", name)
+            fn(); n += 1; print("ok", name)
+    print(f"{n} tests passed (L2a+L2b only)")

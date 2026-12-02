@@ -75,16 +75,20 @@ def main():
         steps = [s for s in pr["steps"] if s != "EVIDENCE"] or pr["steps"]
         report["proposed"].append(dict(name=pr["name"], type_problems=check_chain(tools, steps)))
 
-    pairs_used = {frozenset(t["components"]) for t in tools.values() if t["kind"] == "composite"}
-    bases = [n for n in BASE if n != "EVIDENCE"]
-    free = [(a, b) for a in bases for b in bases if a != b and frozenset((a, b)) not in pairs_used
-            and link(tools, a, b) and set(tools[b]["outputs"]) & TESTABLE]
+    # candidate counts come from the engine's single classifier (engine/core.py: classify_chain)
+    sys.path.insert(0, os.path.join(HERE, "..", "engine"))
+    import itertools, core
+    cat_obj = dict(tools=tools, pipelines=pipelines, testable=sorted(TESTABLE))
+    bases = core.search_bases(cat_obj)
+    pair_status = [core.classify_chain(cat_obj, c) for c in itertools.permutations(bases, 2)]
+    free = [list(c) for c in itertools.permutations(bases, 2) if core.classify_chain(cat_obj, c)[0] == "new"]
     report["search_space"] = dict(
-        base_tools_excluding_EVIDENCE=len(bases),
-        unordered_pairs_total=len(bases) * (len(bases) - 1) // 2,
-        unordered_pairs_used=len(pairs_used),
-        ordered_untried_pairs_that_connect_and_end_in_a_check=len(free))
-
+        base_tools_in_search=len(bases), excluded_from_search=["EVIDENCE"],
+        unordered_pairs=len(bases) * (len(bases) - 1) // 2,
+        unordered_pairs_used_by_composites=len({frozenset(t["components"]) for t in tools.values() if t["kind"] == "composite"}),
+        ordered_pairs=len(pair_status),
+        ordered_pairs_new=sum(s == "new" for s, _ in pair_status),
+        of_which_reversals_of_existing=sum(r == "reversal of an existing composite" for _, r in pair_status))
     json.dump(dict(types=TYPES, testable=sorted(TESTABLE), tools=tools, pipelines=pipelines, proposed=proposed),
               open(os.path.join(HERE, "catalog.json"), "w"), indent=1, ensure_ascii=False)
     json.dump(report, open(os.path.join(HERE, "validation.json"), "w"), indent=1, ensure_ascii=False)

@@ -323,9 +323,14 @@
   }
  ],
  "search_space": {
-  "base_tools_excluding_EVIDENCE": 24,
-  "unordered_pairs_total": 276,
-  "unordered_pairs_used": 37,
-  "ordered_untried_pairs_that_connect_and_end_in_a_check": 24
+  "base_tools_in_search": 24,
+  "excluded_from_search": [
+   "EVIDENCE"
+  ],
+  "unordered_pairs": 276,
+  "unordered_pairs_used_by_composites": 37,
+  "ordered_pairs": 552,
+  "ordered_pairs_new": 28,
+  "of_which_reversals_of_existing": 4
  }
 }
