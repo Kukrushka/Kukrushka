@@ -6,7 +6,7 @@ Evidence levels (never mixed in reports or notifications):
   L2b simulated  the whole loop runs with a fake model                          tests/
   L3a smoke      a real model answers in the expected format, repeatably        run.py smoke
   L3b dev        tool vs checklist vs no tool on the DEV split -> "candidate", exploratory
-  L4 holdout     a frozen candidate on the sealed HOLDOUT -> "confirmed" (Bonferroni over a budget)
+  L4 holdout     a frozen candidate on the HOLDOUT not used by any model (seen by people: labels, groups, year rule) -> "confirmed" (Bonferroni over a budget)
 The rules are in PROTOCOL.md and config [rules]; their hash is stored with every result.
 """
 import collections, hashlib, itertools, json, math, os, random, re, subprocess, time, urllib.request
@@ -320,9 +320,12 @@ def summarize(rows, critical, conditions):
     out = dict(n=len(rows), counts={}, by_year={}, by_category={})
     for k in conditions:
         x = sum(r[k] == r["truth"] for r in rows)
+        tp = sum(r["truth"] == critical and r[k] == critical for r in rows)
+        fn = sum(r["truth"] == critical and r[k] != critical for r in rows)
+        fp = sum(r["truth"] != critical and r[k] == critical for r in rows)
         out["counts"][k] = dict(correct=x, acc=x / len(rows), acc_ci95=wilson(x, len(rows)),
-                                missed_critical=sum(r["truth"] == critical and r[k] != critical for r in rows),
-                                unparsed=sum(r[k] == "unparsed" for r in rows))
+                                confusion=dict(tp=tp, fn=fn, fp=fp, tn=len(rows) - tp - fn - fp),
+                                missed_critical=fn, unparsed=sum(r[k] == "unparsed" for r in rows))
     for r in rows:
         g = out["by_category"].setdefault(r.get("category", "?"), dict(n=0, **{k: 0 for k in conditions}))
         g["n"] += 1
@@ -344,7 +347,7 @@ def year_rule(train):
     return lambda y: by[y].most_common(1)[0][0] if by.get(y) else overall
 
 
-def decide(cmp, rec, summary, rules, stage):
+def decide(cmp, rec, summary, rules, stage, fixed_strongest=None):
     """Superiority on accuracy and non-inferiority on recall of the critical class, kept separate.
       significance: exact McNemar p < alpha_dev (DEV) or alpha_family / holdout_budget (HOLDOUT)
       minimal effect: accuracy difference >= min_effect (pre-registered practical threshold)
@@ -363,7 +366,13 @@ def decide(cmp, rec, summary, rules, stage):
     parse_ok = unp <= rules["max_unparsed_frac"] * 2 * summary["n"]
     accs = {k: v["acc"] for k, v in summary["counts"].items()}
     baselines = {k: accs[k] for k in rules["baselines"] if k in accs}
-    strongest = max(baselines, key=baselines.get) if baselines else None
+    if stage == "holdout":
+        # on the holdout the strongest baseline is NOT chosen from holdout results: it was fixed on DEV
+        if fixed_strongest not in baselines:
+            raise ValueError("holdout decision needs the strongest baseline fixed on DEV (ADDENDUM.json)")
+        strongest = fixed_strongest
+    else:
+        strongest = max(baselines, key=baselines.get) if baselines else None
     beats_strongest = strongest is not None and accs[cmp["cond"]] - baselines[strongest] >= rules["min_effect"]
     recall_status = ("non-inferior" if noninf else
                      f"UNKNOWN: n={rec['n_critical'] if rec else 0} cannot reach -{rules['miss_margin']}"

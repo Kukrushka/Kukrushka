@@ -34,7 +34,7 @@ def test_noninferiority_cannot_be_claimed_with_31_real():
     cmp = core.compare(rows, "tool", "checklist", "real")
     rec = core.compare_recall(rows, "tool", "checklist", "real")
     summ = core.summarize([dict(r, none="real", year="2025") for r in rows], "real", ("none", "checklist", "tool"))
-    d = core.decide(cmp, rec, summ, RULES, "holdout")
+    d = core.decide(cmp, rec, summ, RULES, "holdout", fixed_strongest="checklist")
     assert d["recall_status"].startswith("UNKNOWN")
     assert abs(d["alpha_per_test"] - 0.01) < 1e-12          # family 0.05 / 5 attempts
     assert d["significant"] and d["min_effect_met"] and d["passed"]   # 15 vs 0 discordant: p ~ 6e-5
@@ -58,7 +58,7 @@ def test_min_effect_is_separate_from_significance():
     cmp = core.compare(rows, "tool", "checklist", "real")
     rec = core.compare_recall(rows, "tool", "checklist", "real")
     summ = core.summarize([dict(r, none="real") for r in rows], "real", ("none", "checklist", "tool"))
-    d = core.decide(cmp, rec, summ, RULES, "holdout")
+    d = core.decide(cmp, rec, summ, RULES, "holdout", fixed_strongest="checklist")
     assert d["significant"] and not d["min_effect_met"] and not d["passed"]   # p small, gain only 2.9 points
 
 
@@ -191,6 +191,48 @@ def test_negative_categories_cover_all_slop():
     import collections
     c = collections.Counter(i["category"] for i in items)
     assert c["positive_new_confirmed_defect"] == 103 and sum(v for k, v in c.items() if k != "positive_new_confirmed_defect") == 49
+
+
+def test_holdout_decision_needs_baseline_fixed_on_dev():
+    rows = [dict(truth="real", tool="real", checklist="slop", none="slop", year_rule="slop")] * 10
+    summ = core.summarize(rows, "real", ("none", "checklist", "tool", "year_rule"))
+    cmp, rec = core.compare(rows, "tool", "checklist", "real"), core.compare_recall(rows, "tool", "checklist", "real")
+    try:
+        core.decide(cmp, rec, summ, RULES, "holdout"); assert False
+    except ValueError:
+        pass
+    assert core.decide(cmp, rec, summ, RULES, "holdout", fixed_strongest="year_rule")["strongest_baseline"] == "year_rule"
+
+
+def test_report_and_baseline_selection_use_dev_only():
+    import run, io, contextlib
+    cat = core.load_catalog()
+    with tempfile.TemporaryDirectory() as d:
+        run.RAW_DIR = os.path.join(d, "raw")
+        old = run.ADDENDUM; run.ADDENDUM = os.path.join(d, "ADDENDUM.json")
+        try:
+            ledger = core.Ledger(os.path.join(d, "l.jsonl"))
+            rec = run.run_conditions(CFG, cat, FakeLLM(), FakeBench(), ledger, items_fake(), "PARADOX", ["PARADOX"],
+                                     contracts.instruction("PARADOX"), "dev", 0)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                run.cmd_report(ledger, rec["run_id"])
+            out = buf.getvalue()
+            assert "| tool vs checklist (primary) |" in out and "model calls 210" in out and "UNKNOWN" in out
+            try:
+                run.cmd_select_baseline(ledger); assert False      # primary variant must be fixed first
+            except SystemExit:
+                pass
+            run.write_addendum_field("primary_mask_time", False, "test")
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.cmd_select_baseline(ledger)
+            assert run.addendum()["strongest_baseline"]["value"] == "year_rule"
+            try:
+                run.write_addendum_field("strongest_baseline", "none", "x"); assert False   # write-once
+            except SystemExit:
+                pass
+        finally:
+            run.ADDENDUM = old
 
 
 def test_candidate_counts_reconcile():

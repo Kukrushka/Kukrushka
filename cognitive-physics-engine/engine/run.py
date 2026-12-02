@@ -44,6 +44,21 @@ def setup(cfg):
 
 
 FREEZE = os.path.join(core.ROOT, "FREEZE.json")
+ADDENDUM = os.path.join(core.ROOT, "ADDENDUM.json")
+
+
+def addendum():
+    return json.load(open(ADDENDUM)) if os.path.exists(ADDENDUM) else {}
+
+
+def write_addendum_field(key, value, why):
+    """Write-once fields fixed before the holdout is used; each carries a timestamp and its basis."""
+    a = addendum()
+    if key in a:
+        sys.exit(f"ADDENDUM.json already fixes {key} = {a[key]['value']}; it cannot change")
+    a[key] = dict(value=value, fixed=time.strftime("%Y-%m-%dT%H:%M:%S"), basis=why)
+    json.dump(a, open(ADDENDUM, "w"), indent=1)
+    print(f"fixed {key} = {value}")
 
 
 def frozen():
@@ -218,7 +233,8 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
     ym = {r["id"] for r in core.year_matched(items, seed)}
     ym_rows = [r for r in rows if r["id"] in ym]
     ym_cmp = core.compare(ym_rows, "tool", "checklist", bench.critical_label) if ym_rows else None
-    dec = core.decide(primary, recall, summ, cfg["rules"], stage)
+    fixed = addendum().get("strongest_baseline", {}).get("value") if stage == "holdout" else None
+    dec = core.decide(primary, recall, summ, cfg["rules"], stage, fixed)
     sb = dec["strongest_baseline"]
     vs_strongest = core.compare(rows, "tool", sb, bench.critical_label) if sb else None
     n = summ["n"]
@@ -321,6 +337,11 @@ def cmd_confirm(cfg, cat, llm, bench, ledger, name):
     fz = frozen()
     if not fz:
         sys.exit("no FREEZE.json: freeze the protocol (audit/freeze.py) before any holdout use")
+    ad = addendum()
+    if "strongest_baseline" not in ad:
+        sys.exit("ADDENDUM.json has no strongest_baseline: choose it on DEV with `select-baseline` first")
+    if bench.mask_time != ad["primary_mask_time"]["value"]:
+        sys.exit("only the pre-specified primary variant (ADDENDUM primary_mask_time) may be scored on the holdout")
     if core.sha(cfg["rules"]) != fz["rules_hash"]:
         sys.exit("rules differ from FREEZE.json; the holdout may only be used under the frozen rules")
     prev = ledger.entries("holdout_result")
@@ -351,6 +372,75 @@ def cmd_confirm(cfg, cat, llm, bench, ledger, name):
                 f"holdout use {len(prev) + 1}/{budget}")
 
 
+def cmd_select_baseline(ledger):
+    """Choose the strongest baseline from DEV pilot results only (pooled over all contract-tool pilot runs on
+    the primary variant), then fix it in ADDENDUM.json. The holdout is not read."""
+    ad = addendum()
+    if "primary_mask_time" not in ad:
+        sys.exit("ADDENDUM.json must fix primary_mask_time first")
+    runs = [e for e in ledger.entries("dev_result") if e["name"] in contracts.CONTRACTS
+            and e["provenance"]["mask_time"] == ad["primary_mask_time"]["value"]]
+    if not runs:
+        sys.exit("no DEV pilot results for the primary variant yet")
+    pooled = {}
+    for e in runs:
+        for k in ("none", "checklist", "year_rule"):
+            c = e["summary"]["counts"][k]
+            pooled.setdefault(k, [0, 0]); pooled[k][0] += c["correct"]; pooled[k][1] += e["summary"]["n"]
+    acc = {k: v[0] / v[1] for k, v in pooled.items()}
+    best = max(acc, key=acc.get)
+    write_addendum_field("strongest_baseline", best,
+                         f"highest pooled DEV accuracy over {len(runs)} pilot runs: "
+                         + ", ".join(f"{k} {v:.3f}" for k, v in acc.items()))
+
+
+def cmd_report(ledger, run_id):
+    """Readable report of one finished DEV run: confusion per condition, by category and year, paired
+    comparisons with intervals, model calls and time. Statements about meaning or transfer stay UNKNOWN."""
+    res = [e for e in ledger.entries() if e.get("run_id") == run_id and e["kind"].endswith("_result")]
+    if not res:
+        sys.exit(f"no finished result for run {run_id}")
+    e = res[-1]
+    calls = [json.loads(l) for l in open(os.path.join(RAW_DIR, f"{run_id}.jsonl"))] if os.path.exists(
+        os.path.join(RAW_DIR, f"{run_id}.jsonl")) else []
+    done = [c for c in calls if c["status"] in ("ok", "error")]
+    L = [f"# {e['stage'].upper()} run {run_id}: {e['name']}", "",
+         f"model {e['provenance']['model']} ({e['provenance']['model_version']}) at {e['provenance']['endpoint']}; "
+         f"mask_time={e['provenance']['mask_time']}; code {e['provenance']['code']}", "",
+         f"model calls {len(done)} (errors {sum(c['status'] == 'error' for c in done)}, retries after lost answer "
+         f"{sum(bool(c.get('retry_after_lost_answer')) for c in done)}), model time {sum(c.get('seconds', 0) for c in done):.0f} s", "",
+         "| condition | correct / n | accuracy (95% Wilson) | TP | FN | FP | TN | unparsed |", "|---|---|---|---|---|---|---|---|"]
+    n = e["summary"]["n"]
+    for k, c in e["summary"]["counts"].items():
+        m = c["confusion"]
+        L.append(f"| {k} | {c['correct']} / {n} | {c['acc']:.3f} ({c['acc_ci95'][0]:.3f}-{c['acc_ci95'][1]:.3f}) | "
+                 f"{m['tp']} | {m['fn']} | {m['fp']} | {m['tn']} | {c['unparsed']} |")
+    L += ["", "| category | n | " + " | ".join(e["summary"]["counts"]) + " |", "|---|---|" + "---|" * len(e["summary"]["counts"])]
+    for g, v in sorted(e["summary"]["by_category"].items()):
+        L.append(f"| {g} | {v['n']} | " + " | ".join(str(v[k]) for k in e["summary"]["counts"]) + " |")
+    L += ["", "| year | n | " + " | ".join(e["summary"]["counts"]) + " |", "|---|---|" + "---|" * len(e["summary"]["counts"])]
+    for y, v in sorted(e["summary"]["by_year"].items()):
+        L.append(f"| {y} | {v['n']} | " + " | ".join(str(v[k]) for k in e["summary"]["counts"]) + " |")
+    L += ["", "| comparison | only tool right | only ref right | accuracy diff (95% CI) | exact McNemar p |", "|---|---|---|---|---|"]
+    for key, label in (("primary", "primary"), ("vs_year_rule", "year rule"), ("vs_strongest", "strongest baseline"),
+                       ("secondary", "secondary")):
+        c = e.get(key)
+        if c:
+            L.append(f"| tool vs {c['ref']} ({label}) | {c['only_cond_right']} | {c['only_ref_right']} | {c['acc_diff']:+.3f} "
+                     f"({c['acc_diff_ci95'][0]:+.3f}, {c['acc_diff_ci95'][1]:+.3f}) | {c['p_value']:.4f} |")
+    r = e.get("recall")
+    if r:
+        L += ["", f"real reports (n={r['n_critical']}): {r['table']}; recall diff {r['recall_diff']:+.3f} "
+                  f"(95% CI {r['recall_diff_ci95_two_sided'][0]:+.3f}, {r['recall_diff_ci95_two_sided'][1]:+.3f}); "
+                  f"p={r['p_value_exact_mcnemar']:.4f}"]
+    d = e["decision"]
+    L += ["", f"decision: {'candidate' if d['passed'] else 'not a candidate'}; strongest baseline {d['strongest_baseline']}; "
+              f"{d['statement_vs_strongest']}; recall: {d['recall_status']}; format {e['format']}",
+          "", "UNKNOWN: whether the tool's steps are semantically correct; whether any effect transfers to new data, "
+              "other authors, future reports or other projects."]
+    print("\n".join(L))
+
+
 def cmd_loop(cfg, llm, proposer, bench, ledger, rng):
     lim = cfg["limits"]
     if not smoke_ok(ledger, provenance(cfg, core.load_catalog(), bench, llm)):
@@ -378,7 +468,9 @@ def cmd_loop(cfg, llm, proposer, bench, ledger, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["candidates", "smoke", "pilot", "once", "loop", "confirm", "purge-raw"])
+    ap.add_argument("cmd", choices=["candidates", "smoke", "pilot", "once", "loop", "confirm", "purge-raw",
+                                    "select-baseline", "report"])
+    ap.add_argument("--run-id")
     ap.add_argument("--days", type=int, default=90)
     ap.add_argument("--config", default=os.path.join(core.ROOT, "config.toml"))
     ap.add_argument("--tool"); ap.add_argument("--name"); ap.add_argument("--yes", action="store_true")
@@ -388,6 +480,10 @@ def main():
         return cmd_candidates(cat)
     if a.cmd == "purge-raw":
         return cmd_purge_raw(a.days)
+    if a.cmd in ("select-baseline", "report"):
+        cfg = tomllib.load(open(a.config if os.path.exists(a.config) else os.path.join(core.ROOT, "config.example.toml"), "rb"))
+        ledger = core.Ledger(os.path.join(core.ROOT, cfg.get("ledger", "data/ledger.jsonl")))
+        return cmd_select_baseline(ledger) if a.cmd == "select-baseline" else cmd_report(ledger, a.run_id)
     cfg = tomllib.load(open(a.config, "rb"))
     llm, proposer, bench, ledger = setup(cfg)
     rng = random.Random(cfg.get("seed", 0))

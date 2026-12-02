@@ -1,0 +1,7 @@
+{
+ "primary_mask_time": {
+  "value": false,
+  "fixed": "2026-12-02T12:34:04",
+  "basis": "fixed before any model run: the primary confirmatory variant is the unmasked report text (the real task); mask_time=true is a DEV-only robustness check and is never scored on the holdout"
+ }
+}
