@@ -319,3 +319,10 @@ PROPOSED = [
     ("CLAIM ROBUSTNESS", ["TRUE ZERO", "PRECISION FRACTURE", "STRESS FRACTURE", "PARADOX"],
      "baseline, precision, scale, extreme load"),
 ]
+
+# ---------------------------------------------------------------- semantic fields (not yet filled)
+# Types say what kind of thing passes between steps, not its meaning. Before a tool may be
+# confirmed on a holdout, its base tools need these fields. None are filled yet.
+SEMANTIC_FIELDS = ["output_schema", "required_params", "assumptions", "method_or_source",
+                   "not_applicable_when", "uses_previous_step_check", "empty_or_uncertain_result"]
+SEMANTICS = {}   # tool name -> {field: text}

@@ -11,7 +11,7 @@ disagreements are listed for a human to look at.
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from catalog_data import TYPES, TESTABLE, GATES, BASE, COMPOSITES, COMPOSITE_PRIOR_ART, PIPELINES, PROPOSED
+from catalog_data import SEMANTIC_FIELDS, SEMANTICS, TYPES, TESTABLE, GATES, BASE, COMPOSITES, COMPOSITE_PRIOR_ART, PIPELINES, PROPOSED
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -104,6 +104,9 @@ def main():
     for r in report["proposed"]:
         print(f"  {r['name']}: {'; '.join(r['type_problems']) or 'OK'}")
     print("\n== search space", report["search_space"])
+    filled = sum(all(SEMANTICS.get(n, {}).get(f) for f in SEMANTIC_FIELDS) for n in BASE)
+    report["semantic_fields_complete"] = f"{filled}/{len(BASE)}"
+    print(f"== semantic fields complete for {filled}/{len(BASE)} base tools (types alone do not check meaning)")
     return report
 
 

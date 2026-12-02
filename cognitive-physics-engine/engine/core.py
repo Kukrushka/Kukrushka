@@ -1,22 +1,28 @@
-"""Cognitive Physics Engine: discover new tool combinations and test them on tasks with known answers.
+"""Cognitive Physics Engine: propose tool combinations and test them on tasks with known answers.
 
-Loop (run.py):
-  1. DISCOVER  take untried combinations that type-check, ask a model to write each one up as a tool
-               (question, procedure, test), drop duplicates.
-  2. VERIFY    run every tool as an instruction to a model on a benchmark with ground truth, paired
-               against the same model without the tool. Count wins/losses on the same items.
-  3. RECORD    every proposal and every result goes to an append-only ledger, failures included.
-  4. NOTIFY    only when a tool beats the baseline with a significant paired test and does not miss
-               more of the items that matter (e.g. real vulnerabilities).
-  5. REPEAT    forever; when the catalog changes (new tool added), already-tried combinations that
-               involve the changed tool are queued again.
-
-Everything model-related goes through an OpenAI-compatible endpoint, so the same code runs against
-Ollama or vLLM on the GX10, or any cloud endpoint.
+Evidence levels (never mixed in reports or notifications):
+  L1 catalog   the combination type-checks                         (catalog/validate.py)
+  L2 code      the engine runs end to end with a fake model          (tests/)
+  L3 dev       a tool beats the baseline on the DEV split            -> "candidate", exploratory only
+  L4 holdout   a candidate beats the baseline on the sealed HOLDOUT  -> "confirmed", Bonferroni over a
+               pre-registered budget of confirmations; the holdout is spent when the budget is used
+Rules are fixed in PROTOCOL.md before any real run.
 """
-import hashlib, itertools, json, math, os, random, time, urllib.request
+import hashlib, itertools, json, math, os, random, subprocess, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def sha(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def code_version():
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True,
+                              text=True).stdout.strip() or "unknown"
+    except OSError:
+        return "unknown"
 
 
 # ------------------------------------------------------------------ model client
@@ -37,17 +43,17 @@ class LLM:
 
 # ------------------------------------------------------------------ catalog
 def load_catalog():
-    cat = json.load(open(os.path.join(ROOT, "catalog", "catalog.json")))
-    fixes = json.load(open(os.path.join(ROOT, "catalog", "fixes_check.json")))
-    return cat, fixes
+    return json.load(open(os.path.join(ROOT, "catalog", "catalog.json")))
 
 
-def catalog_hash(cat):
-    return hashlib.sha256(json.dumps(cat["tools"], sort_keys=True).encode()).hexdigest()[:12]
+def tool_hashes(cat):
+    return {n: sha(t) for n, t in cat["tools"].items()}
 
 
 def candidates(cat, max_len=3):
-    """Untried ordered pairs and short chains of base tools that type-check and end in a check."""
+    """Ordered chains of 2..max_len distinct base tools (EVIDENCE excluded: it records, it does not analyse)
+    that are not already a composite or pipeline, where each step accepts an output of the previous one,
+    and whose last step outputs a check type. With max_len=3 this gives 28 pairs and 150 triples."""
     tools, testable = cat["tools"], set(cat["testable"])
     bases = [n for n, t in tools.items() if t["kind"] == "base" and n != "EVIDENCE"]
     used = {tuple(t["components"]) for t in tools.values() if t["kind"] == "composite"}
@@ -72,58 +78,118 @@ def candidates(cat, max_len=3):
 PROPOSE_SYS = ("You design analysis tools from building blocks. Be concrete and testable. "
                "Answer with one JSON object only.")
 
-def propose(llm, cat, chain):
+
+def propose_prompt(cat, chain):
     tools = cat["tools"]
     parts = "\n".join(f"- {n}: {tools[n]['question']} (in: {tools[n]['inputs']}, out: {tools[n]['outputs']})"
                       for n in chain)
-    user = (f"Combine these steps, in this order, into one tool:\n{parts}\n\n"
+    return (f"Combine these steps, in this order, into one tool:\n{parts}\n\n"
             "Return JSON with keys: name (2-3 words, upper case), question (one sentence), "
-            "procedure (3-6 numbered steps), test (how to check the tool's output is right, with a pass/fail rule), "
+            "procedure (3-6 numbered steps; each step must state what it takes from the previous step), "
+            "output_schema (fields the final step returns), not_applicable_when (one sentence), "
+            "test (how to check the output, with a pass/fail rule), "
             "instruction (2-4 sentences telling an analyst how to apply the tool to a single case), "
-            "closest_known_method (name an existing method this resembles, or 'none').")
-    raw = llm.chat(PROPOSE_SYS, user)
+            "closest_known_method (an existing method this resembles, or 'none').")
+
+
+def propose(llm, cat, chain):
+    raw = llm.chat(PROPOSE_SYS, propose_prompt(cat, chain))
     try:
         spec = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
     except ValueError:
-        return None
+        return None, raw
+    if not isinstance(spec, dict) or not str(spec.get("instruction", "")).strip():
+        return None, raw
     spec["chain"] = chain
-    return spec
+    return spec, raw
 
 
-# ------------------------------------------------------------------ verification
+# ------------------------------------------------------------------ data splits
+def split(items, holdout_frac, seed, groups=()):
+    """Stratified by label; items in the same group always land in the same split. Deterministic."""
+    gid = {}
+    for g in groups:
+        for i in g:
+            gid[i] = min(g)
+    units = {}
+    for it in items:
+        units.setdefault((it["label"], gid.get(it["id"], it["id"])), []).append(it)
+    dev, hold = [], []
+    for label in sorted({it["label"] for it in items}):
+        keys = sorted(k for k in units if k[0] == label)
+        random.Random(f"{seed}-{label}").shuffle(keys)
+        n_hold = round(len(keys) * holdout_frac)
+        for i, k in enumerate(keys):
+            (hold if i < n_hold else dev).extend(units[k])
+    return dev, hold
+
+
+# ------------------------------------------------------------------ statistics
 def mcnemar_exact(b, c):
-    """Two-sided exact McNemar test: b = items only the tool got right, c = only the baseline got right."""
+    """Two-sided exact McNemar: b = items only the tool got right, c = only the baseline got right."""
     n = b + c
     if n == 0:
         return 1.0
-    k = min(b, c)
-    p = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
-    return min(1.0, 2 * p)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
 
 
-def verify(llm, bench, instruction, n_items=None, seed=0):
-    """Paired comparison on the same items: baseline prompt vs baseline + tool instruction."""
-    items = bench.items()
-    if n_items and n_items < len(items):
-        items = random.Random(seed).sample(items, n_items)
+def bootstrap_upper(rows, stat, reps=2000, q=0.95, seed=0):
+    rng = random.Random(seed)
+    vals = sorted(stat([rows[rng.randrange(len(rows))] for _ in rows]) for _ in range(reps))
+    return vals[min(reps - 1, int(q * reps))]
+
+
+def summarize(rows, critical):
+    ok = lambda r, k: r[k] == r["truth"]
+    pos = [r for r in rows if r["truth"] == critical]
+    miss_rate_diff = lambda rs: ((sum(r["truth"] == critical and r["tool"] != critical for r in rs)
+                                  - sum(r["truth"] == critical and r["base"] != critical for r in rs))
+                                 / max(1, sum(r["truth"] == critical for r in rs)))
+    b = sum(ok(r, "tool") and not ok(r, "base") for r in rows)
+    c = sum(ok(r, "base") and not ok(r, "tool") for r in rows)
+    by_year = {}
+    for r in rows:
+        y = by_year.setdefault(r.get("year", "?"), dict(n=0, base=0, tool=0))
+        y["n"] += 1; y["base"] += ok(r, "base"); y["tool"] += ok(r, "tool")
+    return dict(n=len(rows), n_critical=len(pos),
+                base_acc=sum(ok(r, "base") for r in rows) / len(rows),
+                tool_acc=sum(ok(r, "tool") for r in rows) / len(rows),
+                tool_only_right=b, base_only_right=c, p_value=mcnemar_exact(b, c),
+                base_missed_critical=sum(r["base"] != critical for r in pos),
+                tool_missed_critical=sum(r["tool"] != critical for r in pos),
+                miss_rate_increase_upper95=bootstrap_upper(rows, miss_rate_diff),
+                unparsed=sum(r["base"] == "unparsed" for r in rows) + sum(r["tool"] == "unparsed" for r in rows),
+                by_year=by_year)
+
+
+def decide(res, rules, stage):
+    """stage 'dev' -> candidate (exploratory); stage 'holdout' -> confirmed (Bonferroni over the budget)."""
+    alpha = rules["alpha_dev"] if stage == "dev" else rules["alpha_holdout"] / rules["holdout_budget"]
+    better = res["tool_only_right"] > res["base_only_right"] and res["p_value"] < alpha
+    noninferior = res["miss_rate_increase_upper95"] <= rules["miss_margin"]
+    clean = res["unparsed"] <= rules["max_unparsed_frac"] * 2 * res["n"]
+    return dict(alpha=alpha, better=better, noninferior_on_critical=noninferior, parse_ok=clean,
+                passed=better and noninferior and clean)
+
+
+# ------------------------------------------------------------------ evaluation
+def predict_repeated(bench, llm, item, instruction, repeats):
+    votes, raws = [], []
+    for _ in range(repeats):
+        label, raw = bench.predict(llm, item, instruction)
+        votes.append(label); raws.append(raw[-1500:])
+    top = max(set(votes), key=votes.count)
+    return top, raws
+
+
+def evaluate(llm, bench, items, instruction, repeats=1):
     rows = []
     for it in items:
-        base = bench.predict(llm, it, None)
-        tool = bench.predict(llm, it, instruction)
-        rows.append(dict(id=it["id"], truth=it["label"], base=base, tool=tool))
-    b = sum(r["tool"] == r["truth"] != r["base"] for r in rows)
-    c = sum(r["base"] == r["truth"] != r["tool"] for r in rows)
-    crit = bench.critical_label
-    miss = lambda k: sum(r["truth"] == crit and r[k] != crit for r in rows)
-    return dict(n=len(rows), base_acc=sum(r["base"] == r["truth"] for r in rows) / len(rows),
-                tool_acc=sum(r["tool"] == r["truth"] for r in rows) / len(rows),
-                tool_only_right=b, base_only_right=c, p_value=mcnemar_exact(b, c),
-                base_missed_critical=miss("base"), tool_missed_critical=miss("tool"), rows=rows)
-
-
-def is_finding(res, alpha=0.05):
-    return (res["tool_only_right"] > res["base_only_right"] and res["p_value"] < alpha
-            and res["tool_missed_critical"] <= res["base_missed_critical"])
+        base, base_raw = predict_repeated(bench, llm, it, None, repeats)
+        tool, tool_raw = predict_repeated(bench, llm, it, instruction, repeats)
+        rows.append(dict(id=it["id"], truth=it["label"], year=it.get("year", "?"), base=base, tool=tool,
+                         base_raw=base_raw, tool_raw=tool_raw))
+    return rows
 
 
 # ------------------------------------------------------------------ ledger and notifications
@@ -134,22 +200,25 @@ class Ledger:
 
     def add(self, kind, **data):
         with open(self.path, "a") as f:
-            f.write(json.dumps(dict(t=time.strftime("%Y-%m-%dT%H:%M:%S"), kind=kind, **data)) + "\n")
+            f.write(json.dumps(dict(t=time.strftime("%Y-%m-%dT%H:%M:%S"), kind=kind, **data),
+                               ensure_ascii=False) + "\n")
 
     def entries(self, kind=None):
         if not os.path.exists(self.path):
             return []
-        rows = [json.loads(l) for l in open(self.path)]
+        rows = [json.loads(l) for l in open(self.path) if l.strip()]
         return [r for r in rows if kind is None or r["kind"] == kind]
 
 
 def notify(cfg, title, text):
-    """ntfy.sh-style push if configured, else print."""
-    url = cfg.get("ntfy_url")
+    """Push aggregate numbers only (never report text). URL comes from an environment variable."""
+    url = os.environ.get(cfg.get("ntfy_url_env", ""), "")
     if url:
         try:
-            urllib.request.urlopen(urllib.request.Request(url, data=text.encode(), headers={"Title": title}), timeout=20)
-            return
+            urllib.request.urlopen(urllib.request.Request(url, data=text.encode(), headers={"Title": title}),
+                                   timeout=20)
+            return True
         except Exception as e:
-            print("notify failed:", e)
+            print("notify failed:", type(e).__name__)
     print(f"[NOTIFY] {title}\n{text}")
+    return False
