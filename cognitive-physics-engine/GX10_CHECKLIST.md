@@ -1,96 +1,136 @@
 # Чек-лист подготовки GX10 (под наблюдением человека)
 
-**Ни один шаг ещё не выполнен.** Всё ниже — UNKNOWN, пока шаг не пройден на самой GX10 и его результат не записан в журнал с `where = gx10` и `evidence_level = CONFIRMED_ON_GX10`. Облачные проверки (`SYSTEM_PLAN.md`, раздел 10) этот чек-лист не заменяют.
+**Ни один шаг ещё не выполнен.** Каждый шаг остаётся UNKNOWN, пока он не пройден на самой GX10 и его результат не записан в журнал проекта с `where = gx10` и `evidence_level = CONFIRMED_ON_GX10`. Облачные тесты, симуляции, тесты guard и документальный аудит этот чек-лист не заменяют и безопасность на GX10 не доказывают.
 
 Правила:
 - каждый шаг выполняет или подтверждает человек;
-- при любом условии остановки дальше не идём, записываем событие `FAILED` или `BLOCKED` и разбираемся;
-- шаги, помеченные **[разрешение]**, требуют отдельного «да» человека непосредственно перед ними;
-- `confirm`, `loop` и `once` в этом чек-листе **не запускаются**, а `guard.py` этой версии их блокирует.
+- при любом условии остановки дальше не идём: записываем событие `FAILED` или `BLOCKED` и разбираемся;
+- **[разрешение]** — нужно отдельное «да» человека непосредственно перед шагом;
+- `confirm`, `loop` и `once` не запускаются: `guard.py` их блокирует;
+- открытые проблемы перечислены в `SYSTEM_PLAN.md`, раздел 12. Главная — **LEAK-001**: метки HOLDOUT доступны на чтение всем.
 
-Пути ниже — предложение: проект `/srv/cpe/repo`, запуск исполнителей `/srv/cpe/exec`, носитель для копии `/media/BACKUP`.
+Пути — предложение: репозиторий `/srv/cpe/repo`, скрипты для пользователя исполнителя `/srv/cpe/exec`, носитель копии `/media/BACKUP`, ключ `/media/KEY`.
 
-## Шаг 1. Инвентаризация машины (только чтение)
+---
+
+## Часть А. Без модели и без исполнителя
+
+В части А не запускаются ни модель, ни сервер модели, ни `executor_runner.py`, ни враждебные тесты.
+
+### А1. Инвентаризация машины (только чтение)
 
 | Команда | Ожидается | Стоп, если |
 |---|---|---|
-| `uname -m; cat /etc/os-release` | `aarch64`; название и версия ОС записаны | не aarch64 |
-| `python3 --version` | ≥ 3.11 (нужен `tomllib`) | меньше 3.11 |
-| `nvidia-smi`; `free -g`; `df -h` | GPU виден, память и свободный диск записаны | места меньше, чем модель + 2× копия |
-| `command -v git unshare setpriv prlimit nft visudo age sudo` | все найдены | чего-то нет: ставить только с **[разрешения]** |
-| `unshare --map-current-user -n true && echo userns-ok` от обычного пользователя | `userns-ok` | ошибка. На Ubuntu 24.04 AppArmor может запрещать пространства имён без root (`sysctl kernel.apparmor_restrict_unprivileged_userns`). Тогда изоляция исполнителя по сети не работает: исполнители выключены до решения |
-| `sudo nft list ruleset` | записан текущий набор правил | — |
+| `uname -m; cat /etc/os-release` | `aarch64`; ОС записана | не aarch64 |
+| `python3 --version` | ≥ 3.11 | меньше 3.11 |
+| `nvidia-smi; free -g; df -h` | записано | места меньше, чем модель + 2× копия |
+| `command -v git unshare setpriv prlimit nft visudo age sudo` | всё найдено | чего-то нет: ставить только с **[разрешения]** |
+| `sysctl kernel.apparmor_restrict_unprivileged_userns 2>/dev/null; cat /proc/sys/user/max_user_namespaces` | значения записаны | — (оценка в Б1) |
+| `sudo nft list ruleset; getent passwd \| cut -d: -f1,3` | текущие правила и пользователи записаны | — |
 
-Результат записывается событием `inventory` (`where = gx10`).
+### А2. Фактические владельцы и права (только чтение)
 
-## Шаг 2. Пользователи, папки, права [разрешение]
+Выполнить для **всех** мест, где уже лежат репозиторий, данные curl или модели (если их нет, пропустить):
+
+| Команда | Ожидается | Стоп, если |
+|---|---|---|
+| `stat -c '%A %U:%G %n' <репо> <репо>/verify-layer/data <репо>/verify-layer/data/labels.json <репо>/cognitive-physics-engine/data <каталог моделей>` | записано как есть | — |
+| `find <репо> -type f -perm -o=r \| wc -l` и `find <репо>/verify-layer/data -perm -o=r` | записано. После обычного `git clone` ожидается, что файлы **доступны на чтение всем**: git хранит их с режимом 100644 | — (это и есть LEAK-001; закрывается в А3) |
+| `ls -ld /home/* /srv /srv/*` | записано | — |
+
+### А3. Пользователи и закрытие доступа к данным [разрешение]
 
 | Действие | Проверка | Стоп, если |
 |---|---|---|
-| `sudo useradd -r -m -d /srv/cpe cpe`; `sudo useradd -r -M -s /usr/sbin/nologin cpe-exec`; оператор `cpe-op` — учётная запись человека или сессии Claude Code | `id cpe cpe-exec cpe-op` | — |
-| `git clone` (или из копии) в `/srv/cpe/repo`, владелец `cpe:cpe`; `chmod 750` на код, `chmod 700` на `data/` и `system/`; группа `cpe-read` (только чтение кода) для `cpe-op` | `sudo -u cpe-op cat /srv/cpe/repo/cognitive-physics-engine/data/ledger.jsonl` → **Permission denied**; `sudo -u cpe-op touch /srv/cpe/repo/cognitive-physics-engine/engine/x` → **Permission denied** | любое из этих действий удалось |
-| `/srv/cpe/exec`: `executor_runner.py` и `executor_tasks/` принадлежат root, режим 755. Модели и проект **не** доступны на чтение всем (`chmod o-rwx`) | `sudo -u cpe-exec cat /srv/cpe/repo/cognitive-physics-engine/FREEZE.json` → **Permission denied** | файл прочитан |
-| Правило sudo: `visudo -cf system/gx10/sudoers.cpe`, затем `sudo install -m 440 system/gx10/sudoers.cpe /etc/sudoers.d/cpe` | `sudo -l -U cpe-op` показывает только `guard.py`; `sudo -u cpe-op sudo -u cpe /usr/bin/python3 /srv/cpe/repo/cognitive-physics-engine/engine/run.py smoke` → **отказ sudo** | sudo разрешил `run.py` |
+| создать пользователей: `cpe` (движок), `cpe-exec` (исполнители, без shell), оператор `cpe-op` | `id cpe cpe-exec cpe-op` | — |
+| клонировать с закрытой маской: `sudo -u cpe sh -c 'umask 077 && git clone <источник> /srv/cpe/repo'` | `stat -c %A /srv/cpe/repo` → `drwx------` | — |
+| если код должен читать оператор: группа `cpe-read`, `chmod 750` только на `cognitive-physics-engine/{engine,catalog,system}`. `verify-layer/data` и `cognitive-physics-engine/data` остаются `700`, владелец `cpe` | `find /srv/cpe/repo/verify-layer/data /srv/cpe/repo/cognitive-physics-engine/data -perm /g=r,o=r` → **пусто** | не пусто |
+| старые копии репозитория на машине (из А2) удалить **[разрешение]** или закрыть так же | `find / -name labels.json -path '*verify-layer*' 2>/dev/null` → только `/srv/cpe/repo/...` | есть другие копии, доступные на чтение |
+| проверка от каждого пользователя: `for u in cpe-exec cpe-op; do sudo -u $u test -r /srv/cpe/repo/verify-layer/data/labels.json && echo "LEAK $u"; done` | ничего не выведено | выведено `LEAK` — **стоп: модель и исполнитель не запускаются** |
 
-## Шаг 3. Резервная копия и восстановление [разрешение]
+### А4. Аудит доступов от реального пользователя исполнителя (только чтение)
 
-| Команда | Ожидается | Стоп, если |
-|---|---|---|
-| `age-keygen -o /media/KEY/cpe.key`. Ключ хранится **не** на GX10 и **не** в git | файл ключа на отдельном носителе | ключ оказался в репозитории |
-| `sudo -u cpe python3 system/backup.py create --dest /media/BACKUP/cpe-<дата> --age-recipient <публичный ключ>` | без «possible secrets», `encrypted: true` | найден секрет: убрать его в переменные окружения и повторить |
-| `python3 system/backup.py verify --backup /media/BACKUP/cpe-<дата> --restore-to /srv/cpe/restore-test --age-identity /media/KEY/cpe.key` | `"ok": true`, `problems: []`, `check_state OK`, тесты пройдены | любая проблема |
-| записать событие: sha256 копии, HEAD, число файлов, `where = gx10`, `CONFIRMED_ON_GX10`; удалить `/srv/cpe/restore-test` **[разрешение]** | — | — |
-
-## Шаг 4. Границы ОС на GX10
+Это **не** запуск исполнителя: `exec_access_audit.py` только проверяет права (`os.access`) и не открывает содержимое файлов.
 
 | Команда | Ожидается | Стоп, если |
 |---|---|---|
-| `sudo python3 system/test_os_boundaries.py` | 8 тестов `ok`. Во враждебной задаче запрещены: чтение файла только для root, запись в защищённую папку, интернет, loopback, `kill`, `setuid`, 1 ГБ памяти, файл 2 МБ, 64 процесса. Разрешены (известные пределы): чтение файлов, доступных всем, запись в `/tmp`, запуск программ внутри тех же ограничений | любой пункт из списка «запрещено» разрешён |
-| `sudo -u cpe-exec python3 -I /srv/cpe/exec/gx10/exec_access_audit.py --roots / --out /srv/cpe/exec-audit.json` | `sensitive_readable` пуст: ничего из проекта, `data/`, журналов, моделей, ключей, конфигураций; `writable_dirs` — только `/tmp`, `/var/tmp`, `/dev/shm` (известный предел) | исполнитель читает что-то из проекта, `data/`, `verify-layer/data`, моделей или ключей, или может писать куда-то ещё |
-| от `cpe`: `sudo -u cpe-exec /usr/bin/python3 -I /srv/cpe/exec/executor_runner.py float_sum_error '{"n":1000,"seed":1}'` | `exit 0`, JSON с результатом | ошибка `unshare` (см. шаг 1) |
+| `sudo install -d -o root -m 755 /srv/cpe/exec && sudo install -m 644 /srv/cpe/repo/cognitive-physics-engine/system/gx10/exec_access_audit.py /srv/cpe/exec/` | файл на месте | — |
+| `sudo -u cpe-exec python3 -I /srv/cpe/exec/exec_access_audit.py --roots / --out /tmp/audit-exec.json` | `sensitive_readable` пуст (ничего из репозитория, `verify-layer/data`, `data/`, журналов, моделей, ключей, конфигураций); `writable_dirs` — только `/tmp`, `/var/tmp`, `/dev/shm` | **любой** чувствительный путь читается или есть другая папка для записи — **стоп** |
+| тот же аудит от `cpe-op` (и от пользователя сервера модели, когда он появится в Б2) | `verify-layer/data` и `data/` не читаются | читаются — **стоп** |
+| результат записать событием с sha256 файла аудита, `where = gx10` | LEAK-001 закрыта **на GX10** | — |
 
-## Шаг 5. Файрвол без модели [разрешение]
+### А5. Резервная копия и восстановление с другого носителя [разрешение]
 
 | Команда | Ожидается | Стоп, если |
 |---|---|---|
-| вписать реальные uid (`id -u cpe` и др.) в `system/gx10/nft-cpe.conf`; `sudo nft -c -f system/gx10/nft-cpe.conf`; затем `sudo nft -f system/gx10/nft-cpe.conf` | синтаксис в порядке, таблица `inet cpe` есть | ошибка |
-| `sudo ENGINE_USER=cpe MODEL_USER=ollama ops/check_firewall.sh` | проверки 1 и 3 (правило, исходящий TCP, DNS, HTTPS) пройдены; проверки 2 и 4 на этом шаге не пройдут: сервера модели ещё нет | любая проверка 3 не прошла. Если проверка 1 пишет `MISSING`, а `nft list ruleset` показывает uid числами, правило может быть в порядке: скрипт ищет имена, как это выводит nft — UNKNOWN, сверить вручную |
-| `sudo -u cpe-exec python3 -c "import socket; socket.create_connection(('1.1.1.1',443),3)"` | ошибка | соединение открылось |
+| `age-keygen -o /media/KEY/cpe.key` (ключ **не** на GX10 и **не** в git) | ключ на отдельном носителе | ключ попал в репозиторий |
+| `sudo -u cpe python3 system/backup.py create --dest /media/BACKUP/cpe-<дата> --age-recipient <ключ>` | без «possible secrets», `encrypted: true` | найден секрет |
+| `python3 system/backup.py verify --backup /media/BACKUP/cpe-<дата> --restore-to /srv/cpe/restore-test --age-identity /media/KEY/cpe.key` | `"ok": true`, `problems: []`; тесты в копии используют поддельную модель | любая проблема |
+| права восстановленной копии: `find /srv/cpe/restore-test -perm -o=r \| head` | пусто (иначе копия повторяет LEAK-001) | не пусто |
+| событие с sha256 копии и HEAD, `where = gx10`; удалить тестовую копию **[разрешение]** | — | — |
 
-## Шаг 6. Одна модель [разрешение: какая именно, источник, размер]
+### А6. sudo и файрвол без модели [разрешение]
 
-| Действие | Ожидается | Стоп, если |
+| Команда | Ожидается | Стоп, если |
 |---|---|---|
-| человек выбирает одну модель и записывает событие `permission` | — | — |
-| установить сервер (например, Ollama) и скачать модель. На время скачивания снять правило только для `OLLAMA_UID` и сразу вернуть его обратно | `ollama list` показывает модель | — |
-| `sudo nft list table inet cpe` | правило снова на месте | правила нет |
-| `python3 system/model_inventory.py --kind ollama --store <каталог моделей> --name <имя:тег>` | `missing: []`, `all_files_verified: true`, записаны источник, ревизия, квантование, sha256 весов и лицензии | любое поле в `missing` |
-| человек читает текст лицензии (sha256 из описи) и записывает решение событием | лицензия разрешает задуманное использование | не разрешает или неясно |
-| `check_firewall.sh` полностью; `sudo -u cpe-op curl -m3 http://127.0.0.1:11434/api/tags` | `ALL CHECKS PASSED`; у `cpe-op` соединение **отклонено** | `cpe-op` достучался до модели |
+| `visudo -cf system/gx10/sudoers.cpe`, затем `sudo install -m 440 system/gx10/sudoers.cpe /etc/sudoers.d/cpe` | `sudo -l -U cpe-op` показывает только `guard.py` | разрешено что-то ещё |
+| `sudo -u cpe-op sudo -u cpe /usr/bin/python3 /srv/cpe/repo/cognitive-physics-engine/engine/run.py smoke` | отказ sudo | sudo разрешил |
+| вписать реальные uid в `system/gx10/nft-cpe.conf`; `sudo nft -c -f ...`, затем `sudo nft -f ...` | таблица `inet cpe` есть | ошибка |
+| `sudo ENGINE_USER=cpe MODEL_USER=ollama ops/check_firewall.sh` | проверки 1 и 3 пройдены. Проверки 2 и 4 на этом шаге не пройдут: сервера модели ещё нет. Если проверка 1 пишет `MISSING`, а `nft list ruleset` показывает uid числами, сверить вручную (UNKNOWN) | проверка 3 не прошла |
 
-## Шаг 7. Тесты на GX10
+### А7. Тесты без модели и без исполнителя
 
 | Команда (от `cpe`) | Ожидается | Стоп, если |
 |---|---|---|
-| `python3 tests/test_engine.py` | 25 тестов пройдены | любой не прошёл |
-| `python3 system/test_system.py` | 18 тестов пройдены | любой не прошёл |
+| `python3 tests/test_engine.py` | 25 тестов, поддельная модель | любой не прошёл |
+| `python3 system/test_system.py` | 18 тестов | любой не прошёл |
 | `python3 system/check_state.py` | `OK` | не `OK` |
 
-## Шаг 8. `smoke` [разрешение]
+**Переход к части Б** допускается только если:
+- все шаги А1–А7 пройдены на GX10 и записаны;
+- LEAK-001 закрыта на GX10 (А3, А4);
+- человек записал решение `permission` на часть Б.
+
+---
+
+## Часть Б. Запускаются исполнитель или модель
+
+### Б1. Исполнитель и границы ОС [разрешение]
+
+Здесь впервые запускается исполнитель, в том числе нарочно враждебный тестовый скрипт.
 
 | Команда | Ожидается | Стоп, если |
 |---|---|---|
-| `cp config.example.toml config.toml`, вписать имя модели; правила `[rules]` не трогать | `snapshot.py` не сообщает о расхождении `rules` | правила отличаются |
-| `sudo -u cpe python3 system/snapshot.py create --stage smoke --model-kind ollama --model-store <каталог>` | создан `v001`, отказа нет | отказ (опись неполная, имя не совпадает) |
-| от `cpe-op`: `sudo -u cpe /usr/bin/python3 -I .../system/guard.py --manifest system/snapshots/curl-triage/v001/manifest.json -- smoke` | `smoke` прошёл: связь, формат, повторяемость, сеть закрыта; в журнале `run_requested` и `run_finished` | `smoke` не прошёл или открыт исходящий трафик |
-| во время `smoke`: `sudo ss -tnp` | только loopback | есть внешние соединения |
+| `unshare --map-current-user -n true` от `cpe-exec` | без ошибки | ошибка (AppArmor и т. п.): сетевая изоляция исполнителя не работает, исполнители выключены |
+| `sudo python3 system/test_os_boundaries.py` | 8 тестов `ok`. Враждебной задаче запрещены: чтение файлов root, запись в защищённую папку, интернет, loopback, `kill`, `setuid`, лимиты. Разрешены (известные пределы): чтение файлов, доступных всем, `/tmp`, запуск программ | любое «запрещено» оказалось разрешено |
+| от `cpe`: `sudo -u cpe-exec /usr/bin/python3 -I /srv/cpe/exec/executor_runner.py float_sum_error '{"n":1000,"seed":1}'` | `exit 0`, JSON | ошибка |
 
-## Шаг 9. Ограниченный DEV-пилот [разрешение]
+### Б2. Одна модель [разрешение: какая, источник, размер, лицензия]
+
+| Действие | Ожидается | Стоп, если |
+|---|---|---|
+| человек выбирает одну модель и записывает `permission` | — | — |
+| установить сервер и скачать модель. Правило nftables снимается только для `OLLAMA_UID` и сразу возвращается | `ollama list` показывает модель; `sudo nft list table inet cpe` — правило на месте | правила нет |
+| каталог моделей: владелец — пользователь сервера, `chmod -R go-rwx`; повторить аудит А4 от `cpe-exec` и `cpe-op` | модели не читаются | читаются |
+| аудит А4 от пользователя сервера модели | `verify-layer/data` и `data/` не читаются | читаются — **стоп** |
+| `python3 system/model_inventory.py --kind ollama --store <каталог> --name <имя:тег>` | `missing: []`, `all_files_verified: true` | любое поле в `missing` |
+| человек читает текст лицензии (sha256 из описи) и записывает решение | использование разрешено | не разрешено или неясно |
+| `check_firewall.sh` полностью; `sudo -u cpe-op curl -m3 http://127.0.0.1:11434/api/tags` | `ALL CHECKS PASSED`; у `cpe-op` соединение отклонено | `cpe-op` достучался до модели |
+
+### Б3. `smoke` [разрешение]
 
 | Команда | Ожидается | Стоп, если |
 |---|---|---|
-| новый снимок `--stage pilot`; `guard.py ... -- pilot --tool PARADOX`, затем FALSIFIER и MINIATURE | три `dev_result` в журнале движка | ошибки подряд, неразобранных ответов > 5% |
-| `guard.py ... -- report --run-id <id>` для каждого | таблицы ошибок, категорий и интервалов | — |
-| ручной разбор спорных случаев человеком (`PROTOCOL.md`) | записанный вывод с `evidence_level = INDEPENDENTLY_RECHECKED` | — |
+| `config.toml` из примера, вписать имя модели; `[rules]` не трогать | — | — |
+| `sudo -u cpe python3 system/snapshot.py create --stage smoke --model-kind ollama --model-store <каталог>` | создан `v001` | отказ |
+| `sudo -u cpe /usr/bin/python3 -I .../system/guard.py --manifest .../v001/manifest.json -- smoke` (от `cpe-op`) | `smoke` прошёл; в журнале `run_requested` и `run_finished` | не прошёл или есть внешние соединения (`sudo ss -tnp`) |
 
-**После шага 9 — стоп.** Решение о `select-baseline` и тем более о `confirm` принимается отдельно, после того как будут закрыты пункты раздела 5 `SYSTEM_PLAN.md`.
+### Б4. Ограниченный DEV-пилот [разрешение]
+
+| Команда | Ожидается | Стоп, если |
+|---|---|---|
+| снимок `--stage pilot`; `guard.py ... -- pilot --tool PARADOX`, затем FALSIFIER и MINIATURE | три `dev_result` | ошибки подряд; неразобранных ответов > 5% |
+| `guard.py ... -- report --run-id <id>` | таблицы | — |
+| ручной разбор спорных случаев (`PROTOCOL.md`) | записанный вывод | — |
+
+**После Б4 — стоп.** Решения о `select-baseline` и тем более о `confirm` принимаются отдельно (`SYSTEM_PLAN.md`, разделы 5 и 12).

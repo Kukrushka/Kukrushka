@@ -1,7 +1,7 @@
 {
  "schema": "system_state/2",
- "version": 5,
- "updated": "2026-12-02T14:30:01",
+ "version": 6,
+ "updated": "2026-12-02T14:52:57",
  "updated_by": "claude_cloud_session, по поручению пользователя",
  "note": "Кэш журнала system/events.jsonl: содержимое = state_after последнего события, которое его несёт. Вручную не править: check_state.py сочтёт это STATE_MISMATCH. Менять через statelog.Store.append.",
  "active": {
@@ -116,9 +116,9 @@
   "model_calls_per_day": 8000,
   "consecutive_errors_stop": 5
  },
- "last_completed_step": "разделение версий осей ontology_map; аудит доступов исполнителя (облако)",
+ "last_completed_step": "версия A осей записана дословно; LEAK-001 оформлена как открытая проблема; чек-лист разделён на части А и Б",
  "next_step": {
-  "what": "GX10_CHECKLIST.md шаг 1 (инвентаризация, только чтение)",
+  "what": "GX10_CHECKLIST.md А1–А2 (только чтение), затем А3–А4: закрыть доступ к HOLDOUT и повторить аудит от реального пользователя исполнителя",
   "needs": "доступ к GX10 и человек рядом",
   "status": "BLOCKED"
  },
@@ -140,11 +140,11 @@
  "readiness": {
   "gx10_preparation_steps_1_5": {
    "status": "BLOCKED",
-   "note": "можно начинать под наблюдением человека, когда GX10 доступна; модель не запускается"
+   "note": "заменено: часть А чек-листа (без модели и исполнителя), когда GX10 доступна"
   },
   "model_run_smoke": {
    "status": "BLOCKED",
-   "note": "только после шагов 3–6 GX10_CHECKLIST.md на самой GX10"
+   "note": "часть Б — только после всей части А на GX10 и закрытия LEAK-001 там"
   },
   "confirm_loop_once": {
    "status": "BLOCKED",
@@ -158,6 +158,24 @@
    "doc": "CAPABILITY_ARCHITECTURE.md#8"
   }
  },
- "based_on_event": "e-000026",
- "events_head": "f1a0e6590f2971ff"
+ "issues": {
+  "LEAK_001": {
+   "status": "FAILED",
+   "note": "открыта: метки HOLDOUT доступны на чтение исполнителю (облако); на GX10 не проверено и не исправлено"
+  },
+  "GUARD_001": {
+   "status": "BLOCKED",
+   "note": "обход guard; confirm/loop/once заблокированы"
+  },
+  "CODEVER_001": {
+   "status": "BLOCKED",
+   "note": "+dirty в run.py; исправление только по согласованию"
+  },
+  "FS_001": {
+   "status": "BLOCKED",
+   "note": "нет изоляции ФС исполнителя; код от модели запрещён"
+  }
+ },
+ "based_on_event": "e-000029",
+ "events_head": "b03c12aca07575c8"
 }
