@@ -163,7 +163,13 @@ def main():
     old_dev, old_hold = core.split([dict(i) for i in items], rules["holdout_frac"], rules["split_seed"],
                                    [("3150884", "3153497")])
     grp, reasons, hist = groups(items)
-    dev, hold = group_split(items, grp, rules["holdout_frac"], rules["split_seed"])
+    # the split itself comes from the engine (single implementation, includes manual links and fix commits)
+    import run
+    from bench_curl import CurlTriage
+    cfg = tomllib.load(open(os.path.join(ROOT, "config.example.toml"), "rb"))
+    edev, ehold = run.splits(cfg, CurlTriage(DATA))
+    ids_dev, ids_hold = {i["id"] for i in edev}, {i["id"] for i in ehold}
+    dev = [i for i in items if i["id"] in ids_dev]; hold = [i for i in items if i["id"] in ids_hold]
     res = {}
 
     # 1

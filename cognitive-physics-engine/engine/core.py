@@ -123,9 +123,10 @@ def shingles(t, k=5):
     return {" ".join(w[i:i + k]) for i in range(len(w) - k + 1)}
 
 
-def find_groups(items, jaccard_min=0.30):
-    """Items that must share a split: text Jaccard >= jaccard_min on 5-word shingles, the same
-    original_report_id, or the same reporter. Returns list of (ids, reasons)."""
+def find_groups(items, jaccard_min=0.30, manual_links=()):
+    """Items that must share a split: text Jaccard >= jaccard_min on 5-word shingles
+    (J = |A & B| / |A | B| over sets of 5 consecutive lowercased word tokens), the same
+    original_report_id, the same fix commit, or the same reporter."""
     parent = {i["id"]: i["id"] for i in items}
     def find(a):
         while parent[a] != a:
@@ -142,6 +143,16 @@ def find_groups(items, jaccard_min=0.30):
         o = str(it.get("original_report_id") or "")
         if o in parent:
             parent[find(it["id"])] = find(o); reasons[(it["id"], o)].append("original_report_id")
+    by_fix = collections.defaultdict(list)
+    for it in items:
+        for f in it.get("fix_commits", ()):
+            by_fix[f].append(it["id"])
+    for f, m in by_fix.items():
+        for x in m[1:]:
+            parent[find(x)] = find(m[0]); reasons[(m[0], x)].append(f"same fix commit {f[:10]}")
+    for a_, b_, why in manual_links:
+        if a_ in parent and b_ in parent:
+            parent[find(a_)] = find(b_); reasons[(a_, b_)].append("manual: " + why)
     by_rep = collections.defaultdict(list)
     for it in items:
         by_rep[it.get("reporter") or it["id"]].append(it["id"])
@@ -260,6 +271,30 @@ def compare(rows, cond, ref, critical):
                 best_possible_upper=cp_upper(0, len(pos)))
 
 
+def compare_recall(rows, cond, ref, critical):
+    """Paired 2x2 on critical items only (e.g. the real reports): who found it.
+    Recall difference = recall(cond) - recall(ref), two-sided 95% Newcombe interval (method 10),
+    exact McNemar on the discordant cells; with no discordant cells the interval is +-CP(0, n)."""
+    pos = [r for r in rows if r["truth"] == critical]
+    both = sum(r[cond] == critical and r[ref] == critical for r in pos)
+    only_c = sum(r[cond] == critical and r[ref] != critical for r in pos)
+    only_r = sum(r[cond] != critical and r[ref] == critical for r in pos)
+    none_ = len(pos) - both - only_c - only_r
+    n = len(pos)
+    if n == 0:
+        return None
+    if only_c + only_r == 0:
+        u = cp_upper(0, n); ci = (-u, u)
+    else:
+        ci = newcombe_paired(both, only_c, only_r, none_)
+    return dict(n_critical=n, table={"both_found": both, "only_" + cond: only_c, "only_" + ref: only_r,
+                                     "both_missed": none_},
+                recall_cond=(both + only_c) / n, recall_ref=(both + only_r) / n,
+                recall_diff=(only_c - only_r) / n, recall_diff_ci95_two_sided=ci,
+                p_value_exact_mcnemar=mcnemar_exact(only_c, only_r),
+                newly_missed_share_upper_one_sided_97_5=cp_upper(only_r, n))
+
+
 def summarize(rows, critical, conditions):
     out = dict(n=len(rows), counts={}, by_year={})
     for k in conditions:
@@ -275,36 +310,61 @@ def summarize(rows, critical, conditions):
     return out
 
 
-def decide(cmp, summary, rules, stage):
-    """'dev' -> candidate (exploratory); 'holdout' -> confirmed, alpha = alpha_holdout / holdout_budget.
-    Non-inferiority on the critical class is claimed only if the bound can reach the margin at this n."""
-    alpha = rules["alpha_dev"] if stage == "dev" else rules["alpha_holdout"] / rules["holdout_budget"]
-    better = cmp["only_cond_right"] > cmp["only_ref_right"] and cmp["p_value"] < alpha
-    claimable = cmp["best_possible_upper"] <= rules["miss_margin"]
-    noninferior = claimable and cmp["miss_increase_upper"] <= rules["miss_margin"]
-    no_net_increase = cmp["newly_missed"] <= cmp["newly_caught"]
+def decide(cmp, rec, summary, rules, stage):
+    """Superiority on accuracy and non-inferiority on recall of the critical class, kept separate.
+      significance: exact McNemar p < alpha_dev (DEV) or alpha_family / holdout_budget (HOLDOUT)
+      minimal effect: accuracy difference >= min_effect (pre-registered practical threshold)
+      recall: non-inferior only if the lower end of the two-sided 95% interval of the paired recall
+              difference is >= -miss_margin; if that is impossible at this n even with no
+              discordant pairs, the status is UNKNOWN and no claim is made"""
+    alpha = rules["alpha_dev"] if stage == "dev" else rules["alpha_family"] / rules["holdout_budget"]
+    significant = cmp["only_cond_right"] > cmp["only_ref_right"] and cmp["p_value"] < alpha
+    big_enough = cmp["acc_diff"] >= rules["min_effect"]
+    best_lower = -cp_upper(0, rec["n_critical"]) if rec else -1.0
+    claimable = best_lower >= -rules["miss_margin"]
+    lower = rec["recall_diff_ci95_two_sided"][0] if rec else -1.0
+    noninf = claimable and lower >= -rules["miss_margin"]
+    no_net_loss = rec is None or rec["table"]["only_" + cmp["ref"]] <= rec["table"]["only_" + cmp["cond"]]
     unp = summary["counts"][cmp["cond"]]["unparsed"] + summary["counts"][cmp["ref"]]["unparsed"]
     parse_ok = unp <= rules["max_unparsed_frac"] * 2 * summary["n"]
-    recall_status = ("non-inferior (bound <= margin)" if noninferior else
-                     "UNKNOWN: sample too small to show non-inferiority" if not claimable else "not shown")
-    return dict(alpha=alpha, better=better, parse_ok=parse_ok, no_net_increase_in_misses=no_net_increase,
-                recall_noninferiority=recall_status,
-                passed=better and parse_ok and no_net_increase and (noninferior or not claimable))
+    recall_status = ("non-inferior" if noninf else
+                     f"UNKNOWN: n={rec['n_critical'] if rec else 0} cannot reach -{rules['miss_margin']}"
+                     if not claimable else "non-inferiority not shown")
+    return dict(alpha_per_test=alpha, significant=significant, min_effect_met=big_enough, parse_ok=parse_ok,
+                recall_status=recall_status, no_net_loss_of_critical=no_net_loss,
+                passed=significant and big_enough and parse_ok and no_net_loss and (noninf or not claimable))
 
 
 # ------------------------------------------------------------------ evaluation
-def evaluate(llm, bench, items, instructions, repeats=1, seed=0):
-    """instructions: {condition_name: instruction or None}. Condition order is shuffled per item
-    (seeded) so no condition always runs first; every call is independent (no shared context)."""
+def evaluate(llm, bench, items, instructions, repeats=1, seed=0, journal=None, done=None):
+    """instructions: {condition: instruction or None}. Condition order shuffled per item (seeded); every
+    call is independent. journal(entry) is called after EACH model call; `done` maps
+    (item_id, condition, repeat) -> (label, raw, check) from an interrupted run, and those calls are
+    not repeated."""
     rng = random.Random(seed)
+    done = done or {}
     rows = []
     for it in items:
         order = sorted(instructions); rng.shuffle(order)
         row = dict(id=it["id"], truth=it["label"], year=it.get("year", "?"), order=order)
         for cond in order:
             votes, raws, checks = [], [], []
-            for _ in range(repeats):
-                label, raw, check = bench.predict(llm, it, instructions[cond])
+            for rep in range(repeats):
+                key = (it["id"], cond, rep)
+                if key in done:
+                    label, raw, check = done[key]
+                else:
+                    t0 = time.time()
+                    try:
+                        label, raw, check = bench.predict(llm, it, instructions[cond])
+                        status = "ok"
+                    except Exception as e:
+                        label, raw, check, status = "error", f"{type(e).__name__}: {e}"[:300], None, "error"
+                    if journal:
+                        journal(dict(item=it["id"], condition=cond, repeat=rep, status=status, label=label,
+                                     raw=raw, check=check, seconds=round(time.time() - t0, 2)))
+                    if status == "error":
+                        raise RuntimeError(f"model call failed for {key}: {raw}")
                 votes.append(label); raws.append(raw[-1500:]); checks.append(check)
             row[cond] = max(sorted(set(votes)), key=votes.count)
             row[cond + "_raw"], row[cond + "_contract"] = raws, checks

@@ -18,7 +18,20 @@ STOP = os.path.join(core.ROOT, "data", "STOP")
 CONDS = ("none", "checklist", "tool")
 
 
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+def check_local(cfg):
+    """Reports and raw answers must stay on this machine unless the config says otherwise, explicitly."""
+    from urllib.parse import urlparse
+    for key in ("model", "judge_model"):
+        m = cfg.get(key)
+        if m and urlparse(m["base_url"]).hostname not in LOCAL_HOSTS and not m.get("allow_remote", False):
+            sys.exit(f"[{key}] base_url {m['base_url']} is not local; set allow_remote = true only on purpose")
+
+
 def setup(cfg):
+    check_local(cfg)
     m = cfg["model"]
     llm = core.LLM(m["base_url"], m["name"], os.environ.get(m.get("api_key_env", ""), "none"), cfg.get("generation"))
     j = cfg.get("judge_model")
@@ -32,12 +45,14 @@ def setup(cfg):
 
 def splits(cfg, bench):
     r, items = cfg["rules"], bench.items()
-    groups, _ = core.find_groups(items, r["jaccard_min"])
+    import bench_curl
+    groups, _ = core.find_groups(items, r["jaccard_min"], bench_curl.MANUAL_LINKS)
     return core.split(items, r["holdout_frac"], r["split_seed"], groups, r["max_group_in_holdout"])
 
 
 def provenance(cfg, cat, bench, llm):
     return dict(code=core.code_version(), model=llm.model, model_version=cfg["model"].get("version", "UNKNOWN"),
+                endpoint=llm.base_url,
                 generation=llm.gen, catalog=core.sha(cat["tools"]), data=bench.data_hash(),
                 prompt=bench.prompt_hash(), rules=core.sha(cfg["rules"]), mask_time=bench.mask_time)
 
@@ -86,37 +101,98 @@ def cmd_smoke(cfg, cat, llm, bench, ledger):
              sum(x["contract_ok"] for x in checks) >= 3
     ledger.add("smoke", passed=passed, checks=checks, seconds=round(time.time() - t0, 1), model_listing=listing,
                provenance=prov)
-    print(json.dumps(dict(passed=passed, checks=checks, seconds=round(time.time() - t0, 1)), indent=1))
-    print("note: 4 items say nothing about accuracy; this only checks format, repeatability and contract output")
+    print(json.dumps(dict(passed=passed, endpoint=llm.base_url, model=llm.model, checks=checks,
+                          seconds=round(time.time() - t0, 1)), indent=1))
+    print("note: smoke checks connection, answer format, repeatability and checklist schema on 4 items; "
+          "it is NOT evidence of accuracy or of any tool's value")
+
+
+RAW_DIR = os.path.join(core.ROOT, "data", "raw")
+
+
+def open_run(ledger, key):
+    """Return (run_id, done_calls). Reuses an interrupted run with the same key, else starts a new one."""
+    started = {e["run_id"]: e for e in ledger.entries("run_start") if e["key"] == key}
+    finished = {e["run_id"] for e in ledger.entries("run_complete")}
+    for rid in started:
+        if rid not in finished:
+            done = {}
+            path = os.path.join(RAW_DIR, f"{rid}.jsonl")
+            if os.path.exists(path):
+                for l in open(path):
+                    c = json.loads(l)
+                    if c["status"] == "ok":
+                        done[(c["item"], c["condition"], c["repeat"])] = (c["label"], c["raw"], c["check"])
+            print(f"resuming run {rid}: {len(done)} calls already recorded")
+            return rid, done
+    rid = time.strftime("%Y%m%dT%H%M%S") + "-" + core.sha([key, time.time()])[:6]
+    ledger.add("run_start", run_id=rid, key=key)
+    return rid, {}
+
+
+def journal_for(rid):
+    os.makedirs(RAW_DIR, exist_ok=True)
+    path = os.path.join(RAW_DIR, f"{rid}.jsonl")
+    def write(entry):
+        new = not os.path.exists(path)
+        with open(path, "a") as f:
+            f.write(json.dumps(dict(t=time.strftime("%Y-%m-%dT%H:%M:%S"), run_id=rid, **entry), ensure_ascii=False) + "\n")
+            f.flush(); os.fsync(f.fileno())
+        if new:
+            os.chmod(path, 0o600)
+    return write
 
 
 def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr, stage, seed):
     instr = dict(none=None, checklist=contracts.instruction("CHECKLIST"), tool=tool_instr)
-    rows = core.evaluate(llm, bench, items, instr, cfg["rules"].get("repeats", 1), seed)
+    prov = provenance(cfg, cat, bench, llm)
+    key = core.sha(dict(name=name, stage=stage, instr=instr, prov=prov, items=[i["id"] for i in items], seed=seed))
+    rid, done = open_run(ledger, key)
+    rows = core.evaluate(llm, bench, items, instr, cfg["rules"].get("repeats", 1), seed, journal_for(rid), done)
     summ = core.summarize(rows, bench.critical_label, CONDS)
     primary = core.compare(rows, "tool", "checklist", bench.critical_label)
+    recall = core.compare_recall(rows, "tool", "checklist", bench.critical_label)
     secondary = core.compare(rows, "tool", "none", bench.critical_label)
     ym = {r["id"] for r in core.year_matched(items, seed)}
     ym_rows = [r for r in rows if r["id"] in ym]
     ym_cmp = core.compare(ym_rows, "tool", "checklist", bench.critical_label) if ym_rows else None
-    dec = core.decide(primary, summ, cfg["rules"], stage)
-    contract_rate = sum(bool(r["tool_contract"][0] and r["tool_contract"][0].get("ok")) for r in rows) / len(rows)
+    dec = core.decide(primary, recall, summ, cfg["rules"], stage)
+    checks = [r["tool_contract"][0] or {} for r in rows]
+    fmt = dict(schema_ok=sum(bool(c.get("ok")) for c in checks) / len(rows),
+               junction_ok=sum(c.get("junction_ok") is True for c in checks) / len(rows),
+               grounded_mean=(lambda g: sum(g) / len(g) if g else None)([c["grounded"] for c in checks if c.get("grounded") is not None]))
     has_contract = name in contracts.CONTRACTS
-    dec["contract"] = (f"ok {contract_rate:.0%}" if has_contract else "MISSING: write a contract before a pilot or confirmation")
-    dec["passed"] = dec["passed"] and has_contract and contract_rate >= cfg["rules"]["min_contract_ok"]
-    dec["screen_only"] = not has_contract and stage == "dev"   # discovery screen; cannot become a candidate yet
-    rec = dict(name=name, chain=chain, instruction=tool_instr, stage=stage, decision=dec, summary=summ,
-               primary=primary, secondary=secondary, year_matched=ym_cmp, contract_ok_rate=contract_rate,
-               provenance=provenance(cfg, cat, bench, llm), rows=rows)
-    ledger.add(f"{stage}_result", **rec)
-    c = summ["counts"]
-    print(f"[{stage.upper()}] {name} on {summ['n']} items: correct none {c['none']['correct']} | checklist "
+    # manipulation check, not a success criterion: if the model did not run the tool's steps, an effect
+    # (or its absence) cannot be attributed to the tool
+    dec["manipulation_check"] = (fmt["schema_ok"] >= cfg["rules"]["min_contract_ok"]) if has_contract else False
+    dec["contract"] = "present" if has_contract else "MISSING: write a contract before a pilot or confirmation"
+    dec["passed"] = dec["passed"] and has_contract and dec["manipulation_check"]
+    dec["screen_only"] = not has_contract and stage == "dev"
+    slim = [{k: (core.sha(v) if k.endswith("_raw") else v) for k, v in r.items()} for r in rows]   # raw text stays in data/raw
+    out = dict(run_id=rid, name=name, chain=chain, instruction=tool_instr, stage=stage, decision=dec, summary=summ,
+               primary=primary, recall=recall, secondary=secondary, year_matched=ym_cmp, format=fmt,
+               provenance=prov, rows=slim)
+    ledger.add(f"{stage}_result", **out)
+    ledger.add("run_complete", run_id=rid)
+    c, t = summ["counts"], recall["table"] if recall else {}
+    print(f"[{stage.upper()} {rid}] {name} on {summ['n']} items: correct none {c['none']['correct']} | checklist "
           f"{c['checklist']['correct']} | tool {c['tool']['correct']}; tool-checklist {primary['acc_diff']:+.3f} "
-          f"CI95 [{primary['acc_diff_ci95'][0]:+.3f},{primary['acc_diff_ci95'][1]:+.3f}] p={primary['p_value']:.3f}; "
-          f"real newly missed {primary['newly_missed']} caught {primary['newly_caught']} "
-          f"(upper {primary['miss_increase_upper']:.2f}); recall: {dec['recall_noninferiority']}; "
-          f"contract ok {contract_rate:.0%} -> {'PASS' if dec['passed'] else 'no'}")
-    return rec
+          f"CI95 [{primary['acc_diff_ci95'][0]:+.3f},{primary['acc_diff_ci95'][1]:+.3f}] p={primary['p_value']:.4f} "
+          f"(alpha {dec['alpha_per_test']:.3f}); real: {t}; recall diff CI95 "
+          f"{tuple(round(x, 3) for x in recall['recall_diff_ci95_two_sided']) if recall else '-'} -> {dec['recall_status']}; "
+          f"schema {fmt['schema_ok']:.0%} junction {fmt['junction_ok']:.0%} -> {'PASS' if dec['passed'] else 'no'}")
+    return out
+
+
+def cmd_purge_raw(days):
+    """Retention: delete raw-answer files of COMPLETED runs older than `days`. The ledger keeps hashes."""
+    if not os.path.isdir(RAW_DIR):
+        return
+    cutoff = time.time() - days * 86400
+    for f in os.listdir(RAW_DIR):
+        p = os.path.join(RAW_DIR, f)
+        if os.path.getmtime(p) < cutoff:
+            os.remove(p); print("removed", f)
 
 
 def cmd_pilot(cfg, cat, llm, bench, ledger, tool):
@@ -191,7 +267,7 @@ def cmd_confirm(cfg, cat, llm, bench, ledger, name):
                 f"{name} vs checklist on {rec['summary']['n']} holdout items: correct "
                 f"{rec['summary']['counts']['checklist']['correct']}->{rec['summary']['counts']['tool']['correct']}, "
                 f"diff CI95 [{p['acc_diff_ci95'][0]:+.2f},{p['acc_diff_ci95'][1]:+.2f}], p={p['p_value']:.4f} "
-                f"(alpha {rec['decision']['alpha']:.3f}); recall: {rec['decision']['recall_noninferiority']}; "
+                f"(alpha {rec['decision']['alpha_per_test']:.3f}); recall: {rec['decision']['recall_status']}; "
                 f"holdout use {len(prev) + 1}/{budget}")
 
 
@@ -222,13 +298,16 @@ def cmd_loop(cfg, llm, proposer, bench, ledger, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["candidates", "smoke", "pilot", "once", "loop", "confirm"])
+    ap.add_argument("cmd", choices=["candidates", "smoke", "pilot", "once", "loop", "confirm", "purge-raw"])
+    ap.add_argument("--days", type=int, default=90)
     ap.add_argument("--config", default=os.path.join(core.ROOT, "config.toml"))
     ap.add_argument("--tool"); ap.add_argument("--name"); ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
     cat = core.load_catalog()
     if a.cmd == "candidates":
         return cmd_candidates(cat)
+    if a.cmd == "purge-raw":
+        return cmd_purge_raw(a.days)
     cfg = tomllib.load(open(a.config, "rb"))
     llm, proposer, bench, ledger = setup(cfg)
     rng = random.Random(cfg.get("seed", 0))

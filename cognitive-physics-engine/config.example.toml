@@ -5,11 +5,13 @@ seed = 0
 max_chain = 3
 ledger = "data/ledger.jsonl"
 ntfy_url_env = "CPE_NTFY_URL"      # name of the env variable holding the ntfy topic URL (a secret)
+raw_retention_days = 90            # `run.py purge-raw --days 90` deletes raw answers of older runs
 
 [model]                            # the model that applies tools to reports
 base_url = "http://127.0.0.1:11434/v1"   # Ollama; vLLM is usually http://127.0.0.1:8000/v1
 name = "REPLACE-with-exact-model-tag"
 version = "UNKNOWN"                # record the exact digest/revision, e.g. from `ollama show --modelfile`
+# allow_remote = false            # base_url must be localhost unless this is set to true on purpose
 # api_key_env = "OPENAI_API_KEY"   # cloud endpoints only
 
 [generation]                       # identical for every condition and item
@@ -28,13 +30,15 @@ split_seed = 20261202
 holdout_frac = 0.30                # 46 items: 31 real, 15 slop
 jaccard_min = 0.30                 # near-duplicate threshold on 5-word shingles
 max_group_in_holdout = 3           # bigger groups (prolific reporters) stay in DEV
+target = "new authors: reporters never seen in DEV, groups of at most 3 reports (see AUDIT.md round 2)"
 primary = "tool vs CHECKLIST, paired accuracy, exact McNemar; Newcombe CI for the difference"
 alpha_dev = 0.05                   # DEV: exploratory screen, no claim
-alpha_holdout = 0.05               # HOLDOUT: divided by holdout_budget (Bonferroni over the family)
+alpha_family = 0.05                # HOLDOUT: family-wise; per attempt alpha = 0.05 / holdout_budget = 0.01
 holdout_budget = 5                 # family = all confirmations ever run on this holdout
-miss_margin = 0.05                 # non-inferiority margin on recall of real reports
+min_effect = 0.05                  # minimal practically important accuracy gain over CHECKLIST (separate from p)
+miss_margin = 0.05                 # recall non-inferiority: lower end of two-sided 95% CI of paired recall diff >= -0.05
 max_unparsed_frac = 0.05
-min_contract_ok = 0.90             # share of items where the tool returned all contract fields
+min_contract_ok = 0.90             # manipulation check (precondition, not success): tool steps returned in schema
 repeats = 1                        # majority vote over N calls; raise to 3 if smoke shows non-repeatable answers
 
 [limits]

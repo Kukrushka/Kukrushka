@@ -1,4 +1,5 @@
-"""Semantic contracts for the pilot tools, applied to one task: triage of one curl security report.
+"""Semantic contracts for the pilot tools (FALSIFIER = PRESSURE + PARADOX, MINIATURE = SCALE + FLIP;
+every step names the base component it implements and the field of the previous step it uses), applied to one task: triage of one curl security report.
 
 A pilot may only run a tool that has a contract here. The instruction given to the model is built
 from the contract (not written ad hoc), the model must return the step outputs as a JSON block, and
@@ -23,12 +24,12 @@ CONTRACTS = {
         assumptions=["the claim can be refuted by an observation about curl's code or behaviour"],
         not_applicable_when="the report makes no specific claim about curl (empty, off-topic, or a question)",
         steps=[
-            dict(id="claim", does="state the central claim in one sentence",
+            dict(id="claim", component="PARADOX", does="state the central claim in one sentence",
                  output={"claim": "str"}),
-            dict(id="refuter", does="name one concrete observation that would refute the claim "
+            dict(id="refuter", component="PARADOX", does="name one concrete observation that would refute the claim "
                                     "(a code fact, a command and its expected output, or a documented behaviour)",
                  uses="claim", output={"refuting_observation": "str", "kind": "code|command|documentation"}),
-            dict(id="status", does="say whether the report itself already rules out that observation",
+            dict(id="status", component="PARADOX", does="say whether the report itself already rules out that observation",
                  uses="refuting_observation", output={"report_rules_it_out": "yes|no|unclear"}),
         ],
         error_format={"not_applicable": "true", "reason": "str"},
@@ -41,11 +42,11 @@ CONTRACTS = {
         assumptions=["an extreme or boundary input exists for the weak point"],
         not_applicable_when="the report names no code path, input or protocol step",
         steps=[
-            dict(id="weak_point", does="name the code path or input the report says fails",
+            dict(id="weak_point", component="PRESSURE", does="name the code path or input the report says fails",
                  output={"weak_point": "str"}),
-            dict(id="extreme_case", does="give the most extreme input that should trigger the claimed failure",
+            dict(id="extreme_case", component="PRESSURE", does="give the most extreme input that should trigger the claimed failure",
                  uses="weak_point", output={"extreme_input": "str"}),
-            dict(id="contradiction", does="say whether the claimed failure must occur on that input, or whether "
+            dict(id="contradiction", component="PARADOX", does="say whether the claimed failure must occur on that input, or whether "
                                           "something in the report contradicts it",
                  uses="extreme_input", output={"must_fail": "yes|no|unclear", "contradiction": "str|null"}),
         ],
@@ -58,9 +59,9 @@ CONTRACTS = {
         assumptions=["a real bug has a small reproducer that also fails on a minimal input"],
         not_applicable_when="the report gives no reproduction steps at all (then say so; that is itself a finding)",
         steps=[
-            dict(id="reproducer", does="extract the reproduction as a minimal list of commands or code lines",
+            dict(id="reproducer", component="SCALE", does="extract the reproduction as a minimal list of commands or code lines",
                  output={"minimal_steps": "list[str]", "uses_only_curl": "yes|no"}),
-            dict(id="edge", does="state what the minimal steps should print or do if the claim is true, and what "
+            dict(id="edge", component="FLIP", does="state what the minimal steps should print or do if the claim is true, and what "
                                  "they would print if the claim is false",
                  uses="minimal_steps", output={"if_true": "str", "if_false": "str"}),
         ],
@@ -86,3 +87,46 @@ def instruction(name):
 def required_fields(name):
     c = CONTRACTS[name] if name in CONTRACTS else CHECKLIST
     return [f for s in c["steps"] for f in s["output"]]
+
+
+ENUMS = {"kind": {"code", "command", "documentation"}, "report_rules_it_out": {"yes", "no", "unclear"},
+         "must_fail": {"yes", "no", "unclear"}, "uses_only_curl": {"yes", "no"}}
+
+
+def static_junctions(name):
+    """Each step's 'uses' must be an output field of an earlier step; composites must use both components."""
+    c = CONTRACTS[name]
+    seen, problems = set(), []
+    for s in c["steps"]:
+        if s.get("uses") and s["uses"] not in seen:
+            problems.append(f"step {s['id']} uses '{s['uses']}' which no earlier step outputs")
+        seen |= set(s["output"])
+    return problems
+
+
+def tokens(v):
+    import re
+    return {w for w in re.findall(r"[a-z_][a-z0-9_]{3,}", str(v).lower())}
+
+
+def check_output(name, data, report_text):
+    """Three separate diagnostics; none of them is accuracy.
+      schema_ok    every contract field present and enum fields take allowed values
+      junction_ok  each step's output shares a content token with the field it says it uses
+      grounded     share of free-text fields with at least one content token found in the report"""
+    c = CONTRACTS[name] if name in CONTRACTS else CHECKLIST
+    fields = required_fields(name)
+    nullable = {f for st in c["steps"] for f, t in st["output"].items() if "null" in t}
+    missing = [f for f in fields if f not in data or (data[f] in ("", None) and f not in nullable)]
+    bad_enum = [f for f, allowed in ENUMS.items() if f in fields and f in data and str(data[f]).lower() not in allowed]
+    junction = []
+    for s in c["steps"]:
+        free_out = [f for f in s["output"] if f not in ENUMS and data.get(f) not in (None, "")]
+        if s.get("uses") and s["uses"] in data and free_out:     # enum-only steps cannot be token-checked
+            out_text = " ".join(str(data[f]) for f in free_out)
+            junction.append(bool(tokens(data[s["uses"]]) & tokens(out_text)))
+    text_tokens = tokens(report_text)
+    free = [f for f in fields if f not in ENUMS and isinstance(data.get(f), (str, list))]
+    grounded = (sum(bool(tokens(data[f]) & text_tokens) for f in free) / len(free)) if free else None
+    return dict(schema_ok=not missing and not bad_enum, missing=missing, bad_enum=bad_enum,
+                junction_ok=all(junction) if junction else None, grounded=grounded)

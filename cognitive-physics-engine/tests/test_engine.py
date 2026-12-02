@@ -32,9 +32,74 @@ def test_noninferiority_cannot_be_claimed_with_31_real():
     rows = [dict(truth="real", tool="real", checklist="real") for _ in range(31)] + \
            [dict(truth="slop", tool="slop", checklist="real") for _ in range(15)]
     cmp = core.compare(rows, "tool", "checklist", "real")
+    rec = core.compare_recall(rows, "tool", "checklist", "real")
     summ = core.summarize([dict(r, none="real", year="2025") for r in rows], "real", ("none", "checklist", "tool"))
-    d = core.decide(cmp, summ, RULES, "holdout")
-    assert d["recall_noninferiority"].startswith("UNKNOWN")
+    d = core.decide(cmp, rec, summ, RULES, "holdout")
+    assert d["recall_status"].startswith("UNKNOWN")
+    assert abs(d["alpha_per_test"] - 0.01) < 1e-12          # family 0.05 / 5 attempts
+    assert d["significant"] and d["min_effect_met"] and d["passed"]   # 15 vs 0 discordant: p ~ 6e-5
+
+
+def test_recall_table_is_paired():
+    rows = ([dict(truth="real", tool="real", checklist="real")] * 20 + [dict(truth="real", tool="real", checklist="slop")] * 3
+            + [dict(truth="real", tool="slop", checklist="real")] * 5 + [dict(truth="real", tool="slop", checklist="slop")] * 3)
+    r = core.compare_recall(rows, "tool", "checklist", "real")
+    assert r["table"] == {"both_found": 20, "only_tool": 3, "only_checklist": 5, "both_missed": 3}
+    lo, hi = r["recall_diff_ci95_two_sided"]
+    assert lo < r["recall_diff"] < hi and r["recall_diff"] == -2 / 31
+
+
+def test_eight_fixes_minimum_matches_alpha():
+    assert core.mcnemar_exact(8, 0) < 0.01 <= core.mcnemar_exact(7, 0)
+
+
+def test_min_effect_is_separate_from_significance():
+    rows = [dict(truth="real", tool="real", checklist="slop")] * 9 + [dict(truth="real", tool="real", checklist="real")] * 300
+    cmp = core.compare(rows, "tool", "checklist", "real")
+    rec = core.compare_recall(rows, "tool", "checklist", "real")
+    summ = core.summarize([dict(r, none="real") for r in rows], "real", ("none", "checklist", "tool"))
+    d = core.decide(cmp, rec, summ, RULES, "holdout")
+    assert d["significant"] and not d["min_effect_met"] and not d["passed"]   # p small, gain only 2.9 points
+
+
+def test_remote_endpoint_is_refused():
+    import run
+    try:
+        run.check_local({"model": {"base_url": "https://api.example.com/v1"}})
+        assert False
+    except SystemExit:
+        pass
+    run.check_local({"model": {"base_url": "http://127.0.0.1:11434/v1"}})
+
+
+def test_interrupted_run_resumes_without_losing_answers():
+    import run
+    cat = core.load_catalog()
+    with tempfile.TemporaryDirectory() as d:
+        run.RAW_DIR = os.path.join(d, "raw")
+        ledger = core.Ledger(os.path.join(d, "l.jsonl"))
+        class Flaky(FakeLLM):
+            calls = 0
+            def chat(self, system, user, max_tokens=None):
+                Flaky.calls += 1
+                if Flaky.calls == 50:
+                    raise ConnectionError("boom")
+                return super().chat(system, user, max_tokens)
+        try:
+            run.run_conditions(CFG, cat, Flaky(), FakeBench(), ledger, items_fake(), "PARADOX", ["PARADOX"],
+                               contracts.instruction("PARADOX"), "dev", 0)
+            assert False
+        except RuntimeError:
+            pass
+        assert not ledger.entries("dev_result") and not ledger.entries("run_complete")
+        raw_files = os.listdir(run.RAW_DIR)
+        assert len(raw_files) == 1 and sum(1 for _ in open(os.path.join(run.RAW_DIR, raw_files[0]))) == 50
+        before = Flaky.calls
+        rec = run.run_conditions(CFG, cat, Flaky(), FakeBench(), ledger, items_fake(), "PARADOX", ["PARADOX"],
+                                 contracts.instruction("PARADOX"), "dev", 0)
+        assert Flaky.calls - before == 70 * 3 - 49            # only the missing calls are made
+        assert len(ledger.entries("run_start")) == 1 and len(ledger.entries("run_complete")) == 1
+        assert rec["decision"]["passed"]
 
 
 def test_candidate_counts_reconcile():
@@ -114,6 +179,7 @@ class FakeBench:
 def run_fake(llm):
     import run
     with tempfile.TemporaryDirectory() as d:
+        run.RAW_DIR = os.path.join(d, "raw")
         ledger = core.Ledger(os.path.join(d, "l.jsonl"))
         items = items_fake()
         rec = run.run_conditions(CFG, core.load_catalog(), llm, FakeBench(), ledger, items, "PARADOX", ["PARADOX"],
@@ -125,7 +191,7 @@ def run_fake(llm):
 def test_real_effect_passes_dev_and_contract_is_checked():
     rec = run_fake(FakeLLM())
     assert rec["primary"]["only_cond_right"] == 34 and rec["decision"]["passed"]
-    assert rec["contract_ok_rate"] == 1.0
+    assert rec["format"]["schema_ok"] == 1.0
 
 
 def test_no_effect_does_not_pass():
@@ -141,6 +207,7 @@ def test_discovery_round_logs_and_does_not_repeat():
     import run
     cat = core.load_catalog()
     with tempfile.TemporaryDirectory() as d:
+        run.RAW_DIR = os.path.join(d, "raw")
         ledger = core.Ledger(os.path.join(d, "l.jsonl"))
         cfg = dict(CFG, max_chain=2, bench=dict(CFG["bench"], n_items=20))
         orig = run.splits
@@ -149,7 +216,7 @@ def test_discovery_round_logs_and_does_not_repeat():
             assert run.one_round(cfg, cat, FakeLLM(), FakeLLM(), FakeBench(), ledger, random.Random(1))
         finally:
             run.splits = orig
-        assert [e["kind"] for e in ledger.entries()] == ["proposal", "dev_result"]
+        assert [e["kind"] for e in ledger.entries()] == ["proposal", "run_start", "dev_result", "run_complete"]
         dec = ledger.entries("dev_result")[0]["decision"]
         assert dec["screen_only"] and not dec["passed"]      # no contract -> cannot be a candidate
         assert len(run.tried_chains(ledger, cat)) == 1

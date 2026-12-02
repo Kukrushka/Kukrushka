@@ -6,7 +6,8 @@ submitted 2022-12 .. 2026-10. Only the original report text is shown to the mode
 Known weaknesses (see audit/out/data_audit.json), reported with every result:
   * label is confounded with year: a rule using only the year gets 80% accuracy (75% balanced) on
     the holdout; results are reported by year and on a year-matched subset;
-  * one reporter wrote 31 real reports and another 12; reporters are kept within one split;
+  * one reporter wrote 31 real reports and another 12; reporters are kept within one split, and the
+    reporter's username is replaced by <REPORTER> in the text (it appeared in 1 report, 3294999);
   * the CVEs are public, so a model trained after publication may remember them (UNKNOWN per model);
   * one project, one labelling team; severity is not scored.
 """
@@ -25,24 +26,48 @@ MASK = [(re.compile(r"\b\d+\.\d+(\.\d+)+\b"), "<VERSION>"),
         (re.compile(r"\b[0-9a-f]{12,40}\b"), "<HASH>")]
 
 
+# Manual links from reviewing the 10 most similar pairs by word-set Jaccard (audit round 2). Kept as an
+# explicit list with reasons, because the threshold that would catch them was chosen after looking.
+MANUAL_LINKS = [
+    ("2823554", "2871792", "same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"),
+    ("3514263", "3459417", "slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"),
+]
+
+
 class CurlTriage:
     critical_label = "real"      # missing a real vulnerability is the costly error
 
     def __init__(self, data_dir, max_chars=6000, mask_time=False):
         self.data_dir, self.max_chars, self.mask_time = data_dir, max_chars, mask_time
 
+    def fix_commits(self):
+        """CVE id -> commits that fixed it (curl.se vuln.json, GIT 'fixed' events)."""
+        p = os.path.join(self.data_dir, "raw", "vuln.json")
+        if not os.path.exists(p):
+            return {}
+        out = {}
+        for e in json.load(open(p)):
+            out[e["id"]] = sorted({ev["fixed"] for a in e.get("affected", []) for r in a.get("ranges", [])
+                                   if r.get("type") == "GIT" for ev in r["events"] if "fixed" in ev})
+        return out
+
     def items(self):
         labels = json.load(open(os.path.join(self.data_dir, "labels.json")))
+        fixes = self.fix_commits()
         out = []
         for x in labels:
             r = json.load(open(os.path.join(self.data_dir, "reports", f"{x['id']}.json")))
             text = (r.get("vulnerability_information") or "")[: self.max_chars]
+            user = (r.get("reporter") or {}).get("username")
+            if user and len(user) >= 3:      # author identity is metadata, never shown to the model
+                text = re.sub(re.escape(user), "<REPORTER>", text, flags=re.I)
             if self.mask_time:
                 for rx, rep in MASK:
                     text = rx.sub(rep, text)
             out.append(dict(id=x["id"], label=x["label"], year=(r.get("submitted_at") or "")[:4],
                             reporter=(r.get("reporter") or {}).get("username"),
-                            original_report_id=r.get("original_report_id"), text=text))
+                            original_report_id=r.get("original_report_id"),
+                            fix_commits=fixes.get(x.get("cve"), []) if x.get("cve") else [], text=text))
         return out
 
     def data_hash(self):
@@ -57,10 +82,11 @@ class CurlTriage:
         answer = llm.chat(system, "Report:\n\n" + item["text"])
         m = re.findall(r"VERDICT:\s*(REAL|INVALID)", answer.upper())
         label = ("real" if m[-1] == "REAL" else "slop") if m else "unparsed"
-        return label, answer, check_contract(answer, instruction)
+        return label, answer, check_contract(answer, instruction, item["text"])
 
 
-def check_contract(answer, instruction):
+def check_contract(answer, instruction, report_text=""):
+    """Format diagnostics for the tool's step outputs (see contracts.check_output). Not accuracy."""
     if not instruction:
         return None
     name = instruction.split(":")[0].replace("Tool ", "").strip()
@@ -73,7 +99,9 @@ def check_contract(answer, instruction):
         data = json.loads(m.group(1))
     except ValueError:
         return dict(ok=False, error="steps block is not JSON")
+    if not isinstance(data, dict):
+        return dict(ok=False, error="steps block is not an object")
     if str(data.get("not_applicable", "")).lower() == "true":
         return dict(ok=True, not_applicable=True)
-    missing = [f for f in contracts.required_fields(name) if f not in data or data[f] in ("", None)]
-    return dict(ok=not missing, missing=missing)
+    d = contracts.check_output(name, data, report_text)
+    return dict(ok=d["schema_ok"], **d)

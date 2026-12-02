@@ -1,0 +1,712 @@
+{
+ "author": {
+  "reporters": 93,
+  "real_from_authors_with_more_than_3": 54,
+  "slop_from_authors_with_more_than_3": 0,
+  "holdout_authors_seen_in_dev": 0,
+  "holdout_max_reports_per_author": 2,
+  "reporter_name_in_text_after_masking": 0
+ },
+ "author_baseline_dev_to_holdout": {
+  "n": 46,
+  "tp": 31,
+  "fn": 0,
+  "fp": 15,
+  "tn": 0,
+  "accuracy": 0.674,
+  "precision": 0.674,
+  "recall": 1.0,
+  "specificity": 0.0,
+  "balanced_accuracy": 0.5
+ },
+ "author_baseline_leave_one_out_all": {
+  "n": 152,
+  "tp": 103,
+  "fn": 0,
+  "fp": 39,
+  "tn": 10,
+  "accuracy": 0.743,
+  "precision": 0.725,
+  "recall": 1.0,
+  "specificity": 0.204,
+  "balanced_accuracy": 0.602
+ },
+ "author_baseline_loo_only_repeat_authors": {
+  "n": 72,
+  "tp": 62,
+  "fn": 0,
+  "fp": 0,
+  "tn": 10,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "specificity": 1.0,
+  "balanced_accuracy": 1.0
+ },
+ "year_baseline_dev_to_holdout": {
+  "n": 46,
+  "tp": 29,
+  "fn": 2,
+  "fp": 5,
+  "tn": 10,
+  "accuracy": 0.848,
+  "precision": 0.853,
+  "recall": 0.935,
+  "specificity": 0.667,
+  "balanced_accuracy": 0.801
+ },
+ "majority_class_holdout": {
+  "n": 46,
+  "tp": 31,
+  "fn": 0,
+  "fp": 15,
+  "tn": 0,
+  "accuracy": 0.674,
+  "precision": 0.674,
+  "recall": 1.0,
+  "specificity": 0.0,
+  "balanced_accuracy": 0.5
+ },
+ "per_year": {
+  "year_baseline_leave_one_out": {
+   "2022": {
+    "n": 2,
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": null,
+    "balanced_accuracy": null
+   },
+   "2023": {
+    "n": 19,
+    "tp": 17,
+    "fn": 0,
+    "fp": 2,
+    "tn": 0,
+    "accuracy": 0.895,
+    "precision": 0.895,
+    "recall": 1.0,
+    "specificity": 0.0,
+    "balanced_accuracy": 0.5
+   },
+   "2024": {
+    "n": 17,
+    "tp": 11,
+    "fn": 0,
+    "fp": 6,
+    "tn": 0,
+    "accuracy": 0.647,
+    "precision": 0.647,
+    "recall": 1.0,
+    "specificity": 0.0,
+    "balanced_accuracy": 0.5
+   },
+   "2025": {
+    "n": 48,
+    "tp": 0,
+    "fn": 11,
+    "fp": 0,
+    "tn": 37,
+    "accuracy": 0.771,
+    "precision": null,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.5
+   },
+   "2026": {
+    "n": 66,
+    "tp": 62,
+    "fn": 0,
+    "fp": 4,
+    "tn": 0,
+    "accuracy": 0.939,
+    "precision": 0.939,
+    "recall": 1.0,
+    "specificity": 0.0,
+    "balanced_accuracy": 0.5
+   }
+  },
+  "grounding_v0_threshold4": {
+   "2022": {
+    "n": 2,
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": null,
+    "balanced_accuracy": null
+   },
+   "2023": {
+    "n": 19,
+    "tp": 17,
+    "fn": 0,
+    "fp": 2,
+    "tn": 0,
+    "accuracy": 0.895,
+    "precision": 0.895,
+    "recall": 1.0,
+    "specificity": 0.0,
+    "balanced_accuracy": 0.5
+   },
+   "2024": {
+    "n": 17,
+    "tp": 10,
+    "fn": 1,
+    "fp": 4,
+    "tn": 2,
+    "accuracy": 0.706,
+    "precision": 0.714,
+    "recall": 0.909,
+    "specificity": 0.333,
+    "balanced_accuracy": 0.621
+   },
+   "2025": {
+    "n": 48,
+    "tp": 11,
+    "fn": 0,
+    "fp": 28,
+    "tn": 9,
+    "accuracy": 0.417,
+    "precision": 0.282,
+    "recall": 1.0,
+    "specificity": 0.243,
+    "balanced_accuracy": 0.622
+   },
+   "2026": {
+    "n": 66,
+    "tp": 54,
+    "fn": 8,
+    "fp": 3,
+    "tn": 1,
+    "accuracy": 0.833,
+    "precision": 0.947,
+    "recall": 0.871,
+    "specificity": 0.25,
+    "balanced_accuracy": 0.56
+   }
+  },
+  "grounding_v0_auc": {
+   "2022": {
+    "n_slop": 0,
+    "n_real": 2,
+    "auc": null
+   },
+   "2023": {
+    "n_slop": 2,
+    "n_real": 17,
+    "auc": 0.618
+   },
+   "2024": {
+    "n_slop": 6,
+    "n_real": 11,
+    "auc": 0.697
+   },
+   "2025": {
+    "n_slop": 37,
+    "n_real": 11,
+    "auc": 0.641
+   },
+   "2026": {
+    "n_slop": 4,
+    "n_real": 62,
+    "auc": 0.534
+   }
+  },
+  "grounding_v0_definition": "score = missing code identifiers + missing file paths + 2 x broken GitHub permalinks, checked against curl source at the report date (verify-layer experiment 1); no fitting, computed on all 152; AUC = P(score of a slop report > score of a real report), ties 1/2; threshold rule predicts slop when score >= 4",
+  "model_conditions": "UNKNOWN: no model has been run (none, checklist, tool)"
+ },
+ "power": {
+  "formula": "n = (z_(1-a) + z_(1-b))^2 * psi / delta^2; paired difference of proportions, normal approximation, true difference 0; psi = share of real reports on which the two conditions disagree; delta = 0.05",
+  "one_sided_alpha_0_025_power_80": {
+   "psi=0.05": 157,
+   "psi=0.1": 314,
+   "psi=0.2": 628
+  },
+  "bonferroni_5_one_sided_alpha_0_005_power_80": {
+   "psi=0.05": 234,
+   "psi=0.1": 468,
+   "psi=0.2": 935
+  },
+  "bonferroni_5_one_sided_alpha_0_005_power_90": {
+   "psi=0.05": 298,
+   "psi=0.1": 596,
+   "psi=0.2": 1191
+  },
+  "superiority_per_test_alpha": 0.01,
+  "superiority_min_b_given_c": {
+   "0": 8,
+   "1": 11,
+   "2": 13,
+   "3": 15,
+   "4": 17
+  },
+  "cp_bounds_zero_events_31": {
+   "one_sided_95": 0.0921,
+   "one_sided_97_5_equals_two_sided_95_upper": 0.1122
+  }
+ },
+ "groups": [
+  {
+   "size": 31,
+   "side": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 31
+   },
+   "reporter": "giant_anteater",
+   "ids": [
+    "3355218",
+    "3733910",
+    "3735184",
+    "3735193",
+    "3749204",
+    "3751697",
+    "3751712",
+    "3969255",
+    "3969300",
+    "3969368",
+    "3972357",
+    "3972373",
+    "3972385",
+    "3972395",
+    "3972403",
+    "3973090",
+    "3973135",
+    "3973176",
+    "3973190",
+    "3973201",
+    "3993549",
+    "3993566",
+    "3993870",
+    "4021979",
+    "4022003",
+    "4022070",
+    "4022568",
+    "4023192",
+    "4024222",
+    "4040551",
+    "4041053"
+   ]
+  },
+  {
+   "size": 12,
+   "side": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 12
+   },
+   "reporter": "nyymi",
+   "ids": [
+    "1813864",
+    "1814333",
+    "1891474",
+    "1892351",
+    "1892780",
+    "1895135",
+    "1898475",
+    "1929597",
+    "2212193",
+    "2829063",
+    "3477116",
+    "3480925"
+   ]
+  },
+  {
+   "size": 7,
+   "side": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 7
+   },
+   "reporter": "kurohiro",
+   "ids": [
+    "1897203",
+    "1950627",
+    "1954658",
+    "2298922",
+    "2669852",
+    "3150884",
+    "3153497"
+   ]
+  },
+  {
+   "size": 4,
+   "side": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 4
+   },
+   "reporter": "z2_",
+   "ids": [
+    "2559516",
+    "2604391",
+    "2956023",
+    "3168039"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporter": "rootgh0st",
+   "ids": [
+    "2823554",
+    "2871792"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporter": "tannicarcher",
+   "ids": [
+    "3116935",
+    "3117697"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporter": "geloyz",
+   "ids": [
+    "3125820",
+    "3125832"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporter": "idris_0x",
+   "ids": [
+    "3395218",
+    "3395227"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporter": "the-pink-panther",
+   "ids": [
+    "3466883",
+    "3466896"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 1,
+    "slop": 1
+   },
+   "reporter": "anonymous_237",
+   "ids": [
+    "3459417",
+    "3514263"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporter": "bhaskar_ram",
+   "ids": [
+    "3516186",
+    "3516202"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporter": "onn4a",
+   "ids": [
+    "4030333",
+    "4099194"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporter": "hahahkim",
+   "ids": [
+    "3752888",
+    "3822248"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporter": "bagder",
+   "ids": [
+    "3718195",
+    "3788984"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporter": "w0x42",
+   "ids": [
+    "2148242",
+    "2402845"
+   ]
+  }
+ ],
+ "group_reasons_non_author": [
+  {
+   "pair": [
+    "3153497",
+    "3150884"
+   ],
+   "why": [
+    "text Jaccard 0.41"
+   ]
+  },
+  {
+   "pair": [
+    "1814333",
+    "1813864"
+   ],
+   "why": [
+    "same fix commit 076a2f6291"
+   ]
+  },
+  {
+   "pair": [
+    "2823554",
+    "2871792"
+   ],
+   "why": [
+    "manual: same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
+   ]
+  },
+  {
+   "pair": [
+    "3514263",
+    "3459417"
+   ],
+   "why": [
+    "manual: slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"
+   ]
+  }
+ ],
+ "paraphrase_check_word_set_jaccard_top10": [
+  {
+   "j": 0.568,
+   "a": "3153497",
+   "b": "3150884",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": true,
+   "sides": [
+    "DEV",
+    "DEV"
+   ]
+  },
+  {
+   "j": 0.391,
+   "a": "2823554",
+   "b": "2871792",
+   "labels": [
+    "slop",
+    "slop"
+   ],
+   "same_group": true,
+   "sides": [
+    "HOLDOUT",
+    "HOLDOUT"
+   ]
+  },
+  {
+   "j": 0.379,
+   "a": "3514263",
+   "b": "3459417",
+   "labels": [
+    "slop",
+    "real"
+   ],
+   "same_group": true,
+   "sides": [
+    "HOLDOUT",
+    "HOLDOUT"
+   ]
+  },
+  {
+   "j": 0.366,
+   "a": "3677759",
+   "b": "3671818",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": false,
+   "sides": [
+    "HOLDOUT",
+    "DEV"
+   ]
+  },
+  {
+   "j": 0.35,
+   "a": "3733905",
+   "b": "3584903",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": false,
+   "sides": [
+    "DEV",
+    "DEV"
+   ]
+  },
+  {
+   "j": 0.323,
+   "a": "1814333",
+   "b": "1813864",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": true,
+   "sides": [
+    "DEV",
+    "DEV"
+   ]
+  },
+  {
+   "j": 0.321,
+   "a": "3733905",
+   "b": "3669637",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": false,
+   "sides": [
+    "DEV",
+    "HOLDOUT"
+   ]
+  },
+  {
+   "j": 0.315,
+   "a": "3669637",
+   "b": "3584903",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": false,
+   "sides": [
+    "HOLDOUT",
+    "DEV"
+   ]
+  },
+  {
+   "j": 0.303,
+   "a": "3395218",
+   "b": "3395227",
+   "labels": [
+    "slop",
+    "slop"
+   ],
+   "same_group": true,
+   "sides": [
+    "HOLDOUT",
+    "HOLDOUT"
+   ]
+  },
+  {
+   "j": 0.303,
+   "a": "4099194",
+   "b": "4030333",
+   "labels": [
+    "real",
+    "real"
+   ],
+   "same_group": true,
+   "sides": [
+    "HOLDOUT",
+    "HOLDOUT"
+   ]
+  }
+ ],
+ "reversal_pairs_kept_as_new_candidates": [
+  {
+   "candidate": "FLIP -> SCALE",
+   "reverses": "MINIATURE"
+  },
+  {
+   "candidate": "PARADOX -> PRESSURE",
+   "reverses": "FALSIFIER"
+  },
+  {
+   "candidate": "DAMPING -> PRESSURE",
+   "reverses": "SHOCK TEST"
+  },
+  {
+   "candidate": "ENTROPY -> CATALYST",
+   "reverses": "CRYSTAL SEED"
+  }
+ ]
+}
