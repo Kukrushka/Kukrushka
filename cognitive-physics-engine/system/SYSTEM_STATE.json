@@ -151,6 +151,6 @@
    "note": "заблокированы в guard.ALLOWED; слои 2–4 обхода не проверены на GX10; изменение run.py не согласовано"
   }
  },
- "based_on_event": "e-000021",
- "events_head": "94f2fb48b055d5fa"
+ "based_on_event": "e-000022",
+ "events_head": "b23d99cbe23a8113"
 }
