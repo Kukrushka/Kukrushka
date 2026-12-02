@@ -1,0 +1,124 @@
+{
+ "schema": "system_state/1",
+ "version": 1,
+ "updated": "2026-12-02T13:04:09",
+ "updated_by": "claude_cloud_session, по поручению пользователя",
+ "based_on_event": "e-000009",
+ "events_head": "4e56081547eb8e36",
+ "note": "Текущее состояние. Решения принимаются по этому файлу и по явно выбранному снимку эксперимента, а не по старым записям журнала. Меняется только вместе с новой записью в system/events.jsonl.",
+ "active": {
+  "project": "cognitive-physics-engine",
+  "experiment": "curl-triage",
+  "task": "подготовка к первому запуску на GX10",
+  "stage": "0: до smoke"
+ },
+ "repo": {
+  "branch": "claude/inspiring-cannon-ptf75w",
+  "commit_basis": "47fc971",
+  "commit_basis_note": "последний коммит до этого файла; коммит, который его содержит, новее"
+ },
+ "catalog": {
+  "tools": 77,
+  "catalog_hash": "73cdc64cf94f",
+  "with_semantic_contract": [
+   "PARADOX",
+   "FALSIFIER",
+   "MINIATURE"
+  ]
+ },
+ "freeze": {
+  "file": "FREEZE.json",
+  "created": "2026-12-02T12:20:56",
+  "holdout_hash": "b551b97cf6ad",
+  "rules_hash": "76c7e14ea5cd",
+  "addendum": {
+   "primary_mask_time": false,
+   "strongest_baseline": null
+  },
+  "code_drift_since_freeze": [
+   "engine/core.py",
+   "engine/run.py"
+  ],
+  "code_drift_note": "изменения раунда 5 (report, select-baseline); политика фиксации разрешает правки кода только для DEV, каждый прогон записывает версию кода",
+  "holdout_touched": false
+ },
+ "model": {
+  "status": "NOT_SELECTED",
+  "name": "UNKNOWN",
+  "version": "UNKNOWN",
+  "source": "UNKNOWN",
+  "license": "UNKNOWN",
+  "weights_sha256": "UNKNOWN",
+  "server": "UNKNOWN"
+ },
+ "executors": {
+  "registry": "architecture/executors.json",
+  "verified": [],
+  "status": "UNKNOWN"
+ },
+ "host": {
+  "name": "ASUS GX10",
+  "connected_to_session": false,
+  "os_and_arch": "UNKNOWN",
+  "users_cpe_ollama": {
+   "status": "UNKNOWN"
+  },
+  "firewall": {
+   "status": "UNKNOWN",
+   "check": "sudo ops/check_firewall.sh"
+  },
+  "backup": {
+   "status": "UNKNOWN"
+  },
+  "restore_tested": {
+   "status": "UNKNOWN"
+  }
+ },
+ "evidence_levels": {
+  "L1_catalog": {
+   "status": "DONE"
+  },
+  "L2a_code_tests": {
+   "status": "PASSED"
+  },
+  "L2b_simulated": {
+   "status": "PASSED"
+  },
+  "L3a_smoke": {
+   "status": "NOT_DONE"
+  },
+  "L3b_dev_pilot": {
+   "status": "NOT_DONE"
+  },
+  "L4_holdout": {
+   "status": "NOT_DONE"
+  }
+ },
+ "permissions": {
+  "install_programs_or_models": false,
+  "network_beyond_loopback": false,
+  "modify_project_files": "только по явной просьбе человека",
+  "modify_frozen_files": false,
+  "delete_data": false,
+  "publish": false,
+  "run_confirm": false,
+  "run_loop": false
+ },
+ "limits": {
+  "source": "config.toml [limits]",
+  "rounds_per_day": 20,
+  "model_calls_per_day": 8000,
+  "consecutive_errors_stop": 5
+ },
+ "last_completed_step": "SYSTEM_PLAN.md и структура состояния (e-000009)",
+ "next_step": {
+  "what": "резервная копия, затем проверка пользователей, папок и файрвола на GX10",
+  "needs": "доступ к GX10 и разрешение человека на каждый шаг (SYSTEM_PLAN.md, раздел 9)",
+  "status": "BLOCKED"
+ },
+ "open_questions": [
+  "какая модель: имя, версия, источник, лицензия весов",
+  "поддерживает ли выбранный сервер модели Linux ARM64 на GX10",
+  "куда делать резервную копию (второй диск или внешний носитель)"
+ ]
+}
