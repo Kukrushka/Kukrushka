@@ -123,46 +123,67 @@ def shingles(t, k=5):
     return {" ".join(w[i:i + k]) for i in range(len(w) - k + 1)}
 
 
-def find_groups(items, jaccard_min=0.30, manual_links=()):
-    """Items that must share a split: text Jaccard >= jaccard_min on 5-word shingles
-    (J = |A & B| / |A | B| over sets of 5 consecutive lowercased word tokens), the same
-    original_report_id, the same fix commit, or the same reporter."""
-    parent = {i["id"]: i["id"] for i in items}
-    def find(a):
-        while parent[a] != a:
-            parent[a] = parent[parent[a]]; a = parent[a]
-        return a
+def typed_groups(items, jaccard_min=0.30, manual_links=()):
+    """Three separate relations, each with its own rule:
+      duplicate_group  same text: Jaccard >= jaccard_min on 5-word shingles, or HackerOne original_report_id
+      issue_group      same underlying issue: shared fix commit, shared HackerOne cve_ids, or a manual link
+      author_group     same reporter (NOT a duplicate; used only so the holdout has unseen authors)
+    Returns {kind: {item_id: group_id}} (only items in a group of 2+) and the reasons per linked pair."""
+    ids = [i["id"] for i in items]
     reasons = collections.defaultdict(list)
+
+    def components(pairs):
+        parent = {i: i for i in ids}
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]; a = parent[a]
+            return a
+        for a, b in pairs:
+            parent[find(a)] = find(b)
+        comp = collections.defaultdict(list)
+        for i in ids:
+            comp[find(i)].append(i)
+        return {i: f"{min(m)}" for m in comp.values() if len(m) > 1 for i in m}
+
+    dup, iss, auth = [], [], []
     S = {i["id"]: shingles(i["text"]) for i in items}
-    for a, b in itertools.combinations(parent, 2):
+    for a, b in itertools.combinations(ids, 2):
         if S[a] and S[b]:
             j = len(S[a] & S[b]) / len(S[a] | S[b])
             if j >= jaccard_min:
-                parent[find(a)] = find(b); reasons[(a, b)].append(f"text Jaccard {j:.2f}")
+                dup.append((a, b)); reasons[(a, b)].append(f"duplicate: text Jaccard {j:.2f}")
     for it in items:
         o = str(it.get("original_report_id") or "")
-        if o in parent:
-            parent[find(it["id"])] = find(o); reasons[(it["id"], o)].append("original_report_id")
-    by_fix = collections.defaultdict(list)
-    for it in items:
-        for f in it.get("fix_commits", ()):
-            by_fix[f].append(it["id"])
-    for f, m in by_fix.items():
-        for x in m[1:]:
-            parent[find(x)] = find(m[0]); reasons[(m[0], x)].append(f"same fix commit {f[:10]}")
-    for a_, b_, why in manual_links:
-        if a_ in parent and b_ in parent:
-            parent[find(a_)] = find(b_); reasons[(a_, b_)].append("manual: " + why)
+        if o in S:
+            dup.append((it["id"], o)); reasons[(it["id"], o)].append("duplicate: original_report_id")
+    for field, label in (("fix_commits", "issue: same fix commit"), ("cve_ids", "issue: same HackerOne cve_ids")):
+        by = collections.defaultdict(list)
+        for it in items:
+            for v in it.get(field, ()) or ():
+                by[v].append(it["id"])
+        for v, m in by.items():
+            for x in m[1:]:
+                iss.append((m[0], x)); reasons[(m[0], x)].append(f"{label} {str(v)[:14]}")
+    for a, b, why in manual_links:
+        if a in S and b in S:
+            iss.append((a, b)); reasons[(a, b)].append("issue (manual): " + why)
     by_rep = collections.defaultdict(list)
     for it in items:
-        by_rep[it.get("reporter") or it["id"]].append(it["id"])
-    for r, m in by_rep.items():
-        for x in m[1:]:
-            parent[find(x)] = find(m[0])
+        if it.get("reporter"):
+            by_rep[it["reporter"]].append(it["id"])
+    for m in by_rep.values():
+        auth += [(m[0], x) for x in m[1:]]
+    return dict(duplicate_group=components(dup), issue_group=components(iss), author_group=components(auth),
+                split_group=components(dup + iss + auth)), dict(reasons)
+
+
+def find_groups(items, jaccard_min=0.30, manual_links=()):
+    """Groups that must stay within one split = union of duplicate, issue and author relations."""
+    tg, reasons = typed_groups(items, jaccard_min, manual_links)
     comp = collections.defaultdict(list)
-    for i in parent:
-        comp[find(i)].append(i)
-    return [sorted(m) for m in comp.values() if len(m) > 1], dict(reasons)
+    for i, g in tg["split_group"].items():
+        comp[g].append(i)
+    return [sorted(m) for m in comp.values()], reasons
 
 
 def split(items, holdout_frac, seed, groups=(), max_group_in_holdout=3):
@@ -310,6 +331,15 @@ def summarize(rows, critical, conditions):
     return out
 
 
+def year_rule(train):
+    """Diagnostic metadata baseline: most frequent label of the item's year in the training (DEV) part."""
+    by = collections.defaultdict(collections.Counter)
+    for i in train:
+        by[i.get("year", "?")][i["label"]] += 1
+    overall = collections.Counter(i["label"] for i in train).most_common(1)[0][0]
+    return lambda y: by[y].most_common(1)[0][0] if by.get(y) else overall
+
+
 def decide(cmp, rec, summary, rules, stage):
     """Superiority on accuracy and non-inferiority on recall of the critical class, kept separate.
       significance: exact McNemar p < alpha_dev (DEV) or alpha_family / holdout_budget (HOLDOUT)
@@ -327,20 +357,29 @@ def decide(cmp, rec, summary, rules, stage):
     no_net_loss = rec is None or rec["table"]["only_" + cmp["ref"]] <= rec["table"]["only_" + cmp["cond"]]
     unp = summary["counts"][cmp["cond"]]["unparsed"] + summary["counts"][cmp["ref"]]["unparsed"]
     parse_ok = unp <= rules["max_unparsed_frac"] * 2 * summary["n"]
+    accs = {k: v["acc"] for k, v in summary["counts"].items()}
+    baselines = {k: accs[k] for k in rules["baselines"] if k in accs}
+    strongest = max(baselines, key=baselines.get) if baselines else None
+    beats_strongest = strongest is not None and accs[cmp["cond"]] - baselines[strongest] >= rules["min_effect"]
     recall_status = ("non-inferior" if noninf else
                      f"UNKNOWN: n={rec['n_critical'] if rec else 0} cannot reach -{rules['miss_margin']}"
                      if not claimable else "non-inferiority not shown")
     return dict(alpha_per_test=alpha, significant=significant, min_effect_met=big_enough, parse_ok=parse_ok,
                 recall_status=recall_status, no_net_loss_of_critical=no_net_loss,
-                passed=significant and big_enough and parse_ok and no_net_loss and (noninf or not claimable))
+                strongest_baseline=strongest, strongest_baseline_acc=baselines.get(strongest),
+                beats_strongest_baseline_by_min_effect=beats_strongest,
+                passed=significant and big_enough and beats_strongest and parse_ok and no_net_loss
+                and (noninf or not claimable))
 
 
 # ------------------------------------------------------------------ evaluation
-def evaluate(llm, bench, items, instructions, repeats=1, seed=0, journal=None, done=None):
+def evaluate(llm, bench, items, instructions, repeats=1, seed=0, journal=None, done=None, lost=()):
     """instructions: {condition: instruction or None}. Condition order shuffled per item (seeded); every
     call is independent. journal(entry) is called after EACH model call; `done` maps
     (item_id, condition, repeat) -> (label, raw, check) from an interrupted run, and those calls are
-    not repeated."""
+    not repeated. Delivery is AT-LEAST-ONCE: a 'started' record is written before each call; if a run
+    stopped after a call began but before its answer was saved, the call is made again and the new record
+    carries retry_after_lost_answer=True (`lost` holds those keys). The repeat may answer differently."""
     rng = random.Random(seed)
     done = done or {}
     rows = []
@@ -355,6 +394,8 @@ def evaluate(llm, bench, items, instructions, repeats=1, seed=0, journal=None, d
                     label, raw, check = done[key]
                 else:
                     t0 = time.time()
+                    if journal:
+                        journal(dict(item=it["id"], condition=cond, repeat=rep, status="started"))
                     try:
                         label, raw, check = bench.predict(llm, it, instructions[cond])
                         status = "ok"
@@ -362,7 +403,10 @@ def evaluate(llm, bench, items, instructions, repeats=1, seed=0, journal=None, d
                         label, raw, check, status = "error", f"{type(e).__name__}: {e}"[:300], None, "error"
                     if journal:
                         journal(dict(item=it["id"], condition=cond, repeat=rep, status=status, label=label,
-                                     raw=raw, check=check, seconds=round(time.time() - t0, 2)))
+                                     raw=raw, check=check, seconds=round(time.time() - t0, 2),
+                                     retry_after_lost_answer=key in lost))
+                    if key in lost:
+                        row.setdefault("retried_after_lost_answer", []).append(cond)
                     if status == "error":
                         raise RuntimeError(f"model call failed for {key}: {raw}")
                 votes.append(label); raws.append(raw[-1500:]); checks.append(check)

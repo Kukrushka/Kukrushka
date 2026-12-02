@@ -67,7 +67,8 @@ class CurlTriage:
             out.append(dict(id=x["id"], label=x["label"], year=(r.get("submitted_at") or "")[:4],
                             reporter=(r.get("reporter") or {}).get("username"),
                             original_report_id=r.get("original_report_id"),
-                            fix_commits=fixes.get(x.get("cve"), []) if x.get("cve") else [], text=text))
+                            fix_commits=fixes.get(x.get("cve"), []) if x.get("cve") else [],
+                            cve_ids=list(r.get("cve_ids") or []), text=text))
         return out
 
     def data_hash(self):

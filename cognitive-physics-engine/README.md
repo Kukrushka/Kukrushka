@@ -7,8 +7,8 @@
 | Уровень | Что проверяет | Чем | Статус |
 |---|---|---|---|
 | L1 каталог | сочетание формально проходит проверку типов | `catalog/validate.py` | выполнено |
-| L2a логика кода | статистика, деление данных, учёт кандидатов, контракты, проверка локальности | `tests/` (12 тестов) | пройдено |
-| L2b имитация | весь цикл с поддельной моделью, включая продолжение после сбоя | `tests/` (5 тестов) | пройдено |
+| L2a логика кода | статистика, деление данных и типы групп, учёт кандидатов, контракты и ссылки между шагами, базовые модели, проверка локальности | `tests/` (15 тестов) | пройдено |
+| L2b имитация | весь цикл с поддельной моделью, продолжение после сбоя, «как минимум один раз» | `tests/` (6 тестов) | пройдено |
 | L3a пробный запуск | настоящая модель отвечает в нужном формате и повторяемо | `run.py smoke` | **не выполнено** |
 | L3b DEV | инструмент против чек-листа и против «без инструмента» на 106 отчётах | `run.py pilot` / `loop` | **не выполнено** |
 | L4 HOLDOUT | замороженный кандидат на 46 закрытых отчётах | `run.py confirm` | **не выполнено** |
@@ -40,10 +40,14 @@ python3 tests/test_engine.py                 # L2
 python3 catalog/validate.py --fixes          # L1
 python3 audit/audit_data.py                  # аудит данных -> audit/out/
 python3 audit/audit_round2.py                # авторы, метрики по годам, мощность, группы
+python3 audit/audit_round3.py                # типы групп, метки, область HOLDOUT, базовые модели
 python3 engine/run.py candidates             # списки кандидатов -> audit/out/
 cp config.example.toml config.toml           # модель и версия; правила [rules] не менять после первого запуска
-python3 engine/run.py smoke                  # L3a, обязателен перед остальными
-python3 engine/run.py pilot --tool PARADOX   # L3b на DEV, без уведомлений
+# на GX10, после правила файрвола из OPERATIONS.md, от пользователя cpe:
+python3 engine/run.py smoke                  # L3a: связь, формат, повторяемость, закрыта ли сеть
+python3 engine/run.py pilot --tool PARADOX   # L3b на DEV: none / checklist / tool / year_rule
+python3 engine/run.py pilot --tool FALSIFIER
+python3 engine/run.py pilot --tool MINIATURE
 ```
 `loop` и `confirm` запускаются только после того, как человек разобрал результаты пилота (см. `PROTOCOL.md`).
 

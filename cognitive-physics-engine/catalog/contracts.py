@@ -78,15 +78,17 @@ def instruction(name):
     if name in CONTRACTS:
         lines.append(f"Not applicable when: {c['not_applicable_when']}. If so, output {c['error_format']} as the JSON.")
     for s in c["steps"]:
-        use = f" Uses: {s['uses']}." if s.get("uses") else ""
-        lines.append(f"Step {s['id']}: {s['does']}.{use} Output fields: {s['output']}.")
+        use = (f" Uses: {s['uses']}. Copy the exact value of '{s['uses']}' into 'ref_{s['uses']}'."
+               if s.get("uses") else "")
+        out = dict(s["output"], **({f"ref_{s['uses']}": "exact copy"} if s.get("uses") else {}))
+        lines.append(f"Step {s['id']}: {s['does']}.{use} Output fields: {out}.")
     lines.append("Before the verdict line, output all step fields as one JSON object between <steps> and </steps>.")
     return "\n".join(lines)
 
 
 def required_fields(name):
     c = CONTRACTS[name] if name in CONTRACTS else CHECKLIST
-    return [f for s in c["steps"] for f in s["output"]]
+    return [f for s in c["steps"] for f in list(s["output"]) + ([f"ref_{s['uses']}"] if s.get("uses") else [])]
 
 
 ENUMS = {"kind": {"code", "command", "documentation"}, "report_rules_it_out": {"yes", "no", "unclear"},
@@ -109,24 +111,36 @@ def tokens(v):
     return {w for w in re.findall(r"[a-z_][a-z0-9_]{3,}", str(v).lower())}
 
 
+def norm(v):
+    import re
+    return re.sub(r"\s+", " ", str(v)).strip().lower()
+
+
 def check_output(name, data, report_text):
-    """Three separate diagnostics; none of them is accuracy.
-      schema_ok    every contract field present and enum fields take allowed values
-      junction_ok  each step's output shares a content token with the field it says it uses
-      grounded     share of free-text fields with at least one content token found in the report"""
+    """Separate diagnostics; none of them is accuracy or semantic correctness.
+      schema_ok        every contract field present; enum fields take allowed values
+      junction_ok      DATA check: each step's ref_<field> equals (whitespace/case-normalised) the value the
+                       earlier step produced for <field>. Verifies the hand-over, not that the step reasoned well.
+      content_overlap  weaker: the step's free-text output shares a content word with the field it uses
+      grounded         share of free-text fields with a content word found in the report
+    Semantic correctness of the steps is UNKNOWN unless checked by a person."""
     c = CONTRACTS[name] if name in CONTRACTS else CHECKLIST
     fields = required_fields(name)
     nullable = {f for st in c["steps"] for f, t in st["output"].items() if "null" in t}
     missing = [f for f in fields if f not in data or (data[f] in ("", None) and f not in nullable)]
     bad_enum = [f for f, allowed in ENUMS.items() if f in fields and f in data and str(data[f]).lower() not in allowed]
-    junction = []
+    junction, overlap = [], []
     for s in c["steps"]:
+        u = s.get("uses")
+        if not u:
+            continue
+        junction.append(u in data and f"ref_{u}" in data and norm(data[f"ref_{u}"]) == norm(data[u]) and norm(data[u]) != "")
         free_out = [f for f in s["output"] if f not in ENUMS and data.get(f) not in (None, "")]
-        if s.get("uses") and s["uses"] in data and free_out:     # enum-only steps cannot be token-checked
-            out_text = " ".join(str(data[f]) for f in free_out)
-            junction.append(bool(tokens(data[s["uses"]]) & tokens(out_text)))
+        if u in data and free_out:
+            overlap.append(bool(tokens(data[u]) & tokens(" ".join(str(data[f]) for f in free_out))))
     text_tokens = tokens(report_text)
-    free = [f for f in fields if f not in ENUMS and isinstance(data.get(f), (str, list))]
+    free = [f for f in fields if f not in ENUMS and not f.startswith("ref_") and isinstance(data.get(f), (str, list))]
     grounded = (sum(bool(tokens(data[f]) & text_tokens) for f in free) / len(free)) if free else None
     return dict(schema_ok=not missing and not bad_enum, missing=missing, bad_enum=bad_enum,
-                junction_ok=all(junction) if junction else None, grounded=grounded)
+                junction_ok=all(junction) if junction else None,
+                content_overlap=all(overlap) if overlap else None, grounded=grounded)

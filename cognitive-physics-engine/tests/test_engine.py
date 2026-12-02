@@ -93,13 +93,76 @@ def test_interrupted_run_resumes_without_losing_answers():
             pass
         assert not ledger.entries("dev_result") and not ledger.entries("run_complete")
         raw_files = os.listdir(run.RAW_DIR)
-        assert len(raw_files) == 1 and sum(1 for _ in open(os.path.join(run.RAW_DIR, raw_files[0]))) == 50
+        lines = [json.loads(l) for l in open(os.path.join(run.RAW_DIR, raw_files[0]))]
+        assert len(raw_files) == 1 and sum(l["status"] == "ok" for l in lines) == 49
+        assert sum(l["status"] == "started" for l in lines) == 50 and sum(l["status"] == "error" for l in lines) == 1
         before = Flaky.calls
         rec = run.run_conditions(CFG, cat, Flaky(), FakeBench(), ledger, items_fake(), "PARADOX", ["PARADOX"],
                                  contracts.instruction("PARADOX"), "dev", 0)
         assert Flaky.calls - before == 70 * 3 - 49            # only the missing calls are made
         assert len(ledger.entries("run_start")) == 1 and len(ledger.entries("run_complete")) == 1
-        assert rec["decision"]["passed"]
+        assert rec["decision"]["passed"] and rec["retried_after_lost_answer"] == []
+
+
+def test_crash_after_answer_before_save_is_retried_and_marked():
+    """At-least-once: the answer of call 30 is received but the process dies before it is written."""
+    import run
+    cat = core.load_catalog()
+    with tempfile.TemporaryDirectory() as d:
+        run.RAW_DIR = os.path.join(d, "raw")
+        ledger = core.Ledger(os.path.join(d, "l.jsonl"))
+        real_journal = run.journal_for
+        def dying_journal(rid):
+            w = real_journal(rid); n = {"ok": 0}
+            def write(e):
+                if e["status"] == "ok":
+                    n["ok"] += 1
+                    if n["ok"] == 30:
+                        raise SystemExit("killed between answer and save")
+                w(e)
+            return write
+        run.journal_for = dying_journal
+        try:
+            run.run_conditions(CFG, cat, FakeLLM(), FakeBench(), ledger, items_fake(), "PARADOX", ["PARADOX"],
+                               contracts.instruction("PARADOX"), "dev", 0)
+            assert False
+        except SystemExit:
+            pass
+        finally:
+            run.journal_for = real_journal
+        rec = run.run_conditions(CFG, cat, FakeLLM(), FakeBench(), ledger, items_fake(), "PARADOX", ["PARADOX"],
+                                 contracts.instruction("PARADOX"), "dev", 0)
+        assert len(rec["retried_after_lost_answer"]) == 1          # visible in the result
+        lines = [json.loads(l) for f in os.listdir(run.RAW_DIR) for l in open(os.path.join(run.RAW_DIR, f))]
+        assert sum(bool(l.get("retry_after_lost_answer")) for l in lines) == 1
+
+
+def test_typed_groups_are_separate():
+    items = items_fake() + [dict(id="dupA", label="slop", year="2025", reporter="p1", text="same words " * 30),
+                            dict(id="dupB", label="slop", year="2025", reporter="p2", text="same words " * 30),
+                            dict(id="isA", label="real", year="2026", reporter="p3", text="x", cve_ids=["CVE-1"]),
+                            dict(id="isB", label="slop", year="2026", reporter="p4", text="y", cve_ids=["CVE-1"])]
+    tg, _ = core.typed_groups(items)
+    assert tg["duplicate_group"]["dupA"] == tg["duplicate_group"]["dupB"] and "r0" not in tg["duplicate_group"]
+    assert tg["issue_group"]["isA"] == tg["issue_group"]["isB"]
+    assert tg["author_group"]["r0"] == tg["author_group"]["r9"] and "dupA" not in tg["author_group"]
+
+
+def test_strongest_baseline_includes_year_rule():
+    rows = ([dict(truth="real", tool="real", checklist="slop", none="slop", year_rule="real")] * 20
+            + [dict(truth="slop", tool="slop", checklist="slop", none="slop", year_rule="slop")] * 20)
+    summ = core.summarize(rows, "real", ("none", "checklist", "tool", "year_rule"))
+    d = core.decide(core.compare(rows, "tool", "checklist", "real"), core.compare_recall(rows, "tool", "checklist", "real"),
+                    summ, RULES, "dev")
+    assert d["significant"] and d["strongest_baseline"] == "year_rule" and not d["passed"]   # beats checklist, not year
+
+
+def test_junction_is_a_data_reference_check():
+    good = {"claim": "c1 overflow", "refuting_observation": "len check", "kind": "code", "ref_claim": "c1 overflow",
+            "report_rules_it_out": "no", "ref_refuting_observation": "len check"}
+    assert contracts.check_output("PARADOX", good, "")["junction_ok"]
+    bad = dict(good, ref_claim="something else")
+    assert contracts.check_output("PARADOX", bad, "")["junction_ok"] is False
 
 
 def test_candidate_counts_reconcile():
@@ -159,7 +222,9 @@ class FakeLLM:
         t = user.lower()
         is_tool = "Tool " in system and "CHECKLIST" not in system
         real = "sanitizer" in t or (self.help_tool and is_tool and "poc" in t)
-        block = "<steps>{\"claim\": \"c\", \"refuting_observation\": \"r\", \"kind\": \"code\", \"report_rules_it_out\": \"no\"}</steps>" if is_tool else ""
+        block = ("<steps>" + json.dumps({"claim": "cookie parser overflows", "refuting_observation": "the cookie parser checks length",
+                                          "kind": "code", "ref_claim": "cookie parser overflows", "report_rules_it_out": "no",
+                                          "ref_refuting_observation": "the cookie parser checks length"}) + "</steps>") if is_tool else ""
         return block + "\nVERDICT: " + ("REAL" if real else "INVALID")
 
 

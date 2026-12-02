@@ -6,6 +6,7 @@ max_chain = 3
 ledger = "data/ledger.jsonl"
 ntfy_url_env = "CPE_NTFY_URL"      # name of the env variable holding the ntfy topic URL (a secret)
 raw_retention_days = 90            # `run.py purge-raw --days 90` deletes raw answers of older runs
+require_offline = true             # smoke fails if this process can reach 1.1.1.1:443, 8.8.8.8:53 or 9.9.9.9:443
 
 [model]                            # the model that applies tools to reports
 base_url = "http://127.0.0.1:11434/v1"   # Ollama; vLLM is usually http://127.0.0.1:8000/v1
@@ -35,7 +36,8 @@ primary = "tool vs CHECKLIST, paired accuracy, exact McNemar; Newcombe CI for th
 alpha_dev = 0.05                   # DEV: exploratory screen, no claim
 alpha_family = 0.05                # HOLDOUT: family-wise; per attempt alpha = 0.05 / holdout_budget = 0.01
 holdout_budget = 5                 # family = all confirmations ever run on this holdout
-min_effect = 0.05                  # minimal practically important accuracy gain over CHECKLIST (separate from p)
+min_effect = 0.05                  # minimal practically important accuracy gain (separate from p)
+baselines = ["none", "checklist", "year_rule"]   # tool accuracy must exceed the STRONGEST of these by min_effect
 miss_margin = 0.05                 # recall non-inferiority: lower end of two-sided 95% CI of paired recall diff >= -0.05
 max_unparsed_frac = 0.05
 min_contract_ok = 0.90             # manipulation check (precondition, not success): tool steps returned in schema

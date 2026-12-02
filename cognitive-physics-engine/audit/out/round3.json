@@ -1,0 +1,1062 @@
+{
+ "split": {
+  "dev": 106,
+  "holdout": 46,
+  "dev_labels": {
+   "real": 72,
+   "slop": 34
+  },
+  "holdout_labels": {
+   "slop": 15,
+   "real": 31
+  }
+ },
+ "duplicate_group": {
+  "groups": 1,
+  "items": 2,
+  "by_side": {
+   "DEV": 2
+  },
+  "list": [
+   {
+    "ids": [
+     "3150884",
+     "3153497"
+    ],
+    "size": 2,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "kurohiro"
+    ]
+   }
+  ]
+ },
+ "issue_group": {
+  "groups": 10,
+  "items": 25,
+  "by_side": {
+   "HOLDOUT": 6,
+   "DEV": 19
+  },
+  "list": [
+   {
+    "ids": [
+     "2829063",
+     "2917232",
+     "3459417",
+     "3514263",
+     "3583983"
+    ],
+    "size": 5,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "slop": 1,
+     "real": 4
+    },
+    "reporters": [
+     "andrewml",
+     "anonymous_237",
+     "nyymi",
+     "sherlock2010",
+     "spectreglobalsec"
+    ]
+   },
+   {
+    "ids": [
+     "2298922",
+     "2669852",
+     "3694390"
+    ],
+    "size": 3,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 3
+    },
+    "reporters": [
+     "3lcarry",
+     "kurohiro"
+    ]
+   },
+   {
+    "ids": [
+     "1813864",
+     "1814333",
+     "1826048"
+    ],
+    "size": 3,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 3
+    },
+    "reporters": [
+     "monnerat",
+     "nyymi"
+    ]
+   },
+   {
+    "ids": [
+     "2823554",
+     "2871792"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "lostnotfound123",
+     "rootgh0st"
+    ]
+   },
+   {
+    "ids": [
+     "3751712",
+     "3975408"
+    ],
+    "size": 2,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "1rhino2",
+     "giant_anteater"
+    ]
+   },
+   {
+    "ids": [
+     "3797526",
+     "3973176"
+    ],
+    "size": 2,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "alienowo",
+     "giant_anteater"
+    ]
+   },
+   {
+    "ids": [
+     "2764830",
+     "3972357"
+    ],
+    "size": 2,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "giant_anteater",
+     "newfunction"
+    ]
+   },
+   {
+    "ids": [
+     "3697719",
+     "3744543"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "adyej",
+     "xkilua"
+    ]
+   },
+   {
+    "ids": [
+     "3718195",
+     "3733910"
+    ],
+    "size": 2,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "bagder",
+     "giant_anteater"
+    ]
+   },
+   {
+    "ids": [
+     "3642555",
+     "3721183"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "areksaxyz",
+     "quaccws"
+    ]
+   }
+  ]
+ },
+ "author_group": {
+  "groups": 13,
+  "items": 72,
+  "by_side": {
+   "HOLDOUT": 16,
+   "DEV": 56
+  },
+  "list": [
+   {
+    "ids": [
+     "3355218",
+     "3733910",
+     "3735184",
+     "3735193",
+     "3749204",
+     "3751697",
+     "3751712",
+     "3969255",
+     "3969300",
+     "3969368",
+     "3972357",
+     "3972373",
+     "3972385",
+     "3972395",
+     "3972403",
+     "3973090",
+     "3973135",
+     "3973176",
+     "3973190",
+     "3973201",
+     "3993549",
+     "3993566",
+     "3993870",
+     "4021979",
+     "4022003",
+     "4022070",
+     "4022568",
+     "4023192",
+     "4024222",
+     "4040551",
+     "4041053"
+    ],
+    "size": 31,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 31
+    },
+    "reporters": [
+     "giant_anteater"
+    ]
+   },
+   {
+    "ids": [
+     "1813864",
+     "1814333",
+     "1891474",
+     "1892351",
+     "1892780",
+     "1895135",
+     "1898475",
+     "1929597",
+     "2212193",
+     "2829063",
+     "3477116",
+     "3480925"
+    ],
+    "size": 12,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 12
+    },
+    "reporters": [
+     "nyymi"
+    ]
+   },
+   {
+    "ids": [
+     "1897203",
+     "1950627",
+     "1954658",
+     "2298922",
+     "2669852",
+     "3150884",
+     "3153497"
+    ],
+    "size": 7,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 7
+    },
+    "reporters": [
+     "kurohiro"
+    ]
+   },
+   {
+    "ids": [
+     "2559516",
+     "2604391",
+     "2956023",
+     "3168039"
+    ],
+    "size": 4,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 4
+    },
+    "reporters": [
+     "z2_"
+    ]
+   },
+   {
+    "ids": [
+     "3116935",
+     "3117697"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "tannicarcher"
+    ]
+   },
+   {
+    "ids": [
+     "3125820",
+     "3125832"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "geloyz"
+    ]
+   },
+   {
+    "ids": [
+     "3395218",
+     "3395227"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "idris_0x"
+    ]
+   },
+   {
+    "ids": [
+     "3466883",
+     "3466896"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "the-pink-panther"
+    ]
+   },
+   {
+    "ids": [
+     "3516186",
+     "3516202"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "bhaskar_ram"
+    ]
+   },
+   {
+    "ids": [
+     "4030333",
+     "4099194"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "onn4a"
+    ]
+   },
+   {
+    "ids": [
+     "3752888",
+     "3822248"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "hahahkim"
+    ]
+   },
+   {
+    "ids": [
+     "3718195",
+     "3788984"
+    ],
+    "size": 2,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "bagder"
+    ]
+   },
+   {
+    "ids": [
+     "2148242",
+     "2402845"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "w0x42"
+    ]
+   }
+  ]
+ },
+ "split_group": {
+  "groups": 15,
+  "items": 87,
+  "by_side": {
+   "HOLDOUT": 22,
+   "DEV": 65
+  },
+  "list": [
+   {
+    "ids": [
+     "2764830",
+     "3355218",
+     "3718195",
+     "3733910",
+     "3735184",
+     "3735193",
+     "3749204",
+     "3751697",
+     "3751712",
+     "3788984",
+     "3797526",
+     "3969255",
+     "3969300",
+     "3969368",
+     "3972357",
+     "3972373",
+     "3972385",
+     "3972395",
+     "3972403",
+     "3973090",
+     "3973135",
+     "3973176",
+     "3973190",
+     "3973201",
+     "3975408",
+     "3993549",
+     "3993566",
+     "3993870",
+     "4021979",
+     "4022003",
+     "4022070",
+     "4022568",
+     "4023192",
+     "4024222",
+     "4040551",
+     "4041053"
+    ],
+    "size": 36,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 36
+    },
+    "reporters": [
+     "1rhino2",
+     "alienowo",
+     "bagder",
+     "giant_anteater",
+     "newfunction"
+    ]
+   },
+   {
+    "ids": [
+     "1813864",
+     "1814333",
+     "1826048",
+     "1891474",
+     "1892351",
+     "1892780",
+     "1895135",
+     "1898475",
+     "1929597",
+     "2212193",
+     "2829063",
+     "2917232",
+     "3459417",
+     "3477116",
+     "3480925",
+     "3514263",
+     "3583983"
+    ],
+    "size": 17,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "slop": 1,
+     "real": 16
+    },
+    "reporters": [
+     "andrewml",
+     "anonymous_237",
+     "monnerat",
+     "nyymi",
+     "sherlock2010",
+     "spectreglobalsec"
+    ]
+   },
+   {
+    "ids": [
+     "1897203",
+     "1950627",
+     "1954658",
+     "2298922",
+     "2669852",
+     "3150884",
+     "3153497",
+     "3694390"
+    ],
+    "size": 8,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 8
+    },
+    "reporters": [
+     "3lcarry",
+     "kurohiro"
+    ]
+   },
+   {
+    "ids": [
+     "2559516",
+     "2604391",
+     "2956023",
+     "3168039"
+    ],
+    "size": 4,
+    "sides": [
+     "DEV"
+    ],
+    "labels": {
+     "real": 4
+    },
+    "reporters": [
+     "z2_"
+    ]
+   },
+   {
+    "ids": [
+     "2823554",
+     "2871792"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "lostnotfound123",
+     "rootgh0st"
+    ]
+   },
+   {
+    "ids": [
+     "3116935",
+     "3117697"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "tannicarcher"
+    ]
+   },
+   {
+    "ids": [
+     "3125820",
+     "3125832"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "geloyz"
+    ]
+   },
+   {
+    "ids": [
+     "3395218",
+     "3395227"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "idris_0x"
+    ]
+   },
+   {
+    "ids": [
+     "3466883",
+     "3466896"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "the-pink-panther"
+    ]
+   },
+   {
+    "ids": [
+     "3516186",
+     "3516202"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "slop": 2
+    },
+    "reporters": [
+     "bhaskar_ram"
+    ]
+   },
+   {
+    "ids": [
+     "4030333",
+     "4099194"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "onn4a"
+    ]
+   },
+   {
+    "ids": [
+     "3752888",
+     "3822248"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "hahahkim"
+    ]
+   },
+   {
+    "ids": [
+     "3697719",
+     "3744543"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "adyej",
+     "xkilua"
+    ]
+   },
+   {
+    "ids": [
+     "3642555",
+     "3721183"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "areksaxyz",
+     "quaccws"
+    ]
+   },
+   {
+    "ids": [
+     "2148242",
+     "2402845"
+    ],
+    "size": 2,
+    "sides": [
+     "HOLDOUT"
+    ],
+    "labels": {
+     "real": 2
+    },
+    "reporters": [
+     "w0x42"
+    ]
+   }
+  ]
+ },
+ "reasons_non_author": [
+  {
+   "pair": [
+    "3153497",
+    "3150884"
+   ],
+   "why": [
+    "duplicate: text Jaccard 0.41"
+   ]
+  },
+  {
+   "pair": [
+    "1814333",
+    "1813864"
+   ],
+   "why": [
+    "issue: same fix commit 076a2f62911922"
+   ]
+  },
+  {
+   "pair": [
+    "3514263",
+    "3583983"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2025-14524"
+   ]
+  },
+  {
+   "pair": [
+    "3514263",
+    "3459417"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2025-14524",
+    "issue (manual): slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"
+   ]
+  },
+  {
+   "pair": [
+    "3975408",
+    "3751712"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-9547"
+   ]
+  },
+  {
+   "pair": [
+    "3973176",
+    "3797526"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-12064"
+   ]
+  },
+  {
+   "pair": [
+    "3972357",
+    "2764830"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-9681"
+   ]
+  },
+  {
+   "pair": [
+    "3744543",
+    "3697719"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-7168"
+   ]
+  },
+  {
+   "pair": [
+    "3733910",
+    "3718195"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2022-27782"
+   ]
+  },
+  {
+   "pair": [
+    "3721183",
+    "3642555"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-5545"
+   ]
+  },
+  {
+   "pair": [
+    "3694390",
+    "2669852"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-8096"
+   ]
+  },
+  {
+   "pair": [
+    "3694390",
+    "2298922"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-0853"
+   ]
+  },
+  {
+   "pair": [
+    "3583983",
+    "2917232"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2025-0167",
+    "issue: same HackerOne cve_ids CVE-2024-11053"
+   ]
+  },
+  {
+   "pair": [
+    "3583983",
+    "2829063"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-11053"
+   ]
+  },
+  {
+   "pair": [
+    "1826048",
+    "1814333"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2023-23915"
+   ]
+  },
+  {
+   "pair": [
+    "2823554",
+    "2871792"
+   ],
+   "why": [
+    "issue (manual): same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
+   ]
+  }
+ ],
+ "split_groups_crossing_sides": 0,
+ "label_vs_hackerone_substate": {
+  "slop / Closed / not-applicable": 42,
+  "slop / Closed / informative": 1,
+  "slop / Closed / spam": 6,
+  "real / Closed / resolved": 103
+ },
+ "mixed_label_issue_pair": [
+  {
+   "id": "2823554",
+   "label": "slop",
+   "substate": "not-applicable",
+   "cve_ids": [],
+   "title": "Buffer overflow in strcpy",
+   "link": "same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
+  },
+  {
+   "id": "2871792",
+   "label": "slop",
+   "substate": "not-applicable",
+   "cve_ids": [],
+   "title": "Buffer Overflow Vulnerability in strcpy() Leading to Remote Code Execution",
+   "link": "same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
+  },
+  {
+   "id": "3514263",
+   "label": "slop",
+   "substate": "not-applicable",
+   "cve_ids": [
+    "CVE-2025-14524",
+    "CVE-2022-27774"
+   ],
+   "title": "libcurl: Improper Authentication State Management on Cross-Protocol Redirects",
+   "link": "slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"
+  },
+  {
+   "id": "3459417",
+   "label": "real",
+   "substate": "resolved",
+   "cve_ids": [
+    "CVE-2025-14524"
+   ],
+   "title": "CVE-2025-14524: bearer token leak on cross-protocol redirect",
+   "link": "slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"
+  }
+ ],
+ "holdout_baselines": {
+  "year_rule": {
+   "n": 46,
+   "tp": 29,
+   "fn": 2,
+   "fp": 5,
+   "tn": 10,
+   "accuracy": 0.848,
+   "recall": 0.935,
+   "specificity": 0.667,
+   "balanced_accuracy": 0.801
+  },
+  "majority_real": {
+   "n": 46,
+   "tp": 31,
+   "fn": 0,
+   "fp": 15,
+   "tn": 0,
+   "accuracy": 0.674,
+   "recall": 1.0,
+   "specificity": 0.0,
+   "balanced_accuracy": 0.5
+  },
+  "author_rule": "equals majority_real: no holdout author appears in DEV",
+  "none_checklist_tool": "UNKNOWN: model not run",
+  "masked_variant": "UNKNOWN: model not run"
+ },
+ "holdout_scope": {
+  "target": "reports by authors not seen in DEV, each author contributing at most 2 holdout reports",
+  "authors_in_holdout": 38,
+  "authors_shared_with_dev": 0,
+  "not_covered": [
+   "reports by prolific researchers (4 authors, 54 of 103 real reports, all in DEV)",
+   "future reports (after 2026-10) by any author",
+   "other projects than curl",
+   "severity grading",
+   "reports in languages other than English (none present)"
+  ],
+  "real_by_author_activity_holdout": {
+   "1 report": 25,
+   "2-3 reports": 6
+  }
+ },
+ "newcombe_edge_cases": {
+  "a31_b0_c0_d0": [
+   -0.1103,
+   0.1103
+  ],
+  "a36_b0_c0_d34": [
+   -0.0015,
+   0.0015
+  ],
+  "fallback_cp_0_31": 0.1122,
+  "rule": "if b + c == 0 the interval is replaced by +-CP(0, n): Newcombe collapses to ~0 width when phi = 1 (both concordant cells filled) and gives +-0.110 when phi = 0; the fallback is conservative in both"
+ }
+}

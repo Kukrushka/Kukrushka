@@ -254,22 +254,26 @@
  },
  "groups": [
   {
-   "size": 31,
+   "size": 36,
    "side": [
     "DEV"
    ],
    "labels": {
-    "real": 31
+    "real": 36
    },
-   "reporter": "giant_anteater",
+   "reporter": "newfunction",
    "ids": [
+    "2764830",
     "3355218",
+    "3718195",
     "3733910",
     "3735184",
     "3735193",
     "3749204",
     "3751697",
     "3751712",
+    "3788984",
+    "3797526",
     "3969255",
     "3969300",
     "3969368",
@@ -283,6 +287,7 @@
     "3973176",
     "3973190",
     "3973201",
+    "3975408",
     "3993549",
     "3993566",
     "3993870",
@@ -297,17 +302,19 @@
    ]
   },
   {
-   "size": 12,
+   "size": 17,
    "side": [
     "DEV"
    ],
    "labels": {
-    "real": 12
+    "real": 16,
+    "slop": 1
    },
    "reporter": "nyymi",
    "ids": [
     "1813864",
     "1814333",
+    "1826048",
     "1891474",
     "1892351",
     "1892780",
@@ -316,17 +323,21 @@
     "1929597",
     "2212193",
     "2829063",
+    "2917232",
+    "3459417",
     "3477116",
-    "3480925"
+    "3480925",
+    "3514263",
+    "3583983"
    ]
   },
   {
-   "size": 7,
+   "size": 8,
    "side": [
     "DEV"
    ],
    "labels": {
-    "real": 7
+    "real": 8
    },
    "reporter": "kurohiro",
    "ids": [
@@ -336,7 +347,8 @@
     "2298922",
     "2669852",
     "3150884",
-    "3153497"
+    "3153497",
+    "3694390"
    ]
   },
   {
@@ -431,21 +443,6 @@
     "HOLDOUT"
    ],
    "labels": {
-    "real": 1,
-    "slop": 1
-   },
-   "reporter": "anonymous_237",
-   "ids": [
-    "3459417",
-    "3514263"
-   ]
-  },
-  {
-   "size": 2,
-   "side": [
-    "HOLDOUT"
-   ],
-   "labels": {
     "slop": 2
    },
    "reporter": "bhaskar_ram",
@@ -490,10 +487,24 @@
    "labels": {
     "real": 2
    },
-   "reporter": "bagder",
+   "reporter": "xkilua",
    "ids": [
-    "3718195",
-    "3788984"
+    "3697719",
+    "3744543"
+   ]
+  },
+  {
+   "size": 2,
+   "side": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporter": "quaccws",
+   "ids": [
+    "3642555",
+    "3721183"
    ]
   },
   {
@@ -518,7 +529,7 @@
     "3150884"
    ],
    "why": [
-    "text Jaccard 0.41"
+    "duplicate: text Jaccard 0.41"
    ]
   },
   {
@@ -527,16 +538,16 @@
     "1813864"
    ],
    "why": [
-    "same fix commit 076a2f6291"
+    "issue: same fix commit 076a2f62911922"
    ]
   },
   {
    "pair": [
-    "2823554",
-    "2871792"
+    "3514263",
+    "3583983"
    ],
    "why": [
-    "manual: same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
+    "issue: same HackerOne cve_ids CVE-2025-14524"
    ]
   },
   {
@@ -545,7 +556,117 @@
     "3459417"
    ],
    "why": [
-    "manual: slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"
+    "issue: same HackerOne cve_ids CVE-2025-14524",
+    "issue (manual): slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38"
+   ]
+  },
+  {
+   "pair": [
+    "3975408",
+    "3751712"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-9547"
+   ]
+  },
+  {
+   "pair": [
+    "3973176",
+    "3797526"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-12064"
+   ]
+  },
+  {
+   "pair": [
+    "3972357",
+    "2764830"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-9681"
+   ]
+  },
+  {
+   "pair": [
+    "3744543",
+    "3697719"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-7168"
+   ]
+  },
+  {
+   "pair": [
+    "3733910",
+    "3718195"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2022-27782"
+   ]
+  },
+  {
+   "pair": [
+    "3721183",
+    "3642555"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2026-5545"
+   ]
+  },
+  {
+   "pair": [
+    "3694390",
+    "2669852"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-8096"
+   ]
+  },
+  {
+   "pair": [
+    "3694390",
+    "2298922"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-0853"
+   ]
+  },
+  {
+   "pair": [
+    "3583983",
+    "2917232"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2025-0167",
+    "issue: same HackerOne cve_ids CVE-2024-11053"
+   ]
+  },
+  {
+   "pair": [
+    "3583983",
+    "2829063"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2024-11053"
+   ]
+  },
+  {
+   "pair": [
+    "1826048",
+    "1814333"
+   ],
+   "why": [
+    "issue: same HackerOne cve_ids CVE-2023-23915"
+   ]
+  },
+  {
+   "pair": [
+    "2823554",
+    "2871792"
+   ],
+   "why": [
+    "issue (manual): same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
    ]
   }
  ],
@@ -588,8 +709,8 @@
    ],
    "same_group": true,
    "sides": [
-    "HOLDOUT",
-    "HOLDOUT"
+    "DEV",
+    "DEV"
    ]
   },
   {
@@ -602,7 +723,7 @@
    ],
    "same_group": false,
    "sides": [
-    "HOLDOUT",
+    "DEV",
     "DEV"
    ]
   },
@@ -617,7 +738,7 @@
    "same_group": false,
    "sides": [
     "DEV",
-    "DEV"
+    "HOLDOUT"
    ]
   },
   {
@@ -659,7 +780,7 @@
    "same_group": false,
    "sides": [
     "HOLDOUT",
-    "DEV"
+    "HOLDOUT"
    ]
   },
   {

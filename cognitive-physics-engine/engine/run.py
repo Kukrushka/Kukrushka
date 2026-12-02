@@ -15,7 +15,7 @@ import core, contracts
 from bench_curl import CurlTriage
 
 STOP = os.path.join(core.ROOT, "data", "STOP")
-CONDS = ("none", "checklist", "tool")
+CONDS = ("none", "checklist", "tool", "year_rule")   # year_rule: metadata baseline, no model call
 
 
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
@@ -81,8 +81,28 @@ def cmd_candidates(cat):
     json.dump(summary, open(os.path.join(out, "candidates_summary.json"), "w"), indent=1)
 
 
+def outbound_probe(targets=(("1.1.1.1", 443), ("8.8.8.8", 53), ("9.9.9.9", 443)), timeout=3):
+    """Try to open TCP connections to public addresses from this process. Reaching any of them means outbound
+    traffic is NOT blocked. Not reaching them is evidence, not proof: other processes (e.g. the model server
+    under another user) may have different rules. The firewall rule in OPERATIONS.md is the actual control."""
+    import socket
+    reached = []
+    for host, port in targets:
+        try:
+            with socket.create_connection((host, port), timeout=timeout):
+                reached.append(f"{host}:{port}")
+        except OSError:
+            pass
+    return reached
+
+
 def cmd_smoke(cfg, cat, llm, bench, ledger):
     prov = provenance(cfg, cat, bench, llm)
+    reached = outbound_probe()
+    offline_ok = not reached or not cfg.get("require_offline", True)
+    if not offline_ok:
+        ledger.add("smoke", passed=False, reason="outbound traffic reachable", reached=reached, provenance=prov)
+        sys.exit(f"outbound traffic is reachable ({reached}); block it (OPERATIONS.md) or set require_offline = false")
     try:
         listing = json.load(urllib.request.urlopen(llm.base_url + "/models", timeout=30))
     except Exception as e:
@@ -100,8 +120,8 @@ def cmd_smoke(cfg, cat, llm, bench, ledger):
     passed = all(x["parsed"] for x in checks) and all(x["repeat_same"] for x in checks) and \
              sum(x["contract_ok"] for x in checks) >= 3
     ledger.add("smoke", passed=passed, checks=checks, seconds=round(time.time() - t0, 1), model_listing=listing,
-               provenance=prov)
-    print(json.dumps(dict(passed=passed, endpoint=llm.base_url, model=llm.model, checks=checks,
+               outbound_reached=reached, provenance=prov)
+    print(json.dumps(dict(passed=passed, endpoint=llm.base_url, model=llm.model, outbound_reached=reached, checks=checks,
                           seconds=round(time.time() - t0, 1)), indent=1))
     print("note: smoke checks connection, answer format, repeatability and checklist schema on 4 items; "
           "it is NOT evidence of accuracy or of any tool's value")
@@ -111,23 +131,33 @@ RAW_DIR = os.path.join(core.ROOT, "data", "raw")
 
 
 def open_run(ledger, key):
-    """Return (run_id, done_calls). Reuses an interrupted run with the same key, else starts a new one."""
+    """Return (run_id, done_calls, lost_calls). Reuses an interrupted run with the same key, else starts a
+    new one. lost_calls = calls marked 'started' with no saved answer (answer may have been lost)."""
     started = {e["run_id"]: e for e in ledger.entries("run_start") if e["key"] == key}
     finished = {e["run_id"] for e in ledger.entries("run_complete")}
     for rid in started:
         if rid not in finished:
-            done = {}
+            done, started, errored = {}, set(), set()
             path = os.path.join(RAW_DIR, f"{rid}.jsonl")
             if os.path.exists(path):
                 for l in open(path):
-                    c = json.loads(l)
-                    if c["status"] == "ok":
-                        done[(c["item"], c["condition"], c["repeat"])] = (c["label"], c["raw"], c["check"])
-            print(f"resuming run {rid}: {len(done)} calls already recorded")
-            return rid, done
+                    try:
+                        c = json.loads(l)
+                    except ValueError:          # a torn last line after a crash
+                        continue
+                    k = (c["item"], c["condition"], c["repeat"])
+                    if c["status"] == "started":
+                        started.add(k)
+                    elif c["status"] == "ok":
+                        done[k] = (c["label"], c["raw"], c["check"])
+                    elif c["status"] == "error":
+                        errored.add(k)          # known failure, no answer existed: a plain retry, not a lost answer
+            lost = started - set(done) - errored
+            print(f"resuming run {rid}: {len(done)} answers recorded, {len(lost)} started without a saved answer")
+            return rid, done, lost
     rid = time.strftime("%Y%m%dT%H%M%S") + "-" + core.sha([key, time.time()])[:6]
     ledger.add("run_start", run_id=rid, key=key)
-    return rid, {}
+    return rid, {}, set()
 
 
 def journal_for(rid):
@@ -147,12 +177,17 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
     instr = dict(none=None, checklist=contracts.instruction("CHECKLIST"), tool=tool_instr)
     prov = provenance(cfg, cat, bench, llm)
     key = core.sha(dict(name=name, stage=stage, instr=instr, prov=prov, items=[i["id"] for i in items], seed=seed))
-    rid, done = open_run(ledger, key)
-    rows = core.evaluate(llm, bench, items, instr, cfg["rules"].get("repeats", 1), seed, journal_for(rid), done)
+    rid, done, lost = open_run(ledger, key)
+    rows = core.evaluate(llm, bench, items, instr, cfg["rules"].get("repeats", 1), seed, journal_for(rid), done, lost)
+    dev_part, _ = splits(cfg, bench)
+    yr = core.year_rule(dev_part)                     # always learned on DEV, also when scoring the holdout
+    for r in rows:
+        r["year_rule"] = yr(r["year"])
     summ = core.summarize(rows, bench.critical_label, CONDS)
     primary = core.compare(rows, "tool", "checklist", bench.critical_label)
     recall = core.compare_recall(rows, "tool", "checklist", bench.critical_label)
     secondary = core.compare(rows, "tool", "none", bench.critical_label)
+    vs_year = core.compare(rows, "tool", "year_rule", bench.critical_label)
     ym = {r["id"] for r in core.year_matched(items, seed)}
     ym_rows = [r for r in rows if r["id"] in ym]
     ym_cmp = core.compare(ym_rows, "tool", "checklist", bench.critical_label) if ym_rows else None
@@ -160,6 +195,7 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
     checks = [r["tool_contract"][0] or {} for r in rows]
     fmt = dict(schema_ok=sum(bool(c.get("ok")) for c in checks) / len(rows),
                junction_ok=sum(c.get("junction_ok") is True for c in checks) / len(rows),
+               content_overlap=sum(c.get("content_overlap") is True for c in checks) / len(rows),
                grounded_mean=(lambda g: sum(g) / len(g) if g else None)([c["grounded"] for c in checks if c.get("grounded") is not None]))
     has_contract = name in contracts.CONTRACTS
     # manipulation check, not a success criterion: if the model did not run the tool's steps, an effect
@@ -170,13 +206,15 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
     dec["screen_only"] = not has_contract and stage == "dev"
     slim = [{k: (core.sha(v) if k.endswith("_raw") else v) for k, v in r.items()} for r in rows]   # raw text stays in data/raw
     out = dict(run_id=rid, name=name, chain=chain, instruction=tool_instr, stage=stage, decision=dec, summary=summ,
-               primary=primary, recall=recall, secondary=secondary, year_matched=ym_cmp, format=fmt,
+               primary=primary, recall=recall, secondary=secondary, vs_year_rule=vs_year, year_matched=ym_cmp, format=fmt,
                provenance=prov, rows=slim)
+    out["retried_after_lost_answer"] = [r["id"] for r in rows if r.get("retried_after_lost_answer")]
     ledger.add(f"{stage}_result", **out)
     ledger.add("run_complete", run_id=rid)
     c, t = summ["counts"], recall["table"] if recall else {}
     print(f"[{stage.upper()} {rid}] {name} on {summ['n']} items: correct none {c['none']['correct']} | checklist "
-          f"{c['checklist']['correct']} | tool {c['tool']['correct']}; tool-checklist {primary['acc_diff']:+.3f} "
+          f"{c['checklist']['correct']} | year_rule {c['year_rule']['correct']} | tool {c['tool']['correct']}; "
+          f"strongest baseline {dec['strongest_baseline']}; tool-checklist {primary['acc_diff']:+.3f} "
           f"CI95 [{primary['acc_diff_ci95'][0]:+.3f},{primary['acc_diff_ci95'][1]:+.3f}] p={primary['p_value']:.4f} "
           f"(alpha {dec['alpha_per_test']:.3f}); real: {t}; recall diff CI95 "
           f"{tuple(round(x, 3) for x in recall['recall_diff_ci95_two_sided']) if recall else '-'} -> {dec['recall_status']}; "
