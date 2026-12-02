@@ -1,7 +1,7 @@
 {
  "schema": "system_state/2",
- "version": 3,
- "updated": "2026-12-02T13:20:20",
+ "version": 4,
+ "updated": "2026-12-02T13:42:48",
  "updated_by": "claude_cloud_session, по поручению пользователя",
  "note": "Кэш журнала system/events.jsonl: содержимое = state_after последнего события, которое его несёт. Вручную не править: check_state.py сочтёт это STATE_MISMATCH. Менять через statelog.Store.append.",
  "active": {
@@ -48,7 +48,8 @@
   "source": "UNKNOWN",
   "license": "UNKNOWN",
   "weights_sha256": "UNKNOWN",
-  "server": "UNKNOWN"
+  "server": "UNKNOWN",
+  "inventory_tool": "system/model_inventory.py"
  },
  "executors": {
   "registry": "architecture/executors.json",
@@ -68,11 +69,15 @@
   },
   "backup": {
    "status": "UNKNOWN",
-   "note": "копии на другом носителе нет; восстановление проверено только в облаке"
+   "cloud_procedure_check": "e-000019 (облако, синтетическая data/)"
   },
   "restore_tested": {
    "status": "UNKNOWN",
    "cloud_procedure_check": "e-000013 (облако, не GX10)"
+  },
+  "os_boundaries": {
+   "status": "UNKNOWN",
+   "cloud_check": "e-000018"
   }
  },
  "evidence_levels": {
@@ -111,10 +116,10 @@
   "model_calls_per_day": 8000,
   "consecutive_errors_stop": 5
  },
- "last_completed_step": "облачные проверки системного слоя (e-000013, e-000014)",
+ "last_completed_step": "итоговая облачная проверка готовности (e-000017…e-000020)",
  "next_step": {
-  "what": "резервная копия на другом носителе и проверка восстановления; затем пользователи, папки, файрвол на GX10; затем снимок stage=smoke и smoke через system/guard.py",
-  "needs": "доступ к GX10 и разрешение человека на каждый шаг (SYSTEM_PLAN.md, раздел 9)",
+  "what": "GX10_CHECKLIST.md шаг 1 (инвентаризация, только чтение)",
+  "needs": "доступ к GX10 и человек рядом",
   "status": "BLOCKED"
  },
  "open_questions": [
@@ -132,6 +137,20 @@
   "claim": "claim_status: VERIFIED/REFUTED/HYPOTHESIS/UNKNOWN/BLOCKED/FAILED/INFO",
   "evidence": "evidence_level: RECORDED < CODE_CHECKED < INDEPENDENTLY_RECHECKED < CONFIRMED_ON_GX10"
  },
- "based_on_event": "e-000016",
- "events_head": "a9a1051a0c418db8"
+ "readiness": {
+  "gx10_preparation_steps_1_5": {
+   "status": "BLOCKED",
+   "note": "можно начинать под наблюдением человека, когда GX10 доступна; модель не запускается"
+  },
+  "model_run_smoke": {
+   "status": "BLOCKED",
+   "note": "только после шагов 3–6 GX10_CHECKLIST.md на самой GX10"
+  },
+  "confirm_loop_once": {
+   "status": "BLOCKED",
+   "note": "заблокированы в guard.ALLOWED; слои 2–4 обхода не проверены на GX10; изменение run.py не согласовано"
+  }
+ },
+ "based_on_event": "e-000021",
+ "events_head": "94f2fb48b055d5fa"
 }
