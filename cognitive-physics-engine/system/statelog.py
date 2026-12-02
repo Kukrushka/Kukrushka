@@ -32,7 +32,7 @@ CLAIM_STATUS = {"VERIFIED", "REFUTED", "HYPOTHESIS", "UNKNOWN", "BLOCKED", "FAIL
 # what the claim status rests on, weakest to strongest
 EVIDENCE = ["RECORDED", "CODE_CHECKED", "INDEPENDENTLY_RECHECKED", "CONFIRMED_ON_GX10"]
 WHERE = {"cloud_container", "gx10", "human", "unknown"}
-STATE_STATUS = CLAIM_STATUS | {"NOT_SELECTED", "NOT_DONE", "DONE", "PASSED"}
+STATE_STATUS = CLAIM_STATUS | {"NOT_SELECTED", "NOT_DONE", "DONE", "PASSED", "NEEDS_IVAN_DECISION"}
 REQUIRED_V2 = ["id", "t", "schema", "kind", "actor", "summary", "claim_status", "evidence_level", "where", "prev_hash"]
 REQUIRED_LEGACY = ["id", "t", "kind", "actor", "summary", "status", "prev_hash"]
 RECOVERABLE = {"STATE_BEHIND_LOG"}

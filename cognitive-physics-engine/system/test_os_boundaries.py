@@ -41,7 +41,7 @@ def _hostile_registry(tmp, secret, protected, port):
     script = os.path.join(tmp, "hostile.py")
     open(script, "w").write(HOSTILE % dict(secret=secret, protected=protected, port=port))
     os.chmod(script, 0o644)
-    return {"hostile": dict(script=script, params={}, limits=dict(cpu=10, mem_mb=256, fsize_mb=1, nofile=32,
+    return {"hostile": dict(script=script, params={}, _test_only=True, limits=dict(cpu=10, mem_mb=256, fsize_mb=1, nofile=32,
                                                                    nproc=16, wall=30))}
 
 
@@ -53,6 +53,21 @@ def test_parameters_are_validated_before_anything_runs():
             ex.validate(task, params, ex.TASKS); assert False, (task, params)
         except ex.Refused:
             pass
+
+
+def test_no_task_can_receive_code_or_paths():
+    """Shows: the shipped registry passes only numbers/booleans, and a registry entry with a string
+    parameter (which could carry code or a path) or a script outside executor_tasks/ is refused."""
+    assert ex.registry_problems(ex.TASKS) == []
+    bad = {"py": dict(script=os.path.join(HERE, "executor_tasks", "float_sum_error.py"),
+                      params={"code": (str, 0, 10**6)}, limits=ex.TASKS["float_sum_error"]["limits"])}
+    assert ex.registry_problems(bad)
+    outside = {"x": dict(script="/tmp/x.py", params={}, limits=ex.TASKS["float_sum_error"]["limits"])}
+    assert ex.registry_problems(outside)
+    try:
+        ex.run("py", {"code": "import os"}, bad); assert False
+    except ex.Refused:
+        pass
 
 
 def test_registered_task_runs_and_returns_only_json():

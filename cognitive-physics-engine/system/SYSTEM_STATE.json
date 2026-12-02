@@ -1,7 +1,7 @@
 {
  "schema": "system_state/2",
- "version": 4,
- "updated": "2026-12-02T13:42:48",
+ "version": 5,
+ "updated": "2026-12-02T14:30:01",
  "updated_by": "claude_cloud_session, по поручению пользователя",
  "note": "Кэш журнала system/events.jsonl: содержимое = state_after последнего события, которое его несёт. Вручную не править: check_state.py сочтёт это STATE_MISMATCH. Менять через statelog.Store.append.",
  "active": {
@@ -116,7 +116,7 @@
   "model_calls_per_day": 8000,
   "consecutive_errors_stop": 5
  },
- "last_completed_step": "итоговая облачная проверка готовности (e-000017…e-000020)",
+ "last_completed_step": "разделение версий осей ontology_map; аудит доступов исполнителя (облако)",
  "next_step": {
   "what": "GX10_CHECKLIST.md шаг 1 (инвентаризация, только чтение)",
   "needs": "доступ к GX10 и человек рядом",
@@ -151,6 +151,13 @@
    "note": "заблокированы в guard.ALLOWED; слои 2–4 обхода не проверены на GX10; изменение run.py не согласовано"
   }
  },
- "based_on_event": "e-000022",
- "events_head": "b23d99cbe23a8113"
+ "research_modules": {
+  "ontology_map": {
+   "status": "NEEDS_IVAN_DECISION",
+   "note": "версия A (исходная) не получена; версия B (Claude) — альтернатива; аннотации и расстояния запрещены до решения; не связано с curl-пилотом и GX10",
+   "doc": "CAPABILITY_ARCHITECTURE.md#8"
+  }
+ },
+ "based_on_event": "e-000026",
+ "events_head": "f1a0e6590f2971ff"
 }

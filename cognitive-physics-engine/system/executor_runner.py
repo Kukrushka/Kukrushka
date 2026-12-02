@@ -34,6 +34,24 @@ class Refused(Exception):
     pass
 
 
+# Model-written code is not allowed: a registered task may take only numbers and booleans, so no
+# parameter can carry code, a command, a path or a file name. Changing this needs a verified file-system
+# sandbox on the GX10 first (SYSTEM_PLAN.md section 7) and a separate decision.
+ALLOWED_PARAM_TYPES = (int, float, bool)
+
+
+def registry_problems(registry):
+    out = []
+    for name, spec in registry.items():
+        for k, (typ, *_rest) in spec["params"].items():
+            if typ not in ALLOWED_PARAM_TYPES:
+                out.append(f"{name}.{k}: type {typ.__name__} not allowed (only numbers/booleans)")
+        if not os.path.realpath(spec["script"]).startswith(os.path.join(HERE, "executor_tasks") + os.sep) \
+                and not spec.get("_test_only"):
+            out.append(f"{name}: script outside executor_tasks/")
+    return out
+
+
 def validate(task, params, registry):
     if task not in registry:
         raise Refused(f"unknown task {task!r}")
@@ -54,6 +72,9 @@ def validate(task, params, registry):
 
 
 def run(task, params, registry=TASKS, uid=65534, gid=65534):
+    bad = registry_problems(registry)
+    if bad:
+        raise Refused("task registry not allowed: " + "; ".join(bad))
     validate(task, params, registry)
     spec = registry[task]
     lim = spec["limits"]
