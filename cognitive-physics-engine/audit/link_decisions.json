@@ -1,0 +1,269 @@
+{
+ "pairs": [
+  {
+   "a": {
+    "id": "1813864",
+    "own_cve": "CVE-2023-23914",
+    "own_summary": "HSTS ignored on multiple requests"
+   },
+   "b": {
+    "id": "1814333",
+    "own_cve": "CVE-2023-23915",
+    "own_summary": "HSTS amnesia with --parallel"
+   },
+   "relation": "same_fix_family",
+   "basis": "shared fix commit 076a2f6291 (vuln.json)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "CVE-2023-23914 and CVE-2023-23915 are two HSTS bugs fixed by one commit: same family, different CVEs"
+  },
+  {
+   "a": {
+    "id": "3459417",
+    "own_cve": "CVE-2025-14524",
+    "own_summary": "bearer token leak on cross-protocol redirect"
+   },
+   "b": {
+    "id": "3514263",
+    "own_cve": null,
+    "own_summary": null
+   },
+   "relation": "possible_repeat_of_known",
+   "basis": "HackerOne cve_ids of the slop report list CVE-2025-14524, the CVE of 3459417; word-set Jaccard 0.38; submitted 2026-01-17, one month after",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "judgment: the slop report restates a published issue; not a duplicate report, not the same CVE"
+  },
+  {
+   "a": {
+    "id": "3514263",
+    "own_cve": null,
+    "own_summary": null
+   },
+   "b": {
+    "id": "3583983",
+    "own_cve": "CVE-2026-3783",
+    "own_summary": "token leak with redirect and netrc"
+   },
+   "relation": "possible_repeat_of_known",
+   "basis": "both list CVE-2025-14524 in HackerOne cve_ids; 3583983 is a different CVE (CVE-2026-3783)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related topic only; kept together because of the 3514263 link"
+  },
+  {
+   "a": {
+    "id": "3751712",
+    "own_cve": "CVE-2026-9547",
+    "own_summary": "SSH improper host validation"
+   },
+   "b": {
+    "id": "3975408",
+    "own_cve": "CVE-2026-87865",
+    "own_summary": "knownhost callback mismatches key as missing"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3975408 (CVE-2026-87865) lists CVE-2026-9547 (SSH improper host validation)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "follow-up/variant; different CVEs"
+  },
+  {
+   "a": {
+    "id": "3797526",
+    "own_cve": "CVE-2026-12064",
+    "own_summary": "proto-default skips SSH verification"
+   },
+   "b": {
+    "id": "3973176",
+    "own_cve": "CVE-2026-86410",
+    "own_summary": "redirect to SFTP or SCP bypasses host verification"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3973176 (CVE-2026-86410) lists CVE-2026-12064 (proto-default skips SSH verification)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "follow-up/variant; different CVEs"
+  },
+  {
+   "a": {
+    "id": "2764830",
+    "own_cve": "CVE-2024-9681",
+    "own_summary": "HSTS subdomain overwrites parent cache entry"
+   },
+   "b": {
+    "id": "3972357",
+    "own_cve": "CVE-2026-87862",
+    "own_summary": "HSTS cache import drops longer-lived child"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3972357 (CVE-2026-87862) lists CVE-2024-9681 (HSTS subdomain overwrites parent)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "follow-up/variant; different CVEs"
+  },
+  {
+   "a": {
+    "id": "3697719",
+    "own_cve": "CVE-2026-7168",
+    "own_summary": "cross-proxy Digest auth state leak"
+   },
+   "b": {
+    "id": "3744543",
+    "own_cve": "CVE-2026-8927",
+    "own_summary": "env-set cross-proxy Digest auth state leak"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3744543 (CVE-2026-8927) lists CVE-2026-7168 (cross-proxy Digest auth state leak)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "curl advisories (read by the external reviewer): almost identical, differ mainly in how the proxy is selected; different CVEs"
+  },
+  {
+   "a": {
+    "id": "3718195",
+    "own_cve": "CVE-2026-8286",
+    "own_summary": "wrong STARTTLS connection reuse"
+   },
+   "b": {
+    "id": "3733910",
+    "own_cve": "CVE-2026-8932",
+    "own_summary": "incomplete mTLS config matching in conn reuse"
+   },
+   "relation": "related_cve_reference",
+   "basis": "both list CVE-2022-27782 (TLS/SSH too eager reuse), whose own report is not in the set",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related area; different CVEs"
+  },
+  {
+   "a": {
+    "id": "3642555",
+    "own_cve": "CVE-2026-5545",
+    "own_summary": "wrong reuse of HTTP Negotiate connection"
+   },
+   "b": {
+    "id": "3721183",
+    "own_cve": "CVE-2026-8458",
+    "own_summary": "wrong reuse for different services"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3721183 (CVE-2026-8458) lists CVE-2026-5545 (wrong reuse of HTTP Negotiate connection)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "follow-up/variant; different CVEs"
+  },
+  {
+   "a": {
+    "id": "2669852",
+    "own_cve": "CVE-2024-8096",
+    "own_summary": "OCSP stapling bypass with GnuTLS"
+   },
+   "b": {
+    "id": "3694390",
+    "own_cve": "CVE-2026-7009",
+    "own_summary": "OCSP stapling bypass with Apple SecTrust"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3694390 (CVE-2026-7009) lists CVE-2024-8096 (OCSP stapling bypass with GnuTLS)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related area; different CVEs"
+  },
+  {
+   "a": {
+    "id": "2298922",
+    "own_cve": "CVE-2024-0853",
+    "own_summary": "OCSP verification bypass with TLS session reuse"
+   },
+   "b": {
+    "id": "3694390",
+    "own_cve": "CVE-2026-7009",
+    "own_summary": "OCSP stapling bypass with Apple SecTrust"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3694390 (CVE-2026-7009) lists CVE-2024-0853 (OCSP verification bypass with session reuse)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related area; different CVEs"
+  },
+  {
+   "a": {
+    "id": "2917232",
+    "own_cve": "CVE-2025-0167",
+    "own_summary": "netrc and default credential leak"
+   },
+   "b": {
+    "id": "3583983",
+    "own_cve": "CVE-2026-3783",
+    "own_summary": "token leak with redirect and netrc"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3583983 (CVE-2026-3783) lists CVE-2025-0167 and CVE-2024-11053 (netrc credential leaks)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related area; different CVEs"
+  },
+  {
+   "a": {
+    "id": "2829063",
+    "own_cve": "CVE-2024-11053",
+    "own_summary": "netrc and redirect credential leak"
+   },
+   "b": {
+    "id": "3583983",
+    "own_cve": "CVE-2026-3783",
+    "own_summary": "token leak with redirect and netrc"
+   },
+   "relation": "related_cve_reference",
+   "basis": "3583983 lists CVE-2024-11053 (netrc and redirect credential leak)",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related area; different CVEs"
+  },
+  {
+   "a": {
+    "id": "1814333",
+    "own_cve": "CVE-2023-23915",
+    "own_summary": "HSTS amnesia with --parallel"
+   },
+   "b": {
+    "id": "1826048",
+    "own_cve": "CVE-2023-23916",
+    "own_summary": "HTTP multi-header compression denial of service"
+   },
+   "relation": "related_cve_reference",
+   "basis": "1826048 (CVE-2023-23916) lists CVE-2023-23915",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "related; different CVEs"
+  },
+  {
+   "a": {
+    "id": "2823554",
+    "own_cve": null,
+    "own_summary": null
+   },
+   "b": {
+    "id": "2871792",
+    "own_cve": null,
+    "own_summary": null
+   },
+   "relation": "same_false_claim",
+   "basis": "manual: both claim a strcpy buffer overflow; word-set Jaccard 0.39; two authors; both not-applicable",
+   "decision": "same split (leakage protection); NOT a duplicate; NOT the same CVE",
+   "note": "judgment: the same wrong claim, two separate reports; not a text duplicate"
+  }
+ ],
+ "references_without_link": [
+  {
+   "id": "3514263",
+   "cve": "CVE-2022-27774",
+   "why": "its own report (1543773) is not in the set"
+  },
+  {
+   "id": "3125820",
+   "cve": "CVE-2023-44487",
+   "why": "not a curl CVE (HTTP/2 rapid reset, industry-wide)"
+  },
+  {
+   "id": "3249936",
+   "cve": "CVE-2019-16276, CVE-2020-11946",
+   "why": "not curl CVEs"
+  }
+ ],
+ "duplicate_pairs": [
+  {
+   "a": "3150884",
+   "b": "3153497",
+   "basis": "text Jaccard 0.41 on 5-word shingles",
+   "decision": "duplicate_group"
+  }
+ ]
+}

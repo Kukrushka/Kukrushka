@@ -8,7 +8,7 @@
 
 Nothing here touches the holdout except `confirm`.
 """
-import argparse, csv, datetime, itertools, json, os, random, sys, time, tomllib, urllib.request
+import argparse, csv, datetime, itertools, json, math, os, random, sys, time, tomllib, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog"))
 import core, contracts
@@ -43,7 +43,27 @@ def setup(cfg):
     return llm, proposer, bench, ledger
 
 
+FREEZE = os.path.join(core.ROOT, "FREEZE.json")
+
+
+def frozen():
+    return json.load(open(FREEZE)) if os.path.exists(FREEZE) else None
+
+
 def splits(cfg, bench):
+    """DEV/HOLDOUT. If FREEZE.json exists, the holdout must equal the frozen list exactly; any change to
+    data, grouping, rules or split code that would move a single report refuses to run."""
+    dev, hold = _splits(cfg, bench)
+    fz = frozen()
+    if fz and not getattr(bench, "is_fake", False):
+        ids = sorted(i["id"] for i in hold)
+        if ids != fz["holdout_ids"]:
+            sys.exit("HOLDOUT differs from FREEZE.json: the frozen holdout may not change; revert the change "
+                     "or declare a new, independent test set")
+    return dev, hold
+
+
+def _splits(cfg, bench):
     r, items = cfg["rules"], bench.items()
     import bench_curl
     groups, _ = core.find_groups(items, r["jaccard_min"], bench_curl.MANUAL_LINKS)
@@ -82,8 +102,8 @@ def cmd_candidates(cat):
 
 
 def outbound_probe(targets=(("1.1.1.1", 443), ("8.8.8.8", 53), ("9.9.9.9", 443)), timeout=3):
-    """Try to open TCP connections to public addresses from this process. Reaching any of them means outbound
-    traffic is NOT blocked. Not reaching them is evidence, not proof: other processes (e.g. the model server
+    """DIAGNOSTIC ONLY. Tries 3 TCP connections and 1 UDP DNS query to public addresses from this process.
+    Reaching any of them means outbound traffic is NOT blocked. Not reaching them is evidence, not proof: other processes (e.g. the model server
     under another user) may have different rules. The firewall rule in OPERATIONS.md is the actual control."""
     import socket
     reached = []
@@ -93,6 +113,13 @@ def outbound_probe(targets=(("1.1.1.1", 443), ("8.8.8.8", 53), ("9.9.9.9", 443))
                 reached.append(f"{host}:{port}")
         except OSError:
             pass
+    try:   # UDP DNS query for example.com to a public resolver
+        q = b"\x12\x34\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x07example\x03com\x00\x00\x01\x00\x01"
+        u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); u.settimeout(timeout)
+        u.sendto(q, ("8.8.8.8", 53)); u.recvfrom(512); reached.append("udp 8.8.8.8:53")
+        u.close()
+    except OSError:
+        pass
     return reached
 
 
@@ -192,9 +219,18 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
     ym_rows = [r for r in rows if r["id"] in ym]
     ym_cmp = core.compare(ym_rows, "tool", "checklist", bench.critical_label) if ym_rows else None
     dec = core.decide(primary, recall, summ, cfg["rules"], stage)
+    sb = dec["strongest_baseline"]
+    vs_strongest = core.compare(rows, "tool", sb, bench.critical_label) if sb else None
+    n = summ["n"]
+    dec["needed_correct_to_beat_strongest"] = (math.ceil(round((summ["counts"][sb]["acc"] + cfg["rules"]["min_effect"]) * n, 9))
+                                               if sb else None)
+    dec["significant_vs_strongest"] = bool(vs_strongest and vs_strongest["only_cond_right"] > vs_strongest["only_ref_right"]
+                                           and vs_strongest["p_value"] < dec["alpha_per_test"])
+    dec["statement_vs_strongest"] = ("statistically better than the strongest baseline" if dec["significant_vs_strongest"]
+                                     else "NOT statistically shown to be better than the strongest baseline")
     checks = [r["tool_contract"][0] or {} for r in rows]
     fmt = dict(schema_ok=sum(bool(c.get("ok")) for c in checks) / len(rows),
-               junction_ok=sum(c.get("junction_ok") is True for c in checks) / len(rows),
+               reference_integrity=sum(c.get("reference_integrity") is True for c in checks) / len(rows),
                content_overlap=sum(c.get("content_overlap") is True for c in checks) / len(rows),
                grounded_mean=(lambda g: sum(g) / len(g) if g else None)([c["grounded"] for c in checks if c.get("grounded") is not None]))
     has_contract = name in contracts.CONTRACTS
@@ -206,7 +242,8 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
     dec["screen_only"] = not has_contract and stage == "dev"
     slim = [{k: (core.sha(v) if k.endswith("_raw") else v) for k, v in r.items()} for r in rows]   # raw text stays in data/raw
     out = dict(run_id=rid, name=name, chain=chain, instruction=tool_instr, stage=stage, decision=dec, summary=summ,
-               primary=primary, recall=recall, secondary=secondary, vs_year_rule=vs_year, year_matched=ym_cmp, format=fmt,
+               primary=primary, recall=recall, secondary=secondary, vs_year_rule=vs_year, vs_strongest=vs_strongest,
+               year_matched=ym_cmp, format=fmt,
                provenance=prov, rows=slim)
     out["retried_after_lost_answer"] = [r["id"] for r in rows if r.get("retried_after_lost_answer")]
     ledger.add(f"{stage}_result", **out)
@@ -218,7 +255,7 @@ def run_conditions(cfg, cat, llm, bench, ledger, items, name, chain, tool_instr,
           f"CI95 [{primary['acc_diff_ci95'][0]:+.3f},{primary['acc_diff_ci95'][1]:+.3f}] p={primary['p_value']:.4f} "
           f"(alpha {dec['alpha_per_test']:.3f}); real: {t}; recall diff CI95 "
           f"{tuple(round(x, 3) for x in recall['recall_diff_ci95_two_sided']) if recall else '-'} -> {dec['recall_status']}; "
-          f"schema {fmt['schema_ok']:.0%} junction {fmt['junction_ok']:.0%} -> {'PASS' if dec['passed'] else 'no'}")
+          f"schema {fmt['schema_ok']:.0%} reference integrity {fmt['reference_integrity']:.0%} -> {'PASS' if dec['passed'] else 'no'}")
     return out
 
 
@@ -281,6 +318,11 @@ def cmd_confirm(cfg, cat, llm, bench, ledger, name):
     prov = provenance(cfg, cat, bench, llm)
     if name not in contracts.CONTRACTS:
         sys.exit("only tools with a semantic contract can be confirmed")
+    fz = frozen()
+    if not fz:
+        sys.exit("no FREEZE.json: freeze the protocol (audit/freeze.py) before any holdout use")
+    if core.sha(cfg["rules"]) != fz["rules_hash"]:
+        sys.exit("rules differ from FREEZE.json; the holdout may only be used under the frozen rules")
     prev = ledger.entries("holdout_result")
     budget = cfg["rules"]["holdout_budget"]
     if len(prev) >= budget:

@@ -160,9 +160,37 @@ def test_strongest_baseline_includes_year_rule():
 def test_junction_is_a_data_reference_check():
     good = {"claim": "c1 overflow", "refuting_observation": "len check", "kind": "code", "ref_claim": "c1 overflow",
             "report_rules_it_out": "no", "ref_refuting_observation": "len check"}
-    assert contracts.check_output("PARADOX", good, "")["junction_ok"]
+    assert contracts.check_output("PARADOX", good, "")["reference_integrity"]
     bad = dict(good, ref_claim="something else")
-    assert contracts.check_output("PARADOX", bad, "")["junction_ok"] is False
+    assert contracts.check_output("PARADOX", bad, "")["reference_integrity"] is False
+
+
+def test_frozen_holdout_cannot_change():
+    import run, bench_curl
+    from bench_curl import CurlTriage
+    real = CurlTriage(os.path.join(HERE, "..", "..", "verify-layer", "data"))
+    dev, hold = run._splits(CFG, real)
+    with tempfile.TemporaryDirectory() as d:
+        old = run.FREEZE
+        run.FREEZE = os.path.join(d, "FREEZE.json")
+        try:
+            json.dump(dict(holdout_ids=sorted(i["id"] for i in hold)), open(run.FREEZE, "w"))
+            assert len(run.splits(CFG, real)[1]) == 46                       # unchanged -> fine
+            json.dump(dict(holdout_ids=sorted(i["id"] for i in hold)[1:]), open(run.FREEZE, "w"))
+            try:
+                run.splits(CFG, real); assert False
+            except SystemExit:
+                pass
+        finally:
+            run.FREEZE = old
+
+
+def test_negative_categories_cover_all_slop():
+    from bench_curl import CurlTriage
+    items = CurlTriage(os.path.join(HERE, "..", "..", "verify-layer", "data")).items()
+    import collections
+    c = collections.Counter(i["category"] for i in items)
+    assert c["positive_new_confirmed_defect"] == 103 and sum(v for k, v in c.items() if k != "positive_new_confirmed_defect") == 49
 
 
 def test_candidate_counts_reconcile():
@@ -229,7 +257,7 @@ class FakeLLM:
 
 
 class FakeBench:
-    critical_label = "real"; mask_time = False
+    critical_label = "real"; mask_time = False; is_fake = True
     def items(self): return items_fake()
     def data_hash(self): return "d"
     def prompt_hash(self): return "p"

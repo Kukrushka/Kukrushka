@@ -317,13 +317,17 @@ def compare_recall(rows, cond, ref, critical):
 
 
 def summarize(rows, critical, conditions):
-    out = dict(n=len(rows), counts={}, by_year={})
+    out = dict(n=len(rows), counts={}, by_year={}, by_category={})
     for k in conditions:
         x = sum(r[k] == r["truth"] for r in rows)
         out["counts"][k] = dict(correct=x, acc=x / len(rows), acc_ci95=wilson(x, len(rows)),
                                 missed_critical=sum(r["truth"] == critical and r[k] != critical for r in rows),
                                 unparsed=sum(r[k] == "unparsed" for r in rows))
     for r in rows:
+        g = out["by_category"].setdefault(r.get("category", "?"), dict(n=0, **{k: 0 for k in conditions}))
+        g["n"] += 1
+        for k in conditions:
+            g[k] += r[k] == r["truth"]
         y = out["by_year"].setdefault(r.get("year", "?"), dict(n=0, real=0, **{k: 0 for k in conditions}))
         y["n"] += 1; y["real"] += r["truth"] == critical
         for k in conditions:
@@ -385,7 +389,8 @@ def evaluate(llm, bench, items, instructions, repeats=1, seed=0, journal=None, d
     rows = []
     for it in items:
         order = sorted(instructions); rng.shuffle(order)
-        row = dict(id=it["id"], truth=it["label"], year=it.get("year", "?"), order=order)
+        row = dict(id=it["id"], truth=it["label"], year=it.get("year", "?"), order=order,
+                   category=it.get("category", "?"), disputed=it.get("disputed", False))
         for cond in order:
             votes, raws, checks = [], [], []
             for rep in range(repeats):

@@ -1,0 +1,439 @@
+{
+ "categories": {
+  "all": {
+   "not_applicable_unreviewed": 41,
+   "informative": 1,
+   "spam": 6,
+   "possible_repeat_of_known": 1,
+   "positive_new_confirmed_defect": 103
+  },
+  "dev": {
+   "positive_new_confirmed_defect": 72,
+   "possible_repeat_of_known": 1,
+   "not_applicable_unreviewed": 28,
+   "spam": 4,
+   "informative": 1
+  },
+  "holdout": {
+   "not_applicable_unreviewed": 13,
+   "positive_new_confirmed_defect": 31,
+   "spam": 2
+  }
+ },
+ "disputed": [
+  {
+   "id": "3137657",
+   "category": "informative",
+   "side": "DEV"
+  },
+  {
+   "id": "3514263",
+   "category": "possible_repeat_of_known",
+   "side": "DEV"
+  }
+ ],
+ "typed_totals_overlapping_not_additive": {
+  "duplicate_group": {
+   "groups": 1,
+   "items": 2
+  },
+  "issue_group": {
+   "groups": 10,
+   "items": 25
+  },
+  "author_group": {
+   "groups": 13,
+   "items": 72
+  },
+  "split_group": {
+   "groups": 15,
+   "items": 87
+  }
+ },
+ "items_in_more_than_one_kind": 12,
+ "split_components": [
+  {
+   "n": 1,
+   "size": 36,
+   "sides": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 36
+   },
+   "reporters": [
+    "1rhino2",
+    "alienowo",
+    "bagder",
+    "giant_anteater",
+    "newfunction"
+   ],
+   "ids": [
+    "2764830",
+    "3355218",
+    "3718195",
+    "3733910",
+    "3735184",
+    "3735193",
+    "3749204",
+    "3751697",
+    "3751712",
+    "3788984",
+    "3797526",
+    "3969255",
+    "3969300",
+    "3969368",
+    "3972357",
+    "3972373",
+    "3972385",
+    "3972395",
+    "3972403",
+    "3973090",
+    "3973135",
+    "3973176",
+    "3973190",
+    "3973201",
+    "3975408",
+    "3993549",
+    "3993566",
+    "3993870",
+    "4021979",
+    "4022003",
+    "4022070",
+    "4022568",
+    "4023192",
+    "4024222",
+    "4040551",
+    "4041053"
+   ],
+   "links": [
+    "3975408-3751712: issue: same HackerOne cve_ids CVE-2026-9547",
+    "3973176-3797526: issue: same HackerOne cve_ids CVE-2026-12064",
+    "3972357-2764830: issue: same HackerOne cve_ids CVE-2024-9681",
+    "3733910-3718195: issue: same HackerOne cve_ids CVE-2022-27782"
+   ]
+  },
+  {
+   "n": 2,
+   "size": 17,
+   "sides": [
+    "DEV"
+   ],
+   "labels": {
+    "slop": 1,
+    "real": 16
+   },
+   "reporters": [
+    "andrewml",
+    "anonymous_237",
+    "monnerat",
+    "nyymi",
+    "sherlock2010",
+    "spectreglobalsec"
+   ],
+   "ids": [
+    "1813864",
+    "1814333",
+    "1826048",
+    "1891474",
+    "1892351",
+    "1892780",
+    "1895135",
+    "1898475",
+    "1929597",
+    "2212193",
+    "2829063",
+    "2917232",
+    "3459417",
+    "3477116",
+    "3480925",
+    "3514263",
+    "3583983"
+   ],
+   "links": [
+    "1814333-1813864: issue: same fix commit 076a2f62911922",
+    "3514263-3583983: issue: same HackerOne cve_ids CVE-2025-14524",
+    "3514263-3459417: issue: same HackerOne cve_ids CVE-2025-14524; issue (manual): slop report restates the topic of CVE-2025-14524 one month after it was published, 0.38",
+    "3583983-2917232: issue: same HackerOne cve_ids CVE-2025-0167; issue: same HackerOne cve_ids CVE-2024-11053",
+    "3583983-2829063: issue: same HackerOne cve_ids CVE-2024-11053",
+    "1826048-1814333: issue: same HackerOne cve_ids CVE-2023-23915"
+   ]
+  },
+  {
+   "n": 3,
+   "size": 8,
+   "sides": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 8
+   },
+   "reporters": [
+    "3lcarry",
+    "kurohiro"
+   ],
+   "ids": [
+    "1897203",
+    "1950627",
+    "1954658",
+    "2298922",
+    "2669852",
+    "3150884",
+    "3153497",
+    "3694390"
+   ],
+   "links": [
+    "3153497-3150884: duplicate: text Jaccard 0.41",
+    "3694390-2669852: issue: same HackerOne cve_ids CVE-2024-8096",
+    "3694390-2298922: issue: same HackerOne cve_ids CVE-2024-0853"
+   ]
+  },
+  {
+   "n": 4,
+   "size": 4,
+   "sides": [
+    "DEV"
+   ],
+   "labels": {
+    "real": 4
+   },
+   "reporters": [
+    "z2_"
+   ],
+   "ids": [
+    "2559516",
+    "2604391",
+    "2956023",
+    "3168039"
+   ],
+   "links": []
+  },
+  {
+   "n": 5,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporters": [
+    "w0x42"
+   ],
+   "ids": [
+    "2148242",
+    "2402845"
+   ],
+   "links": []
+  },
+  {
+   "n": 6,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporters": [
+    "lostnotfound123",
+    "rootgh0st"
+   ],
+   "ids": [
+    "2823554",
+    "2871792"
+   ],
+   "links": [
+    "2823554-2871792: issue (manual): same false claim (strcpy overflow), two authors, word-set Jaccard 0.39"
+   ]
+  },
+  {
+   "n": 7,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporters": [
+    "tannicarcher"
+   ],
+   "ids": [
+    "3116935",
+    "3117697"
+   ],
+   "links": []
+  },
+  {
+   "n": 8,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporters": [
+    "geloyz"
+   ],
+   "ids": [
+    "3125820",
+    "3125832"
+   ],
+   "links": []
+  },
+  {
+   "n": 9,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporters": [
+    "idris_0x"
+   ],
+   "ids": [
+    "3395218",
+    "3395227"
+   ],
+   "links": []
+  },
+  {
+   "n": 10,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporters": [
+    "the-pink-panther"
+   ],
+   "ids": [
+    "3466883",
+    "3466896"
+   ],
+   "links": []
+  },
+  {
+   "n": 11,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "slop": 2
+   },
+   "reporters": [
+    "bhaskar_ram"
+   ],
+   "ids": [
+    "3516186",
+    "3516202"
+   ],
+   "links": []
+  },
+  {
+   "n": 12,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporters": [
+    "areksaxyz",
+    "quaccws"
+   ],
+   "ids": [
+    "3642555",
+    "3721183"
+   ],
+   "links": [
+    "3721183-3642555: issue: same HackerOne cve_ids CVE-2026-5545"
+   ]
+  },
+  {
+   "n": 13,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporters": [
+    "adyej",
+    "xkilua"
+   ],
+   "ids": [
+    "3697719",
+    "3744543"
+   ],
+   "links": [
+    "3744543-3697719: issue: same HackerOne cve_ids CVE-2026-7168"
+   ]
+  },
+  {
+   "n": 14,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporters": [
+    "hahahkim"
+   ],
+   "ids": [
+    "3752888",
+    "3822248"
+   ],
+   "links": []
+  },
+  {
+   "n": 15,
+   "size": 2,
+   "sides": [
+    "HOLDOUT"
+   ],
+   "labels": {
+    "real": 2
+   },
+   "reporters": [
+    "onn4a"
+   ],
+   "ids": [
+    "4030333",
+    "4099194"
+   ],
+   "links": []
+  }
+ ],
+ "singletons": {
+  "dev": 41,
+  "holdout": 24
+ },
+ "reconciliation": {
+  "components": 15,
+  "items_in_components": 87,
+  "dev": 106,
+  "holdout": 46,
+  "check": true
+ },
+ "year_rule_holdout_threshold": {
+  "year_rule_correct": 39,
+  "n": 46,
+  "acc": 0.8478,
+  "min_effect": 0.05,
+  "tool_needs_at_least": 42,
+  "gain_at_need": 0.0652,
+  "gain_one_less": 0.0435
+ }
+}

@@ -119,8 +119,9 @@ def norm(v):
 def check_output(name, data, report_text):
     """Separate diagnostics; none of them is accuracy or semantic correctness.
       schema_ok        every contract field present; enum fields take allowed values
-      junction_ok      DATA check: each step's ref_<field> equals (whitespace/case-normalised) the value the
-                       earlier step produced for <field>. Verifies the hand-over, not that the step reasoned well.
+      reference_integrity  each step's ref_<field> equals (whitespace/case-normalised) the value the earlier
+                       step produced for <field>: the hand-over reference is intact. It does NOT show the step
+                       used the value meaningfully or reasoned well.
       content_overlap  weaker: the step's free-text output shares a content word with the field it uses
       grounded         share of free-text fields with a content word found in the report
     Semantic correctness of the steps is UNKNOWN unless checked by a person."""
@@ -142,5 +143,5 @@ def check_output(name, data, report_text):
     free = [f for f in fields if f not in ENUMS and not f.startswith("ref_") and isinstance(data.get(f), (str, list))]
     grounded = (sum(bool(tokens(data[f]) & text_tokens) for f in free) / len(free)) if free else None
     return dict(schema_ok=not missing and not bad_enum, missing=missing, bad_enum=bad_enum,
-                junction_ok=all(junction) if junction else None,
+                reference_integrity=all(junction) if junction else None,
                 content_overlap=all(overlap) if overlap else None, grounded=grounded)

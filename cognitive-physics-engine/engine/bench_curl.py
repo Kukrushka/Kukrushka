@@ -34,6 +34,30 @@ MANUAL_LINKS = [
 ]
 
 
+# Target: POSITIVE = a new, confirmed defect that required a fix (the curl team issued a CVE for this report).
+# NEGATIVE = every other report in this set; all of them are on the curl maintainer's AI-slop list, but they are
+# not one kind. Categories are assigned by rule from metadata, in this order (first match wins):
+#   spam                      HackerOne substate 'spam'
+#   informative               HackerOne substate 'informative' (may be a useful but non-actionable message)
+#   possible_repeat_of_known  substate 'not-applicable' and the report lists a curl CVE in HackerOne cve_ids
+#   not_applicable_unreviewed substate 'not-applicable', no other signal; "technically wrong claim" is the
+#                             maintainer's list judgement, NOT re-checked by us (UNKNOWN per report)
+# 'disputed' is a separate flag: informative, or part of a manual link that joins different labels.
+DISPUTED = {"3137657", "3514263"}
+
+
+def negative_category(label, substate, cve_ids, curl_cves):
+    if label == "real":
+        return "positive_new_confirmed_defect"
+    if substate == "spam":
+        return "spam"
+    if substate == "informative":
+        return "informative"
+    if substate == "not-applicable" and any(c in curl_cves for c in cve_ids or ()):
+        return "possible_repeat_of_known"
+    return "not_applicable_unreviewed"
+
+
 class CurlTriage:
     critical_label = "real"      # missing a real vulnerability is the costly error
 
@@ -54,6 +78,7 @@ class CurlTriage:
     def items(self):
         labels = json.load(open(os.path.join(self.data_dir, "labels.json")))
         fixes = self.fix_commits()
+        curl_cves = {k.replace("CURL-", "") for k in fixes}
         out = []
         for x in labels:
             r = json.load(open(os.path.join(self.data_dir, "reports", f"{x['id']}.json")))
@@ -68,7 +93,9 @@ class CurlTriage:
                             reporter=(r.get("reporter") or {}).get("username"),
                             original_report_id=r.get("original_report_id"),
                             fix_commits=fixes.get(x.get("cve"), []) if x.get("cve") else [],
-                            cve_ids=list(r.get("cve_ids") or []), text=text))
+                            cve_ids=list(r.get("cve_ids") or []),
+                            category=negative_category(x["label"], r.get("substate"), r.get("cve_ids"), curl_cves),
+                            disputed=x["id"] in DISPUTED, text=text))
         return out
 
     def data_hash(self):
