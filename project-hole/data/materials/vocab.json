@@ -1,0 +1,1647 @@
+[
+ [
+  "C2778456384",
+  "Perforation",
+  3,
+  111897,
+  27306
+ ],
+ [
+  "C2781372846",
+  "Poling",
+  4,
+  10412,
+  4064
+ ],
+ [
+  "C79072407",
+  "Flip chip",
+  4,
+  14223,
+  7873
+ ],
+ [
+  "C77557913",
+  "Electron diffraction",
+  3,
+  58514,
+  13879
+ ],
+ [
+  "C121477167",
+  "Semiconductor laser theory",
+  3,
+  104969,
+  27518
+ ],
+ [
+  "C97404965",
+  "Field emission microscopy",
+  3,
+  6650,
+  2280
+ ],
+ [
+  "C18293161",
+  "Ellipsometry",
+  3,
+  24781,
+  10324
+ ],
+ [
+  "C13760523",
+  "Relative permittivity",
+  4,
+  14173,
+  4419
+ ],
+ [
+  "C147280077",
+  "Conversion coating",
+  3,
+  9831,
+  2557
+ ],
+ [
+  "C201931942",
+  "Amorphous carbon",
+  3,
+  22457,
+  7813
+ ],
+ [
+  "C2780228366",
+  "Chemical bath deposition",
+  3,
+  11719,
+  3478
+ ],
+ [
+  "C141790741",
+  "Diode-pumped solid-state laser",
+  4,
+  5219,
+  1220
+ ],
+ [
+  "C2776704300",
+  "Work hardening",
+  3,
+  19088,
+  4515
+ ],
+ [
+  "C17163034",
+  "Fiber laser",
+  3,
+  86803,
+  25630
+ ],
+ [
+  "C52236655",
+  "PIN diode",
+  3,
+  9400,
+  2112
+ ],
+ [
+  "C2778413303",
+  "MOSFET",
+  4,
+  65455,
+  21374
+ ],
+ [
+  "C180478085",
+  "Universal testing machine",
+  3,
+  18720,
+  4869
+ ],
+ [
+  "C167735695",
+  "Femtosecond",
+  3,
+  94340,
+  19599
+ ],
+ [
+  "C105192709",
+  "Clinker (cement)",
+  4,
+  13978,
+  3167
+ ],
+ [
+  "C2778456004",
+  "Solid oxide fuel cell",
+  4,
+  31132,
+  8328
+ ],
+ [
+  "C159242009",
+  "Photoluminescence excitation",
+  3,
+  6944,
+  2561
+ ],
+ [
+  "C15920480",
+  "Copolymer",
+  3,
+  521477,
+  157830
+ ],
+ [
+  "C18747287",
+  "Martensite",
+  3,
+  81355,
+  26977
+ ],
+ [
+  "C106847996",
+  "Surface plasmon resonance",
+  3,
+  67723,
+  21723
+ ],
+ [
+  "C145598152",
+  "Field-effect transistor",
+  4,
+  80168,
+  22710
+ ],
+ [
+  "C2781393691",
+  "Raman amplification",
+  4,
+  4856,
+  1757
+ ],
+ [
+  "C108599883",
+  "Variable-range hopping",
+  3,
+  5243,
+  1308
+ ],
+ [
+  "C176711861",
+  "Thermal barrier coating",
+  3,
+  17796,
+  4631
+ ],
+ [
+  "C134406635",
+  "Photoresist",
+  3,
+  20102,
+  8794
+ ],
+ [
+  "C105569014",
+  "Porous medium",
+  3,
+  203836,
+  41527
+ ],
+ [
+  "C2779667780",
+  "Crystalline silicon",
+  3,
+  48464,
+  18453
+ ],
+ [
+  "C2776685891",
+  "Porous silicon",
+  3,
+  18122,
+  7576
+ ],
+ [
+  "C2777619693",
+  "Nanotube",
+  3,
+  57096,
+  30498
+ ],
+ [
+  "C2777431650",
+  "Silicon nitride",
+  3,
+  45357,
+  14894
+ ],
+ [
+  "C2781060686",
+  "Crevice corrosion",
+  3,
+  6011,
+  1521
+ ],
+ [
+  "C133392424",
+  "Vickers hardness test",
+  3,
+  26681,
+  7594
+ ],
+ [
+  "C96288455",
+  "Austenite",
+  3,
+  105657,
+  35888
+ ],
+ [
+  "C61427134",
+  "Sputter deposition",
+  4,
+  84172,
+  34488
+ ],
+ [
+  "C500440979",
+  "Curie–Weiss law",
+  4,
+  4781,
+  1087
+ ],
+ [
+  "C75806775",
+  "Electron tomography",
+  4,
+  7072,
+  1484
+ ],
+ [
+  "C26953177",
+  "Monocrystalline silicon",
+  3,
+  17001,
+  4958
+ ],
+ [
+  "C205309187",
+  "Coherent anti-Stokes Raman spectroscopy",
+  4,
+  10042,
+  2316
+ ],
+ [
+  "C2729557",
+  "Percolation threshold",
+  3,
+  22050,
+  5668
+ ],
+ [
+  "C29169072",
+  "Quantum well",
+  3,
+  77797,
+  22162
+ ],
+ [
+  "C31625292",
+  "Electroluminescence",
+  3,
+  41312,
+  16090
+ ],
+ [
+  "C81710450",
+  "Equiaxed crystals",
+  3,
+  19026,
+  5094
+ ],
+ [
+  "C2778450782",
+  "Powder coating",
+  3,
+  5168,
+  1515
+ ],
+ [
+  "C169573571",
+  "Raman scattering",
+  3,
+  100423,
+  26924
+ ],
+ [
+  "C177367955",
+  "Carbon nanofiber",
+  3,
+  22068,
+  7409
+ ],
+ [
+  "C98456152",
+  "Pozzolanic reaction",
+  5,
+  5800,
+  1243
+ ],
+ [
+  "C73170135",
+  "Diffusionless transformation",
+  4,
+  21025,
+  6828
+ ],
+ [
+  "C49241924",
+  "Dip-coating",
+  3,
+  5009,
+  1832
+ ],
+ [
+  "C123671423",
+  "Contact resistance",
+  3,
+  23984,
+  8315
+ ],
+ [
+  "C2780965675",
+  "Polyimide",
+  3,
+  40672,
+  13922
+ ],
+ [
+  "C2776955867",
+  "Cement kiln",
+  3,
+  3487,
+  875
+ ],
+ [
+  "C16115445",
+  "Schottky barrier",
+  3,
+  37844,
+  11545
+ ],
+ [
+  "C140009343",
+  "Alonizing",
+  3,
+  4469,
+  1100
+ ],
+ [
+  "C2776276667",
+  "Glass-ceramic",
+  3,
+  8060,
+  3021
+ ],
+ [
+  "C2781371449",
+  "Galvanic corrosion",
+  3,
+  7115,
+  1792
+ ],
+ [
+  "C182762160",
+  "Pyroelectricity",
+  4,
+  11675,
+  3553
+ ],
+ [
+  "C104819515",
+  "Colloidal gold",
+  3,
+  76877,
+  25835
+ ],
+ [
+  "C68801617",
+  "Electrolyte",
+  3,
+  524632,
+  110465
+ ],
+ [
+  "C90291627",
+  "Optical properties of carbon nanotubes",
+  4,
+  6005,
+  3980
+ ],
+ [
+  "C51286037",
+  "Photoemission spectroscopy",
+  3,
+  23361,
+  5596
+ ],
+ [
+  "C2780389399",
+  "Silicon-germanium",
+  3,
+  5346,
+  2682
+ ],
+ [
+  "C186801447",
+  "Carbon nanotube metal matrix composites",
+  4,
+  2289,
+  1106
+ ],
+ [
+  "C97274863",
+  "Dissipation factor",
+  3,
+  13822,
+  4792
+ ],
+ [
+  "C32546565",
+  "Magnetization",
+  3,
+  337190,
+  98820
+ ],
+ [
+  "C2777514341",
+  "Salt spray test",
+  3,
+  4185,
+  1278
+ ],
+ [
+  "C2781217719",
+  "Glaze",
+  3,
+  9987,
+  2406
+ ],
+ [
+  "C2778547858",
+  "Ingot",
+  3,
+  15527,
+  5548
+ ],
+ [
+  "C115196108",
+  "Spin coating",
+  3,
+  15796,
+  4012
+ ],
+ [
+  "C2777402863",
+  "Anatase",
+  4,
+  43271,
+  15333
+ ],
+ [
+  "C2776196969",
+  "Soil cement",
+  3,
+  3493,
+  981
+ ],
+ [
+  "C70401718",
+  "Dielectric strength",
+  3,
+  13756,
+  3897
+ ],
+ [
+  "C5701217",
+  "Pearlite",
+  4,
+  10191,
+  3745
+ ],
+ [
+  "C102267420",
+  "Izod impact strength test",
+  3,
+  39033,
+  9417
+ ],
+ [
+  "C2779700590",
+  "Manganite",
+  3,
+  10188,
+  5051
+ ],
+ [
+  "C2779229422",
+  "Austenitic stainless steel",
+  3,
+  29613,
+  8021
+ ],
+ [
+  "C98390173",
+  "Grain growth",
+  3,
+  29749,
+  6051
+ ],
+ [
+  "C165720898",
+  "Indentation hardness",
+  3,
+  94785,
+  23859
+ ],
+ [
+  "C63648874",
+  "Curie temperature",
+  3,
+  52345,
+  15538
+ ],
+ [
+  "C53524968",
+  "Resist",
+  3,
+  64231,
+  26904
+ ],
+ [
+  "C2985301194",
+  "Tensile strain",
+  3,
+  8253,
+  1935
+ ],
+ [
+  "C14631669",
+  "Dynamic light scattering",
+  3,
+  44143,
+  13012
+ ],
+ [
+  "C2776390347",
+  "Amorphous silicon",
+  4,
+  37259,
+  14680
+ ],
+ [
+  "C58916441",
+  "Carbon nanotube field-effect transistor",
+  5,
+  5309,
+  2244
+ ],
+ [
+  "C2776797782",
+  "Magnesium alloy",
+  3,
+  35048,
+  13002
+ ],
+ [
+  "C87359718",
+  "Thin-film transistor",
+  3,
+  74667,
+  30068
+ ],
+ [
+  "C146427324",
+  "Mechanical properties of carbon nanotubes",
+  4,
+  3395,
+  1985
+ ],
+ [
+  "C2779720300",
+  "Pitting corrosion",
+  3,
+  23791,
+  5647
+ ],
+ [
+  "C2780165375",
+  "PLGA",
+  3,
+  22004,
+  5186
+ ],
+ [
+  "C44228677",
+  "Polymerization",
+  3,
+  412911,
+  112255
+ ],
+ [
+  "C2778871202",
+  "Gallium nitride",
+  3,
+  35227,
+  11648
+ ],
+ [
+  "C132319479",
+  "Proton exchange membrane fuel cell",
+  3,
+  62908,
+  15059
+ ],
+ [
+  "C168651791",
+  "Permittivity",
+  3,
+  78459,
+  24436
+ ],
+ [
+  "C123609680",
+  "Cubic zirconia",
+  3,
+  71088,
+  25274
+ ],
+ [
+  "C96410337",
+  "Yttria-stabilized zirconia",
+  4,
+  25389,
+  11089
+ ],
+ [
+  "C2778891590",
+  "Bone cement",
+  3,
+  12334,
+  3580
+ ],
+ [
+  "C123408415",
+  "Cavity magnetron",
+  4,
+  26923,
+  9667
+ ],
+ [
+  "C205200001",
+  "Schottky diode",
+  3,
+  48278,
+  14609
+ ],
+ [
+  "C2776871784",
+  "Hydrothermal synthesis",
+  3,
+  41773,
+  13514
+ ],
+ [
+  "C172658604",
+  "Hot working",
+  3,
+  20208,
+  5684
+ ],
+ [
+  "C21799368",
+  "Near-field scanning optical microscope",
+  4,
+  5898,
+  2932
+ ],
+ [
+  "C100083437",
+  "Low-energy electron diffraction",
+  4,
+  7952,
+  2264
+ ],
+ [
+  "C68928338",
+  "Adhesive",
+  3,
+  217284,
+  63124
+ ],
+ [
+  "C2777048131",
+  "Laser diode",
+  3,
+  29066,
+  9056
+ ],
+ [
+  "C123266903",
+  "Multiferroics",
+  4,
+  21948,
+  7253
+ ],
+ [
+  "C44255700",
+  "Hardening (computing)",
+  3,
+  97818,
+  27423
+ ],
+ [
+  "C37167619",
+  "Micromechanics",
+  3,
+  19214,
+  5214
+ ],
+ [
+  "C38347018",
+  "Plasma-enhanced chemical vapor deposition",
+  3,
+  19462,
+  5518
+ ],
+ [
+  "C143025027",
+  "Gloss (optics)",
+  3,
+  12650,
+  3166
+ ],
+ [
+  "C53143962",
+  "Silicon on insulator",
+  3,
+  42481,
+  20489
+ ],
+ [
+  "C150759737",
+  "OLED",
+  3,
+  43643,
+  17149
+ ],
+ [
+  "C10165471",
+  "Localized surface plasmon",
+  4,
+  14964,
+  3682
+ ],
+ [
+  "C33163612",
+  "Slope efficiency",
+  4,
+  7602,
+  1521
+ ],
+ [
+  "C69544855",
+  "Atomic layer deposition",
+  3,
+  33761,
+  8327
+ ],
+ [
+  "C202752663",
+  "Gas dynamic cold spray",
+  3,
+  9463,
+  3393
+ ],
+ [
+  "C110738630",
+  "Epitaxy",
+  3,
+  201725,
+  76191
+ ],
+ [
+  "C132612359",
+  "Lattice constant",
+  3,
+  65372,
+  15919
+ ],
+ [
+  "C114874019",
+  "Simulated body fluid",
+  3,
+  14745,
+  4305
+ ],
+ [
+  "C44125496",
+  "Bainite",
+  4,
+  20485,
+  7934
+ ],
+ [
+  "C2778760603",
+  "Stress corrosion cracking",
+  3,
+  26595,
+  6523
+ ],
+ [
+  "C194760766",
+  "Nitride",
+  3,
+  99321,
+  29774
+ ],
+ [
+  "C197751951",
+  "Surface layer",
+  3,
+  39036,
+  9322
+ ],
+ [
+  "C2781089209",
+  "Corrosion fatigue",
+  3,
+  8343,
+  2155
+ ],
+ [
+  "C513967374",
+  "Erbium",
+  3,
+  20865,
+  6816
+ ],
+ [
+  "C183152904",
+  "Blueshift",
+  3,
+  11669,
+  4471
+ ],
+ [
+  "C86171150",
+  "Brazing",
+  3,
+  18075,
+  5545
+ ],
+ [
+  "C134646822",
+  "Cermet",
+  3,
+  12210,
+  4323
+ ],
+ [
+  "C2775899781",
+  "Portlandite",
+  4,
+  5578,
+  1121
+ ],
+ [
+  "C39546656",
+  "Diffractometer",
+  3,
+  24094,
+  5481
+ ],
+ [
+  "C2780901251",
+  "Silicide",
+  3,
+  15368,
+  4914
+ ],
+ [
+  "C130472188",
+  "Reactive-ion etching",
+  4,
+  21796,
+  9051
+ ],
+ [
+  "C21651689",
+  "Fiber optic sensor",
+  3,
+  100325,
+  24880
+ ],
+ [
+  "C32424582",
+  "Dangling bond",
+  3,
+  10723,
+  3271
+ ],
+ [
+  "C2779159579",
+  "Barium titanate",
+  3,
+  13645,
+  3326
+ ],
+ [
+  "C22423302",
+  "Sputtering",
+  3,
+  152010,
+  58096
+ ],
+ [
+  "C47519245",
+  "Metal foam",
+  3,
+  12942,
+  2630
+ ],
+ [
+  "C66825105",
+  "Sheet resistance",
+  3,
+  20940,
+  6920
+ ],
+ [
+  "C2780204790",
+  "Dielectric resonator",
+  3,
+  8797,
+  2447
+ ],
+ [
+  "C2779105228",
+  "Silicon oxide",
+  4,
+  9131,
+  3813
+ ],
+ [
+  "C18355248",
+  "Diffraction efficiency",
+  3,
+  18620,
+  5061
+ ],
+ [
+  "C545659032",
+  "Ytterbium",
+  3,
+  16870,
+  4756
+ ],
+ [
+  "C100460472",
+  "Etching (microfabrication)",
+  3,
+  124169,
+  46086
+ ],
+ [
+  "C121545928",
+  "Colossal magnetoresistance",
+  4,
+  7197,
+  2378
+ ],
+ [
+  "C2986736532",
+  "Dielectric permittivity",
+  4,
+  8136,
+  2349
+ ],
+ [
+  "C2779748020",
+  "Raman laser",
+  4,
+  3628,
+  1257
+ ],
+ [
+  "C72045907",
+  "Carbon nanotube supported catalyst",
+  4,
+  3822,
+  2193
+ ],
+ [
+  "C2780565262",
+  "Polycrystalline silicon",
+  4,
+  13280,
+  4675
+ ],
+ [
+  "C169010117",
+  "Dynamic recrystallization",
+  4,
+  19794,
+  5253
+ ],
+ [
+  "C179133402",
+  "6063 aluminium alloy",
+  3,
+  5953,
+  1270
+ ],
+ [
+  "C143904697",
+  "Carbon nanobud",
+  5,
+  1798,
+  1112
+ ],
+ [
+  "C2780289051",
+  "Nial",
+  4,
+  9490,
+  3389
+ ],
+ [
+  "C32737372",
+  "Indium tin oxide",
+  3,
+  28967,
+  7466
+ ],
+ [
+  "C2781128178",
+  "Lead zirconate titanate",
+  4,
+  11919,
+  5407
+ ],
+ [
+  "C108406538",
+  "Anti-reflective coating",
+  3,
+  6467,
+  1610
+ ],
+ [
+  "C550623735",
+  "Germanium",
+  3,
+  64737,
+  16777
+ ],
+ [
+  "C2986665194",
+  "Silicon nanowires",
+  3,
+  7036,
+  2961
+ ],
+ [
+  "C33574316",
+  "Passivation",
+  3,
+  69830,
+  18300
+ ],
+ [
+  "C56202322",
+  "Tunnel magnetoresistance",
+  3,
+  7755,
+  2216
+ ],
+ [
+  "C31499863",
+  "Silver nanoparticle",
+  3,
+  63730,
+  13164
+ ],
+ [
+  "C154267886",
+  "Carbon nanotube quantum dot",
+  4,
+  3471,
+  2416
+ ],
+ [
+  "C27461994",
+  "Selected area diffraction",
+  3,
+  9037,
+  4138
+ ],
+ [
+  "C26573533",
+  "Ferromagnetic material properties",
+  4,
+  4707,
+  1311
+ ],
+ [
+  "C82776694",
+  "Mesoporous material",
+  3,
+  126787,
+  30691
+ ],
+ [
+  "C92621854",
+  "Hydrogen embrittlement",
+  3,
+  17080,
+  3512
+ ],
+ [
+  "C3792809",
+  "Molecular beam epitaxy",
+  4,
+  56040,
+  20695
+ ],
+ [
+  "C2779936157",
+  "Base oil",
+  3,
+  9054,
+  2987
+ ],
+ [
+  "C2776052592",
+  "Ettringite",
+  4,
+  9032,
+  2091
+ ],
+ [
+  "C119423029",
+  "Silicon photonics",
+  3,
+  26373,
+  5770
+ ],
+ [
+  "C23792430",
+  "Superparamagnetism",
+  4,
+  25601,
+  6309
+ ],
+ [
+  "C172385210",
+  "Transistor",
+  3,
+  372002,
+  114900
+ ],
+ [
+  "C37982897",
+  "Pulsed laser deposition",
+  3,
+  48068,
+  16845
+ ],
+ [
+  "C76804077",
+  "Differential thermal analysis",
+  3,
+  23090,
+  7645
+ ],
+ [
+  "C16317505",
+  "High-κ dielectric",
+  3,
+  15327,
+  7287
+ ],
+ [
+  "C47566043",
+  "Ceramic matrix composite",
+  3,
+  15264,
+  3672
+ ],
+ [
+  "C2775891822",
+  "Electrophoretic deposition",
+  3,
+  7822,
+  3016
+ ],
+ [
+  "C5667319",
+  "Metal–semiconductor junction",
+  4,
+  5434,
+  1623
+ ],
+ [
+  "C2781099003",
+  "High-temperature corrosion",
+  3,
+  11543,
+  2452
+ ],
+ [
+  "C2780021121",
+  "Portland cement",
+  3,
+  75697,
+  17715
+ ],
+ [
+  "C149669645",
+  "Thermal spraying",
+  3,
+  25553,
+  9844
+ ],
+ [
+  "C80086925",
+  "Nanocrystalline silicon",
+  5,
+  8180,
+  3720
+ ],
+ [
+  "C7082614",
+  "Calcination",
+  3,
+  106765,
+  24943
+ ],
+ [
+  "C193016168",
+  "Scanning transmission electron microscopy",
+  3,
+  27804,
+  6164
+ ],
+ [
+  "C84838300",
+  "Grain boundary strengthening",
+  4,
+  13063,
+  3761
+ ],
+ [
+  "C27501479",
+  "Intermetallic",
+  3,
+  99679,
+  31226
+ ],
+ [
+  "C6840138",
+  "Crystal twinning",
+  3,
+  29788,
+  7723
+ ],
+ [
+  "C102404424",
+  "Chemical state",
+  3,
+  5975,
+  1714
+ ],
+ [
+  "C200096950",
+  "Reflection high-energy electron diffraction",
+  4,
+  13843,
+  2904
+ ],
+ [
+  "C2777387946",
+  "Aluminate",
+  3,
+  11366,
+  3482
+ ],
+ [
+  "C161368742",
+  "High-resolution transmission electron microscopy",
+  3,
+  39606,
+  17111
+ ],
+ [
+  "C2780924660",
+  "Tin oxide",
+  3,
+  20270,
+  4655
+ ],
+ [
+  "C79090758",
+  "Ferroelectricity",
+  3,
+  158909,
+  56949
+ ],
+ [
+  "C106597312",
+  "Selective chemistry of single-walled nanotubes",
+  5,
+  1876,
+  1094
+ ],
+ [
+  "C33947775",
+  "Elongation",
+  3,
+  93787,
+  27914
+ ],
+ [
+  "C2781436864",
+  "Mullite",
+  3,
+  11710,
+  4134
+ ],
+ [
+  "C182508753",
+  "Tensile testing",
+  3,
+  76432,
+  15714
+ ],
+ [
+  "C175997439",
+  "Superplasticity",
+  3,
+  12145,
+  2964
+ ],
+ [
+  "C2780856220",
+  "Titanate",
+  3,
+  16580,
+  7137
+ ],
+ [
+  "C2992207750",
+  "Uniaxial tension",
+  3,
+  8009,
+  2036
+ ],
+ [
+  "C51807945",
+  "Electroplating",
+  3,
+  39979,
+  15483
+ ],
+ [
+  "C89448510",
+  "Dielectric barrier discharge",
+  3,
+  19120,
+  4979
+ ],
+ [
+  "C198865614",
+  "Carrier lifetime",
+  3,
+  20552,
+  4496
+ ],
+ [
+  "C49133459",
+  "Ultraviolet photoelectron spectroscopy",
+  3,
+  4574,
+  1296
+ ],
+ [
+  "C2777949652",
+  "Ferroelectric ceramics",
+  4,
+  9277,
+  3187
+ ],
+ [
+  "C2779054714",
+  "Water–cement ratio",
+  3,
+  7367,
+  1784
+ ],
+ [
+  "C147438087",
+  "Energy-dispersive X-ray spectroscopy",
+  3,
+  22422,
+  5630
+ ],
+ [
+  "C175665537",
+  "Metalorganic vapour phase epitaxy",
+  4,
+  38746,
+  16018
+ ],
+ [
+  "C77017923",
+  "Optical microscope",
+  3,
+  91838,
+  25057
+ ],
+ [
+  "C22016385",
+  "Anodizing",
+  3,
+  26102,
+  10109
+ ],
+ [
+  "C166972891",
+  "Gate dielectric",
+  4,
+  16626,
+  7610
+ ],
+ [
+  "C200274948",
+  "Electron-beam lithography",
+  4,
+  26958,
+  11145
+ ],
+ [
+  "C145922259",
+  "Composite laminates",
+  3,
+  27358,
+  6841
+ ],
+ [
+  "C140013486",
+  "Acrylic resin",
+  3,
+  19778,
+  4956
+ ],
+ [
+  "C192757587",
+  "Superplasticizer",
+  3,
+  11916,
+  2393
+ ],
+ [
+  "C125938697",
+  "Magnetic semiconductor",
+  3,
+  16838,
+  5473
+ ],
+ [
+  "C2778560533",
+  "Carbon steel",
+  3,
+  53391,
+  14178
+ ],
+ [
+  "C2778889443",
+  "Iron oxide nanoparticles",
+  3,
+  14982,
+  3881
+ ],
+ [
+  "C123266363",
+  "Amorphous metal",
+  3,
+  46512,
+  14260
+ ],
+ [
+  "C138230450",
+  "Ohmic contact",
+  3,
+  32921,
+  9572
+ ],
+ [
+  "C191952053",
+  "Dopant",
+  3,
+  93789,
+  29309
+ ],
+ [
+  "C75937256",
+  "Carbon film",
+  3,
+  20199,
+  8749
+ ],
+ [
+  "C123380192",
+  "Diamond-like carbon",
+  3,
+  10262,
+  4786
+ ],
+ [
+  "C47908070",
+  "Grain boundary",
+  3,
+  154828,
+  42017
+ ],
+ [
+  "C39693636",
+  "Bragg's law",
+  3,
+  13774,
+  3069
+ ],
+ [
+  "C91066073",
+  "Dielectric loss",
+  3,
+  48519,
+  12387
+ ],
+ [
+  "C178187954",
+  "Electron energy loss spectroscopy",
+  3,
+  13421,
+  3106
+ ],
+ [
+  "C77835500",
+  "Pozzolan",
+  4,
+  17589,
+  3649
+ ],
+ [
+  "C8953137",
+  "Titanium alloy",
+  3,
+  75759,
+  17678
+ ],
+ [
+  "C27805521",
+  "Electron backscatter diffraction",
+  3,
+  37382,
+  8097
+ ],
+ [
+  "C95914496",
+  "Exchange bias",
+  5,
+  8153,
+  1996
+ ],
+ [
+  "C2777882336",
+  "Boehmite",
+  3,
+  5064,
+  1597
+ ],
+ [
+  "C87023908",
+  "Magnetic nanoparticles",
+  3,
+  69659,
+  20190
+ ],
+ [
+  "C52859227",
+  "Electrochemistry",
+  3,
+  941519,
+  188910
+ ]
+]
