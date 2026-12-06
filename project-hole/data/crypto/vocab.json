@@ -1,0 +1,527 @@
+[
+ [
+  "C2779687700",
+  "Blockchain",
+  2,
+  111198,
+  4480
+ ],
+ [
+  "C180706569",
+  "Cryptocurrency",
+  2,
+  47484,
+  0
+ ],
+ [
+  "C58053490",
+  "Quantum computer",
+  3,
+  129081,
+  2828
+ ],
+ [
+  "C2779950589",
+  "Smart contract",
+  3,
+  14726,
+  0
+ ],
+ [
+  "C137660015",
+  "Lattice-based cryptography",
+  5,
+  1580,
+  0
+ ],
+ [
+  "C95466800",
+  "Quantum key distribution",
+  3,
+  21457,
+  2625
+ ],
+ [
+  "C118463975",
+  "Digital signature",
+  3,
+  35746,
+  6918
+ ],
+ [
+  "C18396474",
+  "Secure multi-party computation",
+  3,
+  9065,
+  4515
+ ],
+ [
+  "C35181327",
+  "Key encapsulation",
+  5,
+  2673,
+  1156
+ ],
+ [
+  "C21564112",
+  "Authentication protocol",
+  3,
+  22705,
+  5068
+ ],
+ [
+  "C47750902",
+  "Key size",
+  4,
+  3485,
+  1655
+ ],
+ [
+  "C173259116",
+  "Discrete logarithm",
+  4,
+  8125,
+  2477
+ ],
+ [
+  "C515488857",
+  "Financial cryptography",
+  4,
+  1776,
+  1037
+ ],
+ [
+  "C57795399",
+  "Deterministic encryption",
+  4,
+  3792,
+  1208
+ ],
+ [
+  "C7646194",
+  "Attribute-based encryption",
+  4,
+  9548,
+  2236
+ ],
+ [
+  "C191197275",
+  "Session key",
+  3,
+  5799,
+  1271
+ ],
+ [
+  "C181149355",
+  "Cryptanalysis",
+  3,
+  14249,
+  8310
+ ],
+ [
+  "C39217717",
+  "Hardware security module",
+  3,
+  4869,
+  2673
+ ],
+ [
+  "C92717368",
+  "Plaintext",
+  3,
+  11696,
+  4110
+ ],
+ [
+  "C105322999",
+  "Key space",
+  3,
+  3879,
+  1815
+ ],
+ [
+  "C71743495",
+  "Power analysis",
+  3,
+  8498,
+  4959
+ ],
+ [
+  "C93974786",
+  "Ciphertext",
+  3,
+  18329,
+  5301
+ ],
+ [
+  "C6295992",
+  "Cryptosystem",
+  3,
+  22100,
+  14127
+ ],
+ [
+  "C205009425",
+  "Forward secrecy",
+  4,
+  3621,
+  1123
+ ],
+ [
+  "C135530808",
+  "Key-agreement protocol",
+  5,
+  2821,
+  1049
+ ],
+ [
+  "C148730421",
+  "Encryption",
+  2,
+  255411,
+  72595
+ ],
+ [
+  "C82424418",
+  "Linear cryptanalysis",
+  4,
+  3221,
+  2365
+ ],
+ [
+  "C178489894",
+  "Cryptography",
+  2,
+  250396,
+  152746
+ ],
+ [
+  "C36123800",
+  "Differential cryptanalysis",
+  4,
+  4096,
+  2824
+ ],
+ [
+  "C94520183",
+  "Advanced Encryption Standard",
+  3,
+  10905,
+  5288
+ ],
+ [
+  "C163173736",
+  "Key generation",
+  3,
+  9614,
+  3946
+ ],
+ [
+  "C92950451",
+  "Stream cipher",
+  3,
+  10094,
+  5947
+ ],
+ [
+  "C40404285",
+  "Merkle signature scheme",
+  5,
+  3489,
+  922
+ ],
+ [
+  "C11045955",
+  "ElGamal encryption",
+  4,
+  2970,
+  1032
+ ],
+ [
+  "C158215988",
+  "40-bit encryption",
+  3,
+  7013,
+  1776
+ ],
+ [
+  "C49289754",
+  "Side channel attack",
+  3,
+  12405,
+  8351
+ ],
+ [
+  "C71247151",
+  "Transposition cipher",
+  5,
+  2350,
+  1177
+ ],
+ [
+  "C32049820",
+  "Modular arithmetic",
+  3,
+  4280,
+  1135
+ ],
+ [
+  "C17886624",
+  "Key management",
+  3,
+  14449,
+  4846
+ ],
+ [
+  "C106544461",
+  "Block cipher",
+  3,
+  17931,
+  11062
+ ],
+ [
+  "C46905813",
+  "56-bit encryption",
+  4,
+  5523,
+  1500
+ ],
+ [
+  "C184685986",
+  "Multiple encryption",
+  3,
+  8349,
+  2101
+ ],
+ [
+  "C152763109",
+  "Modular exponentiation",
+  4,
+  2233,
+  1092
+ ],
+ [
+  "C2780221543",
+  "Cipher",
+  3,
+  16085,
+  7839
+ ],
+ [
+  "C99674996",
+  "Key exchange",
+  4,
+  13002,
+  4037
+ ],
+ [
+  "C108277079",
+  "Post-quantum cryptography",
+  4,
+  2456,
+  1107
+ ],
+ [
+  "C3087436",
+  "Secret sharing",
+  3,
+  14743,
+  9950
+ ],
+ [
+  "C160333310",
+  "Key distribution",
+  4,
+  9877,
+  4392
+ ],
+ [
+  "C54569210",
+  "Probabilistic encryption",
+  3,
+  9205,
+  2921
+ ],
+ [
+  "C2779072331",
+  "Visual cryptography",
+  4,
+  3090,
+  2459
+ ],
+ [
+  "C33884865",
+  "Cryptographic protocol",
+  3,
+  48995,
+  21888
+ ],
+ [
+  "C126954023",
+  "Neural cryptography",
+  4,
+  1645,
+  1142
+ ],
+ [
+  "C65302260",
+  "Symmetric-key algorithm",
+  4,
+  10109,
+  4243
+ ],
+ [
+  "C45737032",
+  "S-box",
+  4,
+  3068,
+  2122
+ ],
+ [
+  "C18899389",
+  "Blind signature",
+  4,
+  7089,
+  2322
+ ],
+ [
+  "C8643368",
+  "Physical unclonable function",
+  3,
+  3994,
+  2308
+ ],
+ [
+  "C94284585",
+  "Random oracle",
+  4,
+  10656,
+  3179
+ ],
+ [
+  "C158338273",
+  "Homomorphic encryption",
+  3,
+  18538,
+  3856
+ ],
+ [
+  "C64119674",
+  "Running key cipher",
+  4,
+  3785,
+  2037
+ ],
+ [
+  "C176329583",
+  "Zero-knowledge proof",
+  3,
+  6482,
+  2931
+ ],
+ [
+  "C155527597",
+  "Signcryption",
+  4,
+  3497,
+  972
+ ],
+ [
+  "C167615521",
+  "Elliptic curve cryptography",
+  4,
+  12754,
+  6701
+ ],
+ [
+  "C144901912",
+  "Quantum cryptography",
+  4,
+  18062,
+  5952
+ ],
+ [
+  "C141492731",
+  "Message authentication code",
+  3,
+  14817,
+  6080
+ ],
+ [
+  "C166501710",
+  "Client-side encryption",
+  4,
+  6488,
+  1416
+ ],
+ [
+  "C132161212",
+  "Homomorphic secret sharing",
+  4,
+  3980,
+  2853
+ ],
+ [
+  "C19150895",
+  "ID-based cryptography",
+  5,
+  1617,
+  1077
+ ],
+ [
+  "C7608002",
+  "Cryptographic hash function",
+  3,
+  9338,
+  3934
+ ],
+ [
+  "C197966572",
+  "Elliptic Curve Digital Signature Algorithm",
+  5,
+  5386,
+  2415
+ ],
+ [
+  "C124968333",
+  "Schnorr signature",
+  5,
+  3465,
+  988
+ ],
+ [
+  "C15927051",
+  "Cryptographic primitive",
+  4,
+  22603,
+  9737
+ ],
+ [
+  "C2984195096",
+  "Public key cryptosystem",
+  4,
+  2202,
+  1102
+ ],
+ [
+  "C147977885",
+  "On-the-fly encryption",
+  3,
+  8454,
+  2070
+ ],
+ [
+  "C203062551",
+  "Public-key cryptography",
+  3,
+  100872,
+  36711
+ ],
+ [
+  "C73468433",
+  "Hybrid cryptosystem",
+  4,
+  6263,
+  2583
+ ]
+]

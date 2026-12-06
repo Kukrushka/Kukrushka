@@ -58,8 +58,8 @@ def levels(ids):
             out[c["id"].split("/")[-1]] = (c["display_name"], int(c["level"]), int(c["works_count"]))
     return out
 
-def group(filt):
-    d = get(f"{API}/works?filter={filt},publication_year:2000-2014&group_by=concepts.id&per_page=200")
+def group(filt, years="2000-2014"):
+    d = get(f"{API}/works?filter={filt},publication_year:{years}&group_by=concepts.id&per_page=200")
     return {g["key"].split("/")[-1]: g["count"] for g in d["group_by"]}
 
 def ranks(s):
@@ -91,26 +91,30 @@ class Field:
     # ------------------------------------------------------------ 1. словарь
     def vocab(self):
         seed = self.a.seed
-        top = group(f"concepts.id:{seed}")
+        yrs = self.a.vocab_years
+        top = group(f"concepts.id:{seed}", yrs)
         lv = levels(list(top))
         subs = [c for c in top if lv.get(c, ("", 0, 0))[1] in (1, 2) and top[c] / max(1, lv[c][2]) >= 0.25]
         field_count = dict(top)
         for s in subs:
-            for c, n in group(f"concepts.id:{s},concepts.id:{seed}").items():
+            for c, n in group(f"concepts.id:{s},concepts.id:{seed}", yrs).items():
                 field_count[c] = max(field_count.get(c, 0), n)
-        lv.update(levels([c for c in field_count if c not in lv]))
-        voc = [(c, *lv[c], field_count[c]) for c in field_count if c in lv and lv[c][1] >= 3
+        forced = [c for c in (self.a.include or "").split(",") if c]
+        lv.update(levels([c for c in set(field_count) | set(forced) if c not in lv]))
+        voc = [(c, *lv[c], field_count[c]) for c in field_count if c in lv and lv[c][1] >= self.a.min_level
                and field_count[c] >= self.a.min_works and field_count[c] / max(1, lv[c][2]) >= 0.2
                and not STOP.search(lv[c][0]) and lv[c][0] not in GENERIC]
         voc.sort(key=lambda t: t[0])
-        random.Random(self.a.rng).shuffle(voc)  # порядок фиксируется зерном до любого взгляда на пары
+        random.Random(self.a.rng).shuffle(voc)
+        have = {t[0] for t in voc}
+        voc = [(c, *lv[c], field_count.get(c, 0)) for c in forced if c in lv and c not in have] + voc  # заранее выбранные ключевые понятия  # порядок фиксируется зерном до любого взгляда на пары
         jsave(voc, self.p("vocab.json"))
         self.say(f"[vocab] подобластей: {len(subs)}; понятий в словаре: {len(voc)}")
 
     # ------------------------------------------------------------ 2. предрегистрация
     def prereg(self):
         voc = jload(self.p("vocab.json"))[: self.a.n]
-        pre = {"область": self.a.field, "seed": self.a.seed, "дата": time.strftime("%Y-%m-%d"),
+        pre = {"область": self.a.field, "seed": self.a.seed, "дата": time.strftime("%Y-%m-%d"), "словарь": vars(self.a),
                "прошлое": "2000-2014", "разрыв": "2015-2016", "будущее": "2017-2024",
                "дыра": "<= 2 совместных статей в окне прошлого", "ребро": ">= 5 совместных статей в окне прошлого",
                "открытие": ">= 10 совместных статей за 2017-2024",
@@ -246,6 +250,9 @@ def main():
     ap.add_argument("--seed", help="ID понятия области в OpenAlex, например C192562407 (Materials science)")
     ap.add_argument("--n", type=int, default=300, help="число понятий")
     ap.add_argument("--min-works", type=int, default=3000, help="минимум статей понятия в области за 2000-2014")
+    ap.add_argument("--vocab-years", default="2000-2014", help="годы для словаря")
+    ap.add_argument("--min-level", type=int, default=3, help="минимальный уровень понятия OpenAlex")
+    ap.add_argument("--include", help="ID понятий, которые включить обязательно, через запятую")
     ap.add_argument("--rng", type=int, default=2016, help="зерно случайного выбора понятий")
     a = ap.parse_args(); f = Field(a)
     steps = ["vocab", "prereg", "fetch", "backtest", "forecast", "check"] if a.step == "run" else [a.step]
