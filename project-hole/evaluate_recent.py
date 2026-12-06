@@ -2,7 +2,7 @@
 import json, hashlib, math
 import numpy as np
 plan_s = open("data/forecast_2025_2026.json").read()
-rows = json.load(open("data/forecast_rows.json")); rec = json.load(open("data/recent_2025_2026.json"))
+rows = json.load(__import__("gzip").open("data/forecast_rows.json.gz")); rec = json.load(__import__("gzip").open("data/recent_2025_2026.json.gz"))
 out = []
 names = {l.split(" ", 1)[0]: l.split(" ", 1)[1] for l in json.load(open("data/prereg_300.json"))["понятия"]}
 def say(s=""): print(s); out.append(s)

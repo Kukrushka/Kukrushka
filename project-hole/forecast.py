@@ -26,5 +26,5 @@ plan = {
 }
 s = json.dumps(plan, ensure_ascii=False, sort_keys=True, indent=1)
 open("data/forecast_2025_2026.json", "w").write(s)
-json.dump(rows, open("data/forecast_rows.json", "w"), ensure_ascii=False)
+json.dump(rows, __import__("gzip").open("data/forecast_rows.json.gz", "wt"), ensure_ascii=False)
 print("дыр на 2024 год:", len(holes), "| ПЕЧАТЬ ПРОГНОЗА:", hashlib.sha256(s.encode()).hexdigest())
