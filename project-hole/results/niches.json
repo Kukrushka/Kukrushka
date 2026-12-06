@@ -1,0 +1,402 @@
+[
+ {
+  "tag": "ИИ",
+  "a": "Language model",
+  "b": "Segmentation-based object categorization",
+  "papers": 24,
+  "old": 0,
+  "repos": 0,
+  "repos_2025": 0,
+  "score": 24.0
+ },
+ {
+  "tag": "ИИ",
+  "a": "Adaptive control",
+  "b": "Cognitive neuroscience of visual object recognition",
+  "papers": 23,
+  "old": 1,
+  "repos": 0,
+  "repos_2025": 0,
+  "score": 23.0
+ },
+ {
+  "tag": "ИИ",
+  "a": "Neuromorphic engineering",
+  "b": "Image quality",
+  "papers": 22,
+  "old": 2,
+  "repos": 0,
+  "repos_2025": 0,
+  "score": 22.0
+ },
+ {
+  "tag": "ИИ",
+  "a": "Language model",
+  "b": "Scale-space segmentation",
+  "papers": 33,
+  "old": 0,
+  "repos": 2,
+  "repos_2025": 2,
+  "score": 11.0
+ },
+ {
+  "tag": "ИИ",
+  "a": "Neuromorphic engineering",
+  "b": "Adaptive neuro fuzzy inference system",
+  "papers": 21,
+  "old": 2,
+  "repos": 1,
+  "repos_2025": 0,
+  "score": 10.5
+ },
+ {
+  "tag": "ИИ",
+  "a": "Spectral clustering",
+  "b": "Fault detection and isolation",
+  "papers": 24,
+  "old": 0,
+  "repos": 2,
+  "repos_2025": 1,
+  "score": 8.0
+ },
+ {
+  "tag": "ИИ",
+  "a": "Language model",
+  "b": "Fuzzy control system",
+  "papers": 33,
+  "old": 1,
+  "repos": 5,
+  "repos_2025": 3,
+  "score": 5.5
+ },
+ {
+  "tag": "ИИ",
+  "a": "Fault detection and isolation",
+  "b": "Probabilistic forecasting",
+  "papers": 22,
+  "old": 0,
+  "repos": 4,
+  "repos_2025": 4,
+  "score": 4.4
+ },
+ {
+  "tag": "ИИ",
+  "a": "Adaptive control",
+  "b": "Bayes' theorem",
+  "papers": 44,
+  "old": 1,
+  "repos": 11,
+  "repos_2025": 2,
+  "score": 3.6666666666666665
+ },
+ {
+  "tag": "ИИ",
+  "a": "Feature engineering",
+  "b": "Fuzzy control system",
+  "papers": 26,
+  "old": 2,
+  "repos": 7,
+  "repos_2025": 4,
+  "score": 3.25
+ },
+ {
+  "tag": "ИИ",
+  "a": "Naive Bayes classifier",
+  "b": "Model predictive control",
+  "papers": 21,
+  "old": 2,
+  "repos": 8,
+  "repos_2025": 1,
+  "score": 2.3333333333333335
+ },
+ {
+  "tag": "ИИ",
+  "a": "Posterior probability",
+  "b": "Model predictive control",
+  "papers": 30,
+  "old": 1,
+  "repos": 13,
+  "repos_2025": 6,
+  "score": 2.142857142857143
+ },
+ {
+  "tag": "ИИ",
+  "a": "Robot control",
+  "b": "Prior probability",
+  "papers": 23,
+  "old": 2,
+  "repos": 12,
+  "repos_2025": 9,
+  "score": 1.7692307692307692
+ },
+ {
+  "tag": "ИИ",
+  "a": "Prior probability",
+  "b": "Watermark",
+  "papers": 24,
+  "old": 2,
+  "repos": 14,
+  "repos_2025": 11,
+  "score": 1.6
+ },
+ {
+  "tag": "ИИ",
+  "a": "Edge detection",
+  "b": "Deep belief network",
+  "papers": 30,
+  "old": 1,
+  "repos": 27,
+  "repos_2025": 7,
+  "score": 1.0714285714285714
+ },
+ {
+  "tag": "ИИ",
+  "a": "Image fusion",
+  "b": "Motion planning",
+  "papers": 51,
+  "old": 0,
+  "repos": 53,
+  "repos_2025": 29,
+  "score": 0.9444444444444444
+ },
+ {
+  "tag": "ИИ",
+  "a": "Perceptron",
+  "b": "Robust control",
+  "papers": 27,
+  "old": 2,
+  "repos": 31,
+  "repos_2025": 19,
+  "score": 0.84375
+ },
+ {
+  "tag": "ИИ",
+  "a": "Deep learning",
+  "b": "Telerobotics",
+  "papers": 42,
+  "old": 1,
+  "repos": 50,
+  "repos_2025": 13,
+  "score": 0.8235294117647058
+ },
+ {
+  "tag": "ИИ",
+  "a": "Motion capture",
+  "b": "Industrial robot",
+  "papers": 64,
+  "old": 2,
+  "repos": 81,
+  "repos_2025": 38,
+  "score": 0.7804878048780488
+ },
+ {
+  "tag": "ИИ",
+  "a": "Inverse kinematics",
+  "b": "Nonlinear control",
+  "papers": 24,
+  "old": 1,
+  "repos": 70,
+  "repos_2025": 42,
+  "score": 0.3380281690140845
+ },
+ {
+  "tag": "ИИ",
+  "a": "Softmax function",
+  "b": "Digital image",
+  "papers": 23,
+  "old": 1,
+  "repos": 70,
+  "repos_2025": 14,
+  "score": 0.323943661971831
+ },
+ {
+  "tag": "ИИ",
+  "a": "Adaptive control",
+  "b": "Image segmentation",
+  "papers": 28,
+  "old": 2,
+  "repos": 94,
+  "repos_2025": 46,
+  "score": 0.29473684210526313
+ },
+ {
+  "tag": "ИИ×другое",
+  "a": "Feature engineering",
+  "b": "Quantum computer",
+  "papers": 72,
+  "old": 1,
+  "repos": 255,
+  "repos_2025": 162,
+  "score": 0.28125
+ },
+ {
+  "tag": "ИИ",
+  "a": "Supervised learning",
+  "b": "Discrete cosine transform",
+  "papers": 27,
+  "old": 2,
+  "repos": 99,
+  "repos_2025": 32,
+  "score": 0.27
+ },
+ {
+  "tag": "ИИ",
+  "a": "Posterior probability",
+  "b": "Hyperparameter optimization",
+  "papers": 22,
+  "old": 2,
+  "repos": 111,
+  "repos_2025": 81,
+  "score": 0.19642857142857142
+ },
+ {
+  "tag": "ИИ",
+  "a": "Motion detection",
+  "b": "Autoencoder",
+  "papers": 22,
+  "old": 2,
+  "repos": 116,
+  "repos_2025": 75,
+  "score": 0.18803418803418803
+ },
+ {
+  "tag": "ИИ×другое",
+  "a": "Image quality",
+  "b": "Key generation",
+  "papers": 28,
+  "old": 2,
+  "repos": 154,
+  "repos_2025": 136,
+  "score": 0.18064516129032257
+ },
+ {
+  "tag": "ИИ",
+  "a": "Object detection",
+  "b": "Robust control",
+  "papers": 27,
+  "old": 1,
+  "repos": 159,
+  "repos_2025": 93,
+  "score": 0.16875
+ },
+ {
+  "tag": "ИИ",
+  "a": "Deep neural networks",
+  "b": "Fuzzy clustering",
+  "papers": 34,
+  "old": 2,
+  "repos": 214,
+  "repos_2025": 85,
+  "score": 0.15813953488372093
+ },
+ {
+  "tag": "ИИ",
+  "a": "Language model",
+  "b": "Image fusion",
+  "papers": 52,
+  "old": 2,
+  "repos": 410,
+  "repos_2025": 260,
+  "score": 0.12652068126520682
+ },
+ {
+  "tag": "ИИ",
+  "a": "Motion capture",
+  "b": "Image quality",
+  "papers": 25,
+  "old": 1,
+  "repos": 210,
+  "repos_2025": 115,
+  "score": 0.11848341232227488
+ },
+ {
+  "tag": "ИИ",
+  "a": "Deep neural networks",
+  "b": "Obstacle avoidance",
+  "papers": 32,
+  "old": 2,
+  "repos": 277,
+  "repos_2025": 133,
+  "score": 0.11510791366906475
+ },
+ {
+  "tag": "ИИ",
+  "a": "Adaptive control",
+  "b": "Autoencoder",
+  "papers": 25,
+  "old": 1,
+  "repos": 225,
+  "repos_2025": 130,
+  "score": 0.11061946902654868
+ },
+ {
+  "tag": "ИИ",
+  "a": "Hyperparameter optimization",
+  "b": "Fuzzy clustering",
+  "papers": 21,
+  "old": 1,
+  "repos": 199,
+  "repos_2025": 93,
+  "score": 0.105
+ },
+ {
+  "tag": "ИИ",
+  "a": "Reinforcement learning",
+  "b": "Voice activity detection",
+  "papers": 44,
+  "old": 2,
+  "repos": 431,
+  "repos_2025": 356,
+  "score": 0.10185185185185185
+ },
+ {
+  "tag": "ИИ×другое",
+  "a": "Histogram",
+  "b": "Cryptographic primitive",
+  "papers": 21,
+  "old": 2,
+  "repos": 356,
+  "repos_2025": 156,
+  "score": 0.058823529411764705
+ },
+ {
+  "tag": "ИИ",
+  "a": "Language model",
+  "b": "Motion planning",
+  "papers": 66,
+  "old": 2,
+  "repos": 1250,
+  "repos_2025": 900,
+  "score": 0.05275779376498801
+ },
+ {
+  "tag": "ИИ×другое",
+  "a": "Language model",
+  "b": "Ciphertext",
+  "papers": 31,
+  "old": 2,
+  "repos": 1082,
+  "repos_2025": 987,
+  "score": 0.028624192059095107
+ },
+ {
+  "tag": "ИИ",
+  "a": "Language model",
+  "b": "Image quality",
+  "papers": 74,
+  "old": 2,
+  "repos": 3834,
+  "repos_2025": 3172,
+  "score": 0.019295958279009127
+ },
+ {
+  "tag": "ИИ",
+  "a": "Hierarchical clustering",
+  "b": "Binary classification",
+  "papers": 24,
+  "old": 2,
+  "repos": 1585,
+  "repos_2025": 1057,
+  "score": 0.015132408575031526
+ }
+]
