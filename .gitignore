@@ -1,3 +1,5 @@
 project-hole/data/pairs_300.json
 project-hole/results/fetch_*.log
 __pycache__/
+project-hole/results/*.log
+project-hole/data/*/pairs.json.gz.part
