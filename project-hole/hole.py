@@ -24,7 +24,14 @@ STOP = re.compile(r"\((military|chess|finance|politics|psychology|computer scien
                   r"geology|botany|acoustics|topology|computer graphics|signal processing|electricity)\)", re.I)
 GENERIC = {"Fabrication", "Characterization (materials science)", "Composite number", "Phase (matter)", "Analytical chemistry",
            "Calibration curve", "Linear range", "Throughput", "Process engineering", "Waste management", "Coincidence",
-           "Scopus", "Project commissioning", "Mechanism of action", "Potency", "Rod", "Occult", "Gram", "Blot"}
+           "Scopus", "Project commissioning", "Mechanism of action", "Potency", "Rod", "Occult", "Gram", "Blot",
+           # электротехника и шум разметки в области ИИ
+           "AC power", "Inverter", "Power factor", "BitTorrent tracker", "Texture (cosmology)", "Microgrid", "Induction motor",
+           "Converters", "Pulse-width modulation", "Harmonics", "Voltage droop", "Direct torque control", "Vector control",
+           "Maximum power point tracking", "Electric power system", "Sørensen–Dice coefficient", "Search and rescue",
+           "Pneumatic actuator", "Stuck-at fault", "Fault coverage", "Fault indicator", "Subpixel rendering", "Biorthogonal system",
+           "Hopf bifurcation", "Bifurcation", "Synchronization of chaos", "Lyapunov exponent", "Robustness (evolution)", "Vagueness",
+           "Workspace", "Haar", "Active suspension", "Settling time", "Noise measurement"}
 
 
 # ---------------------------------------------------------------- утилиты

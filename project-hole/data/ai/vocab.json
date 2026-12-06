@@ -1,0 +1,1486 @@
+[
+ [
+  "C108583219",
+  "Deep learning",
+  2,
+  682197,
+  300862
+ ],
+ [
+  "C97541855",
+  "Reinforcement learning",
+  2,
+  202209,
+  36220
+ ],
+ [
+  "C2992525071",
+  "Federated learning",
+  2,
+  22939,
+  0
+ ],
+ [
+  "C137293760",
+  "Language model",
+  2,
+  141808,
+  23788
+ ],
+ [
+  "C204322392",
+  "Full state feedback",
+  3,
+  9149,
+  4393
+ ],
+ [
+  "C46743427",
+  "Inference engine",
+  3,
+  11323,
+  3248
+ ],
+ [
+  "C196467688",
+  "Telerobotics",
+  4,
+  18432,
+  6311
+ ],
+ [
+  "C17350324",
+  "Type-2 fuzzy sets and systems",
+  5,
+  9662,
+  5253
+ ],
+ [
+  "C14948415",
+  "Relevance vector machine",
+  3,
+  8161,
+  5199
+ ],
+ [
+  "C48007421",
+  "Motion capture",
+  3,
+  34468,
+  15185
+ ],
+ [
+  "C24687705",
+  "Example-based machine translation",
+  3,
+  9339,
+  5480
+ ],
+ [
+  "C24404364",
+  "Probabilistic analysis of algorithms",
+  3,
+  13846,
+  4669
+ ],
+ [
+  "C85736874",
+  "Feedback linearization",
+  3,
+  12699,
+  8880
+ ],
+ [
+  "C2986578859",
+  "Human motion",
+  3,
+  10932,
+  4610
+ ],
+ [
+  "C206824153",
+  "Region growing",
+  5,
+  8299,
+  6055
+ ],
+ [
+  "C46722567",
+  "Tactile sensor",
+  3,
+  16836,
+  9961
+ ],
+ [
+  "C202474056",
+  "Video tracking",
+  3,
+  73148,
+  37959
+ ],
+ [
+  "C111350023",
+  "Markov chain Monte Carlo",
+  3,
+  65377,
+  15116
+ ],
+ [
+  "C167964875",
+  "Exponential stability",
+  3,
+  58073,
+  26308
+ ],
+ [
+  "C175202392",
+  "Time delay neural network",
+  3,
+  23095,
+  14167
+ ],
+ [
+  "C145828037",
+  "Least squares support vector machine",
+  3,
+  5407,
+  3969
+ ],
+ [
+  "C42011625",
+  "Fuzzy set",
+  3,
+  126087,
+  75698
+ ],
+ [
+  "C2778827112",
+  "Feature engineering",
+  3,
+  27788,
+  6462
+ ],
+ [
+  "C129641003",
+  "Active shape model",
+  3,
+  6069,
+  3705
+ ],
+ [
+  "C179717631",
+  "Multilayer perceptron",
+  3,
+  39764,
+  20977
+ ],
+ [
+  "C32653426",
+  "Background subtraction",
+  3,
+  18840,
+  9004
+ ],
+ [
+  "C11210021",
+  "Linearization",
+  3,
+  51614,
+  21894
+ ],
+ [
+  "C196628372",
+  "Artificial muscle",
+  3,
+  9110,
+  5040
+ ],
+ [
+  "C65885262",
+  "Scale-space segmentation",
+  4,
+  51349,
+  27309
+ ],
+ [
+  "C64922751",
+  "Audio signal",
+  3,
+  34554,
+  8629
+ ],
+ [
+  "C60692881",
+  "Humanoid robot",
+  3,
+  32236,
+  20328
+ ],
+ [
+  "C20479862",
+  "Contourlet",
+  4,
+  4621,
+  4203
+ ],
+ [
+  "C136389625",
+  "Supervised learning",
+  3,
+  78449,
+  16251
+ ],
+ [
+  "C2776434776",
+  "Domain adaptation",
+  3,
+  22055,
+  10090
+ ],
+ [
+  "C17816587",
+  "Inverse kinematics",
+  3,
+  18708,
+  11543
+ ],
+ [
+  "C22047676",
+  "Clustering coefficient",
+  3,
+  9091,
+  5173
+ ],
+ [
+  "C176783269",
+  "Constraint logic programming",
+  4,
+  11666,
+  4103
+ ],
+ [
+  "C31510193",
+  "Facial recognition system",
+  3,
+  104679,
+  63669
+ ],
+ [
+  "C2779883129",
+  "Gabor filter",
+  3,
+  6447,
+  3580
+ ],
+ [
+  "C48575856",
+  "Motion perception",
+  3,
+  9935,
+  3425
+ ],
+ [
+  "C127372701",
+  "Impulse noise",
+  3,
+  8256,
+  5275
+ ],
+ [
+  "C22648726",
+  "Single-linkage clustering",
+  5,
+  9179,
+  5130
+ ],
+ [
+  "C2780423554",
+  "Haar wavelet",
+  5,
+  5936,
+  4273
+ ],
+ [
+  "C160446489",
+  "Polynomial kernel",
+  4,
+  4956,
+  3397
+ ],
+ [
+  "C120317606",
+  "Blind signal separation",
+  3,
+  18267,
+  3689
+ ],
+ [
+  "C188441871",
+  "Softmax function",
+  3,
+  12532,
+  3365
+ ],
+ [
+  "C82142266",
+  "Dynamic Bayesian network",
+  3,
+  10815,
+  3786
+ ],
+ [
+  "C106430172",
+  "Image restoration",
+  4,
+  41175,
+  22937
+ ],
+ [
+  "C75294576",
+  "Contextual image classification",
+  3,
+  84713,
+  37960
+ ],
+ [
+  "C92835128",
+  "Hierarchical clustering",
+  3,
+  32482,
+  14651
+ ],
+ [
+  "C57830394",
+  "Posterior probability",
+  3,
+  33453,
+  9223
+ ],
+ [
+  "C193536780",
+  "Edge detection",
+  4,
+  60072,
+  28421
+ ],
+ [
+  "C162947575",
+  "Social robot",
+  5,
+  19250,
+  7981
+ ],
+ [
+  "C2776829284",
+  "Lyapunov stability",
+  3,
+  29225,
+  17748
+ ],
+ [
+  "C195699287",
+  "Variable kernel density estimation",
+  4,
+  7728,
+  4452
+ ],
+ [
+  "C162376815",
+  "Frequentist inference",
+  4,
+  19427,
+  6304
+ ],
+ [
+  "C153258448",
+  "Gradient descent",
+  3,
+  49094,
+  22152
+ ],
+ [
+  "C138094506",
+  "Parallel manipulator",
+  3,
+  15854,
+  11332
+ ],
+ [
+  "C141404830",
+  "AdaBoost",
+  3,
+  19113,
+  8997
+ ],
+ [
+  "C107464732",
+  "Adaptive control",
+  3,
+  128714,
+  66539
+ ],
+ [
+  "C1109138",
+  "Harmonic wavelet transform",
+  5,
+  9003,
+  6015
+ ],
+ [
+  "C136902061",
+  "Gabor wavelet",
+  5,
+  5723,
+  3996
+ ],
+ [
+  "C5263885",
+  "Membership function",
+  4,
+  13889,
+  9591
+ ],
+ [
+  "C44572571",
+  "SemEval",
+  3,
+  6183,
+  4928
+ ],
+ [
+  "C2987247673",
+  "Character recognition",
+  3,
+  19725,
+  6436
+ ],
+ [
+  "C81388566",
+  "Sigmoid function",
+  3,
+  20969,
+  9213
+ ],
+ [
+  "C2988773926",
+  "Generative adversarial network",
+  3,
+  17553,
+  6769
+ ],
+ [
+  "C105611402",
+  "Spectral clustering",
+  3,
+  10612,
+  5235
+ ],
+ [
+  "C50100734",
+  "Rectifier (neural networks)",
+  5,
+  34567,
+  14319
+ ],
+ [
+  "C137105694",
+  "Local consistency",
+  4,
+  7300,
+  3100
+ ],
+ [
+  "C159437735",
+  "Gesture recognition",
+  3,
+  30526,
+  8526
+ ],
+ [
+  "C65401140",
+  "Robot control",
+  4,
+  62578,
+  38280
+ ],
+ [
+  "C192921069",
+  "Inverted pendulum",
+  3,
+  18828,
+  12773
+ ],
+ [
+  "C28006648",
+  "Multi-task learning",
+  3,
+  15890,
+  5941
+ ],
+ [
+  "C147168706",
+  "Recurrent neural network",
+  3,
+  93191,
+  53029
+ ],
+ [
+  "C86582703",
+  "Stochastic neural network",
+  4,
+  35283,
+  17117
+ ],
+ [
+  "C2986395286",
+  "Fuzzy inference",
+  5,
+  8671,
+  4695
+ ],
+ [
+  "C46286280",
+  "Discrete wavelet transform",
+  4,
+  62560,
+  49400
+ ],
+ [
+  "C98856871",
+  "Radial basis function",
+  3,
+  24901,
+  16196
+ ],
+ [
+  "C148671577",
+  "Fuzzy set operations",
+  4,
+  28404,
+  16319
+ ],
+ [
+  "C2781347998",
+  "Manipulator (device)",
+  3,
+  35806,
+  13131
+ ],
+ [
+  "C91581856",
+  "Nonlinear control",
+  3,
+  24468,
+  7565
+ ],
+ [
+  "C2780624872",
+  "Motion detection",
+  3,
+  10390,
+  3906
+ ],
+ [
+  "C206833254",
+  "Extended Kalman filter",
+  3,
+  62768,
+  25672
+ ],
+ [
+  "C134517425",
+  "Kernel embedding of distributions",
+  4,
+  4903,
+  3122
+ ],
+ [
+  "C161362739",
+  "Open-loop controller",
+  3,
+  17407,
+  10353
+ ],
+ [
+  "C125269122",
+  "Level set method",
+  4,
+  5521,
+  3889
+ ],
+ [
+  "C177769412",
+  "Prior probability",
+  3,
+  63873,
+  17938
+ ],
+ [
+  "C53533937",
+  "Histogram",
+  3,
+  92983,
+  62783
+ ],
+ [
+  "C125168437",
+  "Structured support vector machine",
+  3,
+  6198,
+  4172
+ ],
+ [
+  "C191178318",
+  "Thresholding",
+  3,
+  42219,
+  29360
+ ],
+ [
+  "C166586474",
+  "Fuzzy mathematics",
+  5,
+  8338,
+  5258
+ ],
+ [
+  "C49441653",
+  "Odometry",
+  4,
+  11205,
+  7841
+ ],
+ [
+  "C71983512",
+  "Variable-order Bayesian network",
+  4,
+  7176,
+  3007
+ ],
+ [
+  "C123860398",
+  "Multiclass classification",
+  3,
+  7731,
+  3662
+ ],
+ [
+  "C44616089",
+  "Constraint satisfaction",
+  3,
+  20255,
+  9087
+ ],
+ [
+  "C145460709",
+  "Human–robot interaction",
+  3,
+  41582,
+  19447
+ ],
+ [
+  "C2221639",
+  "Discrete cosine transform",
+  3,
+  40828,
+  25809
+ ],
+ [
+  "C25694479",
+  "Segmentation-based object categorization",
+  5,
+  25269,
+  15116
+ ],
+ [
+  "C10485038",
+  "Hyperparameter optimization",
+  3,
+  10956,
+  3627
+ ],
+ [
+  "C34413123",
+  "Robotics",
+  3,
+  203482,
+  82908
+ ],
+ [
+  "C2776126113",
+  "Industrial robot",
+  3,
+  23139,
+  6448
+ ],
+ [
+  "C190502265",
+  "MNIST database",
+  3,
+  14492,
+  5030
+ ],
+ [
+  "C2776151529",
+  "Object detection",
+  3,
+  197586,
+  65380
+ ],
+ [
+  "C13481523",
+  "Image compression",
+  4,
+  53242,
+  31302
+ ],
+ [
+  "C112640561",
+  "Handwriting recognition",
+  3,
+  8649,
+  5179
+ ],
+ [
+  "C64876066",
+  "Cognitive neuroscience of visual object recognition",
+  3,
+  60679,
+  16423
+ ],
+ [
+  "C184509293",
+  "Clustering high-dimensional data",
+  3,
+  11704,
+  5657
+ ],
+ [
+  "C2778045648",
+  "Markov random field",
+  4,
+  11222,
+  4106
+ ],
+ [
+  "C2776182073",
+  "Speech enhancement",
+  3,
+  17383,
+  10608
+ ],
+ [
+  "C52001869",
+  "Naive Bayes classifier",
+  3,
+  66585,
+  41725
+ ],
+ [
+  "C145424490",
+  "Remotely operated underwater vehicle",
+  4,
+  32061,
+  10397
+ ],
+ [
+  "C55352655",
+  "Median filter",
+  4,
+  13661,
+  3485
+ ],
+ [
+  "C122280245",
+  "Kernel method",
+  3,
+  35085,
+  21836
+ ],
+ [
+  "C46576248",
+  "DBSCAN",
+  5,
+  6717,
+  4295
+ ],
+ [
+  "C207201462",
+  "Bayes' theorem",
+  3,
+  76642,
+  22832
+ ],
+ [
+  "C153962237",
+  "Noun phrase",
+  3,
+  28283,
+  7850
+ ],
+ [
+  "C2987376176",
+  "Fuzzy inference system",
+  5,
+  11633,
+  6296
+ ],
+ [
+  "C207968372",
+  "k-means clustering",
+  3,
+  9564,
+  4147
+ ],
+ [
+  "C101738243",
+  "Autoencoder",
+  3,
+  57708,
+  18786
+ ],
+ [
+  "C69744172",
+  "Image fusion",
+  3,
+  52388,
+  25297
+ ],
+ [
+  "C112353826",
+  "Active contour model",
+  4,
+  8527,
+  4785
+ ],
+ [
+  "C22019652",
+  "Overfitting",
+  3,
+  43456,
+  21879
+ ],
+ [
+  "C74222875",
+  "Robot kinematics",
+  4,
+  34228,
+  17524
+ ],
+ [
+  "C152745839",
+  "Fault detection and isolation",
+  3,
+  114636,
+  50926
+ ],
+ [
+  "C193143536",
+  "Data stream clustering",
+  5,
+  9479,
+  5675
+ ],
+ [
+  "C185109637",
+  "Variable structure control",
+  4,
+  9060,
+  6555
+ ],
+ [
+  "C170260401",
+  "Defuzzification",
+  5,
+  21518,
+  12832
+ ],
+ [
+  "C151927369",
+  "Neuromorphic engineering",
+  3,
+  30471,
+  14385
+ ],
+ [
+  "C63099799",
+  "Image texture",
+  4,
+  33808,
+  20711
+ ],
+ [
+  "C98779006",
+  "Linear-quadratic regulator",
+  3,
+  14770,
+  4160
+ ],
+ [
+  "C2780864053",
+  "Collision avoidance",
+  3,
+  38203,
+  10920
+ ],
+ [
+  "C2780150128",
+  "Extreme learning machine",
+  3,
+  19934,
+  11132
+ ],
+ [
+  "C177937566",
+  "Document clustering",
+  3,
+  7458,
+  4428
+ ],
+ [
+  "C60640748",
+  "Lyapunov function",
+  3,
+  97951,
+  64092
+ ],
+ [
+  "C104047586",
+  "Canopy clustering algorithm",
+  4,
+  17161,
+  13096
+ ],
+ [
+  "C122282355",
+  "Probabilistic forecasting",
+  3,
+  16877,
+  4104
+ ],
+ [
+  "C98501671",
+  "Text segmentation",
+  3,
+  6847,
+  4190
+ ],
+ [
+  "C29470771",
+  "Neuro-fuzzy",
+  4,
+  29677,
+  19661
+ ],
+ [
+  "C73339587",
+  "Stationary wavelet transform",
+  5,
+  15603,
+  11350
+ ],
+ [
+  "C161759796",
+  "Teleoperation",
+  3,
+  23442,
+  11211
+ ],
+ [
+  "C172205157",
+  "Model predictive control",
+  3,
+  91406,
+  57066
+ ],
+ [
+  "C145565327",
+  "Motion control",
+  3,
+  49215,
+  24273
+ ],
+ [
+  "C33704608",
+  "CURE data clustering algorithm",
+  4,
+  26131,
+  20321
+ ],
+ [
+  "C111350171",
+  "Second-generation wavelet transform",
+  5,
+  13755,
+  10005
+ ],
+ [
+  "C36662352",
+  "Sliding mode control",
+  3,
+  52593,
+  39839
+ ],
+ [
+  "C60908668",
+  "Perceptron",
+  3,
+  44466,
+  24305
+ ],
+ [
+  "C151989614",
+  "Mel-frequency cepstrum",
+  3,
+  18405,
+  13113
+ ],
+ [
+  "C199550912",
+  "Lifting scheme",
+  5,
+  8969,
+  5914
+ ],
+ [
+  "C196216189",
+  "Wavelet transform",
+  3,
+  141474,
+  107232
+ ],
+ [
+  "C87335442",
+  "Local binary patterns",
+  4,
+  12975,
+  4571
+ ],
+ [
+  "C97385483",
+  "Deep belief network",
+  3,
+  8251,
+  3036
+ ],
+ [
+  "C42781572",
+  "Digital image",
+  4,
+  76007,
+  26493
+ ],
+ [
+  "C2984842247",
+  "Deep neural networks",
+  3,
+  90081,
+  24002
+ ],
+ [
+  "C204201278",
+  "Voice activity detection",
+  3,
+  24162,
+  7496
+ ],
+ [
+  "C121927907",
+  "Multiresolution analysis",
+  5,
+  11321,
+  4739
+ ],
+ [
+  "C195975749",
+  "Fuzzy control system",
+  3,
+  157687,
+  102981
+ ],
+ [
+  "C164112704",
+  "Watermark",
+  3,
+  27220,
+  20032
+ ],
+ [
+  "C78201319",
+  "Grayscale",
+  3,
+  30129,
+  8389
+ ],
+ [
+  "C158424031",
+  "Gibbs sampling",
+  3,
+  14890,
+  4879
+ ],
+ [
+  "C47116090",
+  "PID controller",
+  3,
+  108158,
+  75947
+ ],
+ [
+  "C19966478",
+  "Mobile robot",
+  3,
+  241090,
+  172258
+ ],
+ [
+  "C95722684",
+  "Continuous wavelet transform",
+  5,
+  9474,
+  4785
+ ],
+ [
+  "C41949839",
+  "Stability theory",
+  3,
+  20139,
+  7710
+ ],
+ [
+  "C2985527887",
+  "Robot manipulator",
+  3,
+  18579,
+  7095
+ ],
+ [
+  "C150817343",
+  "Digital watermarking",
+  3,
+  46817,
+  33629
+ ],
+ [
+  "C8652668",
+  "Robot end effector",
+  3,
+  16305,
+  8808
+ ],
+ [
+  "C72218879",
+  "Backstepping",
+  4,
+  23713,
+  13915
+ ],
+ [
+  "C183356978",
+  "Tracking error",
+  3,
+  31466,
+  9946
+ ],
+ [
+  "C88829872",
+  "Cascade algorithm",
+  5,
+  5037,
+  3339
+ ],
+ [
+  "C199622910",
+  "Constraint satisfaction problem",
+  3,
+  16238,
+  6112
+ ],
+ [
+  "C95020103",
+  "Match moving",
+  3,
+  13943,
+  5295
+ ],
+ [
+  "C106135958",
+  "Random subspace method",
+  3,
+  8108,
+  4339
+ ],
+ [
+  "C186767784",
+  "Consensus clustering",
+  5,
+  6776,
+  3006
+ ],
+ [
+  "C22590252",
+  "Shortest path problem",
+  3,
+  37849,
+  10338
+ ],
+ [
+  "C155777637",
+  "Wavelet packet decomposition",
+  4,
+  25640,
+  19812
+ ],
+ [
+  "C32731416",
+  "Servo control",
+  3,
+  12283,
+  6526
+ ],
+ [
+  "C86369673",
+  "Simultaneous localization and mapping",
+  4,
+  20831,
+  13337
+ ],
+ [
+  "C111168008",
+  "Self-organizing map",
+  3,
+  11743,
+  3239
+ ],
+ [
+  "C55020928",
+  "Image quality",
+  3,
+  144134,
+  72344
+ ],
+ [
+  "C4641261",
+  "Face detection",
+  4,
+  37941,
+  22441
+ ],
+ [
+  "C173870130",
+  "Dijkstra's algorithm",
+  4,
+  12393,
+  3173
+ ],
+ [
+  "C1667742",
+  "Image retrieval",
+  3,
+  46893,
+  31732
+ ],
+ [
+  "C31531917",
+  "Robust control",
+  3,
+  80323,
+  39860
+ ],
+ [
+  "C47702885",
+  "Feedforward neural network",
+  3,
+  20308,
+  10174
+ ],
+ [
+  "C94641424",
+  "Correlation clustering",
+  3,
+  30536,
+  22444
+ ],
+ [
+  "C186108316",
+  "Adaptive neuro fuzzy inference system",
+  4,
+  40305,
+  28848
+ ],
+ [
+  "C66905080",
+  "Binary classification",
+  3,
+  34333,
+  14379
+ ],
+ [
+  "C2776058767",
+  "Soft robotics",
+  3,
+  15833,
+  6733
+ ],
+ [
+  "C2780049643",
+  "Fuzzy rule",
+  4,
+  10648,
+  6001
+ ],
+ [
+  "C149838564",
+  "Speaker diarisation",
+  3,
+  6981,
+  4020
+ ],
+ [
+  "C166704113",
+  "Image registration",
+  3,
+  42898,
+  27105
+ ],
+ [
+  "C81074085",
+  "Motion planning",
+  3,
+  95012,
+  53713
+ ],
+ [
+  "C193828747",
+  "Binary image",
+  4,
+  14773,
+  3001
+ ],
+ [
+  "C160234255",
+  "Bayesian inference",
+  3,
+  132832,
+  42062
+ ],
+ [
+  "C1883856",
+  "Fuzzy number",
+  4,
+  44620,
+  30330
+ ],
+ [
+  "C146159030",
+  "Structure from motion",
+  3,
+  14212,
+  5090
+ ],
+ [
+  "C142616399",
+  "Color image",
+  4,
+  31760,
+  23301
+ ],
+ [
+  "C182335926",
+  "Kernel principal component analysis",
+  4,
+  8031,
+  5610
+ ],
+ [
+  "C127385683",
+  "Fuzzy classification",
+  4,
+  24077,
+  13849
+ ],
+ [
+  "C2777462759",
+  "Word embedding",
+  3,
+  12281,
+  6125
+ ],
+ [
+  "C2779135771",
+  "Named-entity recognition",
+  3,
+  16634,
+  7214
+ ],
+ [
+  "C122357587",
+  "Multi-swarm optimization",
+  3,
+  34059,
+  11342
+ ],
+ [
+  "C138632511",
+  "Nonholonomic system",
+  4,
+  10426,
+  7487
+ ],
+ [
+  "C180356752",
+  "Adjacency matrix",
+  3,
+  15396,
+  3116
+ ],
+ [
+  "C124504099",
+  "Image segmentation",
+  3,
+  321999,
+  139989
+ ],
+ [
+  "C6683253",
+  "Obstacle avoidance",
+  4,
+  31465,
+  18357
+ ],
+ [
+  "C61265191",
+  "Scale-invariant feature transform",
+  3,
+  15949,
+  8948
+ ],
+ [
+  "C17212007",
+  "Fuzzy clustering",
+  3,
+  46003,
+  25361
+ ],
+ [
+  "C3031470",
+  "State observer",
+  3,
+  25936,
+  18557
+ ],
+ [
+  "C26990112",
+  "Mobile robot navigation",
+  5,
+  13583,
+  7617
+ ],
+ [
+  "C75866337",
+  "Radial basis function kernel",
+  4,
+  8251,
+  6325
+ ]
+]
