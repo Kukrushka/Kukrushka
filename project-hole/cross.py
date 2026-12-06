@@ -11,6 +11,7 @@
 import itertools, math, os, random, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hole import API, get, jload, jsave, sha, span, auc, hyper_p
 
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "data", "cross"); R = os.path.join(HERE, "results")
