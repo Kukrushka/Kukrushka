@@ -4,6 +4,7 @@ import numpy as np
 plan_s = open("data/forecast_2025_2026.json").read()
 rows = json.load(open("data/forecast_rows.json")); rec = json.load(open("data/recent_2025_2026.json"))
 out = []
+names = {l.split(" ", 1)[0]: l.split(" ", 1)[1] for l in json.load(open("data/prereg_300.json"))["понятия"]}
 def say(s=""): print(s); out.append(s)
 say(f"Печать прогноза: {hashlib.sha256(plan_s.encode()).hexdigest()}")
 y = np.array([rec[r["a"] + "|" + r["b"]] >= 3 for r in rows], float)
@@ -32,5 +33,5 @@ top = rows[:K]
 say("\nТоп-25 прогнозов Hole: уже начали сбываться (✅) или всё ещё открыты (🔓):")
 for r in top[:25]:
     n = rec[r["a"] + "|" + r["b"]]
-    say(f"- {'✅' if n >= 3 else '🔓'} {r['names'][0] if 'names' in r else r['a']} + {r['b']} | 2010–24: {r['old']} | 2025–26: {n} | мосты: {', '.join(r['bridges'][:3])}")
+    say(f"- {'✅' if n >= 3 else '🔓'} {names[r['a']]} + {names[r['b']]} | 2010–24: {r['old']} | 2025–26: {n} | мосты: {', '.join(r['bridges'][:3])}")
 open("results/forecast_2025_2026.md", "w").write("\n".join(out) + "\n")
