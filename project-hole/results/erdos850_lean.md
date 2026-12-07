@@ -1,5 +1,25 @@
 # Erdős №850 (Erdős–Woods): bound checked by the Lean kernel
 
+## Update 2026-12-07 (evening): 10⁷ and 10¹⁰
+
+| Bound | File | Method | Compile | Axioms | `leanchecker` replay |
+|---|---|---|---|---|---|
+| 2²⁰ | `Erdos850Bound.lean` | every y (below) | ok | standard 3 | passed |
+| 10⁷ | `Erdos850Bound7.lean` | every y, B = 3169 | 115 min | standard 3 | running |
+| **10¹⁰** | `Smart10.lean` + `Erdos850SmartLib.lean` | smart certificate | 47 min | standard 3 | running |
+| 10¹² | `gen_smart.py 1e12 20000` | smart certificate | running | — | — |
+
+**The smart certificate** (`Erdos850SmartLib.lean`, a general proof, no `sorry`):
+
+- **Sieve lemma.** If rad(y+i)³ ≥ 2(y+i) for i = 0, 1, 2, then lcm(rad y, rad(y+1), rad(y+2)) > y. This uses only that consecutive numbers are coprime and gcd(y, y+2) ≤ 2.
+- **Candidates.** So only y near a number n with rad(n)³ < 2n can be a solution. Such n have rad(n) < Rb with Rb³ ≥ 2(N+2).
+- **Enumeration.** The kernel enumerates all of them by a DFS over the primes < Rb (`walk`). Its completeness is a theorem (`walk_sound`). For 10¹⁰ that is 74 717 candidates instead of 10¹⁰ numbers.
+- **Per-candidate check.** For each candidate the kernel checks lcm(rad) ≥ y. The radical is certified by stripping primes < Rb and showing the cofactor is 1, p, pq or p², with a square-root check.
+- **The prime list** is proved prime and complete inside the kernel.
+- **Splitting.** The work is split into 457 `decide +kernel` pieces, glued by the lemmas `W_cons` and `PW_step`. The generator is `gen_smart.py`; if its Python mirror of `walk` were wrong, the proof would simply fail to check.
+
+**What this is not.** This method is the same idea as research.muzz.in/erdos-woods (rad(n)³ ≤ 2n), which used unverified C code and went much further (to 10¹⁹). What we add is that no program has to be trusted: the Lean kernel checks every step. The proved statement is printed in `Smart10.lean`: `∀ x y, x ≠ y → x ≤ 10000000000 → y ≤ 10000000000 → ¬(…primeFactors…)`.
+
 **Result (2026-12-07, checked).** There are no distinct x, y ≤ 2²⁰ = 1 048 576 such that x and y,
 x+1 and y+1, x+2 and y+2 have the same prime factors. The statement uses the same predicate as
 Formal Conjectures `Erdos850.erdos_850` (`Nat.primeFactors`). The proof is
