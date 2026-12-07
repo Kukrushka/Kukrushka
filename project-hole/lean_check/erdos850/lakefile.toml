@@ -20,3 +20,8 @@ name = "Smart10"
 
 [[lean_lib]]
 name = "Smart12"
+globs = ["Smart12.*"]
+
+[[lean_lib]]
+name = "SmartC6"
+globs = ["SmartC6.*"]

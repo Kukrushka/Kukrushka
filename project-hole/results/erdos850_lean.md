@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|
 | 2²⁰ | `Erdos850Bound.lean` | every y (below) | ok | standard 3 | passed |
 | 10⁷ | `Erdos850Bound7.lean` | every y, B = 3169 | 115 min | standard 3 | passed (exit 0, 142 min) |
-| **10¹⁰** | `Smart10.lean` + `Erdos850SmartLib.lean` | smart certificate | 47 min | standard 3 | running |
-| 10¹² | `gen_smart.py 1e12 20000` | smart certificate | running | — | — |
+| **10¹⁰** | `Smart10.lean` + `Erdos850SmartLib.lean` | smart certificate | 47 min | standard 3 | passed (exit 0, 11 min) |
+| 10¹² | `Smart12.lean` + `Smart12/` (40 parts) | smart certificate | not built here: ~8 600 pieces, ~24 h on this 4-CPU box; built on 16 GB it ran out of memory as one file | — | — |
 
 **The smart certificate** (`Erdos850SmartLib.lean`, a general proof, no `sorry`):
 
