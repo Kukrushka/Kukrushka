@@ -67,12 +67,13 @@ def fisher_p(a, b, c, d):               # P(X >= a) при фиксирован�
 def analyze():
     p = jload(os.path.join(D, "prereg.json")); c = jload(os.path.join(D, "counts.json"))
     xr = jload(os.path.join(HERE, "data/cross/pairs.json.gz"))
+    seal = sha(p)
     for r in p["пары"]:
         r["before"], r["after"] = c[r["q_before"]], c[r["q_after"]]
         r["papers"] = span(xr[f"{r['a']}|{r['b']}"], 2017, 2024)
     H = [r for r in p["пары"] if r["group"] == "Hole"]; Rn = [r for r in p["пары"] if r["group"] != "Hole"]
     say("# Патенты: идут ли патенты за дырами Hole? (2000–2014 → 2017–2024)\n")
-    say(f"Печать правил: {sha(p)}\n")
+    say(f"Печать правил (должна совпасть с 09c2c420…): {seal}\n")
     say("| группа | пар | медиана патентов до 2015 | медиана 2017–2024 | пар с ≥5 патентами 2017–2024 | стали темой статей |\n|---|---|---|---|---|---|")
     for g, G in (("Hole (топ-10%)", H), ("случайные дыры", Rn)):
         say(f"| {g} | {len(G)} | {np.median([r['before'] for r in G]):.0f} | {np.median([r['after'] for r in G]):.0f} |"
