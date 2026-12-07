@@ -11,3 +11,4 @@
 | 2026-12-07 | неполный 2026 год в «свежих» проверках | наши же проверки | повтор 2027-06-01 в реестре |
 | 2026-12-07 | наш `lab.py lean` сравнивал только теоремы: подмену в определении задания (Hirsch, граф) он бы пропустил | отрицательный контроль | `#lab_compare_all` — все объявления, тип и значение |
 | 2026-12-07 | ряд Куксона–Хиллса помечен «research open», хотя следует из Флинта–Хиллса (sin 2n = 2 sin n cos n; довод известен: math.SE 5151474, окт 2026) | Formal Conjectures | доказать в Lean: `lean_check/CooksonHills*.lean` |
+| 2026-12-07 | в Lean 4.35.0 встроены 5 независимых проверяющих ядер (nanoda, lean4lean, con-leche, con-ron, leanchecker-paranoid) и `leanexport` | `~/lean-tc/lean-4.35.0-linux/bin` | проверка как у `lake comparator --paranoid` без песочницы landrun |
