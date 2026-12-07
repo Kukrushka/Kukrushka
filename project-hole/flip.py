@@ -96,10 +96,14 @@ def table(rows, y):
          "популярность пары": np.array([r["pop"] for r in rows], float),
          "случайный выбор": np.random.default_rng(0).random(len(rows))}
     K = max(1, len(rows) // 10); M = int(y.sum())
+    if M == 0:
+        say("Ни одна улица не перевернулась — таблица методов не имеет смысла."); return
     say("| метод | точность топ-10% | лучше случая | AUC | p против случая |\n|---|---|---|---|---|")
     for nm, s in S.items():
         i = np.argsort(-s, kind="stable")[:K]; k = int(y[i].sum())
         say(f"| {nm} | {y[i].mean():.1%} ({k}/{K}) | {y[i].mean() / y.mean():.2f}× | {auc(s, y):.3f} | {hyper_p(k, K, M, len(rows)):.1e} |")
+    if not 0 < M < len(rows):
+        say("Событий нет (или все — события): сравнивать методы не на чем."); return
     r = np.random.default_rng(1); f = S["Flip (обходные пути)"]
     for rival in ("сила прямого направления", "популярность пары"):
         d = []
