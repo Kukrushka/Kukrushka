@@ -213,6 +213,24 @@ def addendum():
     jsave(a, P("addendum_2027.json")); print(f"[addendum] ПЕЧАТЬ: {sha(a)}")
 
 
+def check2029():
+    """Проверка запечатанного списка мостов на 2027–2028 (запускать не раньше 2029-03-01)."""
+    plan = jload(P("bridges_2027.json")); a = jload(P("addendum_2027.json"))
+    assert a["к_списку"] == sha(plan), "список изменён после поправки"
+    lst = [x["пара"].split(" + ") for x in plan["список"]]; ctl = [x.split("|") for x in plan["контроль_пары"]]
+    def cnt(pair, extra):
+        d = get(q(*pair).replace("publication_year:2000-2026", "publication_year:2027-2028" + extra))
+        return sum(g["count"] for g in d["group_by"])
+    out = ["# Мосты к гипотезе Римана: проверка 2027–2028\n", f"Печать списка: {sha(plan)}; поправка: {sha(a)}\n"]
+    for nm, extra in (("главное (без хранилищ без рецензии)", NOREV), ("все источники", "")):
+        with ThreadPoolExecutor(8) as ex:
+            yl = list(ex.map(lambda pr: cnt(pr, extra) >= EVENT_2027, lst)); yc = list(ex.map(lambda pr: cnt(pr, extra) >= EVENT_2027, ctl))
+        k, K, M, N = sum(yl), len(yl), sum(yl) + sum(yc), len(yl) + len(yc)
+        out.append(f"- {nm}: список {k}/{K} = {k / K:.1%}, контроль {sum(yc)}/{len(yc)} = {sum(yc) / max(1, len(yc)):.1%}, "
+                   f"p (гипергеометрический) = {hyper_p(k, K, M, N):.2g}")
+    open(os.path.join(R, "results", "riemann_2029.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
+
+
 if __name__ == "__main__":
     {"prereg": prereg, "fetch": fetch, "backtest": backtest, "forecast": forecast, "check": check,
-     "wave": wave, "clean": clean, "addendum": addendum}[sys.argv[1]]()
+     "wave": wave, "clean": clean, "addendum": addendum, "check2029": check2029}[sys.argv[1]]()
