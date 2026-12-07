@@ -203,8 +203,206 @@ theorem hF1031 : ∀ p, p.Prime → p ≤ 1031 → p ∣ Fl := fun p hp hle => b
 
 /-! ## Main result: no solution with x, y ≤ 2^20 = 1 048 576 -/
 
-set_option profiler true in
-theorem check20 : checkRange Fl Ml MKl (1031 * 1031) 1 20 = true := by decide +kernel
+/-- Glue two adjacent ranges: `[a, a + 2^k)` and `[b, b + 2^k)` with `b = a + 2^k`. -/
+theorem cr_glue {F M MK B2 a b k : ℕ} (h1 : checkRange F M MK B2 a k = true)
+    (h2 : checkRange F M MK B2 b k = true) (hb : a + 2 ^ k = b) :
+    checkRange F M MK B2 a (k + 1) = true := by
+  subst hb; simp [checkRange, h1, h2]
+
+/-! The kernel checks 64 blocks of 2^14 values separately (one big `decide` runs out of memory),
+then the blocks are glued into one range of length 2^20. -/
+
+theorem c14_0 : checkRange Fl Ml MKl (1031 * 1031) 1 14 = true := by decide +kernel
+theorem c14_1 : checkRange Fl Ml MKl (1031 * 1031) 16385 14 = true := by decide +kernel
+theorem c14_2 : checkRange Fl Ml MKl (1031 * 1031) 32769 14 = true := by decide +kernel
+theorem c14_3 : checkRange Fl Ml MKl (1031 * 1031) 49153 14 = true := by decide +kernel
+theorem c14_4 : checkRange Fl Ml MKl (1031 * 1031) 65537 14 = true := by decide +kernel
+theorem c14_5 : checkRange Fl Ml MKl (1031 * 1031) 81921 14 = true := by decide +kernel
+theorem c14_6 : checkRange Fl Ml MKl (1031 * 1031) 98305 14 = true := by decide +kernel
+theorem c14_7 : checkRange Fl Ml MKl (1031 * 1031) 114689 14 = true := by decide +kernel
+theorem c14_8 : checkRange Fl Ml MKl (1031 * 1031) 131073 14 = true := by decide +kernel
+theorem c14_9 : checkRange Fl Ml MKl (1031 * 1031) 147457 14 = true := by decide +kernel
+theorem c14_10 : checkRange Fl Ml MKl (1031 * 1031) 163841 14 = true := by decide +kernel
+theorem c14_11 : checkRange Fl Ml MKl (1031 * 1031) 180225 14 = true := by decide +kernel
+theorem c14_12 : checkRange Fl Ml MKl (1031 * 1031) 196609 14 = true := by decide +kernel
+theorem c14_13 : checkRange Fl Ml MKl (1031 * 1031) 212993 14 = true := by decide +kernel
+theorem c14_14 : checkRange Fl Ml MKl (1031 * 1031) 229377 14 = true := by decide +kernel
+theorem c14_15 : checkRange Fl Ml MKl (1031 * 1031) 245761 14 = true := by decide +kernel
+theorem c14_16 : checkRange Fl Ml MKl (1031 * 1031) 262145 14 = true := by decide +kernel
+theorem c14_17 : checkRange Fl Ml MKl (1031 * 1031) 278529 14 = true := by decide +kernel
+theorem c14_18 : checkRange Fl Ml MKl (1031 * 1031) 294913 14 = true := by decide +kernel
+theorem c14_19 : checkRange Fl Ml MKl (1031 * 1031) 311297 14 = true := by decide +kernel
+theorem c14_20 : checkRange Fl Ml MKl (1031 * 1031) 327681 14 = true := by decide +kernel
+theorem c14_21 : checkRange Fl Ml MKl (1031 * 1031) 344065 14 = true := by decide +kernel
+theorem c14_22 : checkRange Fl Ml MKl (1031 * 1031) 360449 14 = true := by decide +kernel
+theorem c14_23 : checkRange Fl Ml MKl (1031 * 1031) 376833 14 = true := by decide +kernel
+theorem c14_24 : checkRange Fl Ml MKl (1031 * 1031) 393217 14 = true := by decide +kernel
+theorem c14_25 : checkRange Fl Ml MKl (1031 * 1031) 409601 14 = true := by decide +kernel
+theorem c14_26 : checkRange Fl Ml MKl (1031 * 1031) 425985 14 = true := by decide +kernel
+theorem c14_27 : checkRange Fl Ml MKl (1031 * 1031) 442369 14 = true := by decide +kernel
+theorem c14_28 : checkRange Fl Ml MKl (1031 * 1031) 458753 14 = true := by decide +kernel
+theorem c14_29 : checkRange Fl Ml MKl (1031 * 1031) 475137 14 = true := by decide +kernel
+theorem c14_30 : checkRange Fl Ml MKl (1031 * 1031) 491521 14 = true := by decide +kernel
+theorem c14_31 : checkRange Fl Ml MKl (1031 * 1031) 507905 14 = true := by decide +kernel
+theorem c14_32 : checkRange Fl Ml MKl (1031 * 1031) 524289 14 = true := by decide +kernel
+theorem c14_33 : checkRange Fl Ml MKl (1031 * 1031) 540673 14 = true := by decide +kernel
+theorem c14_34 : checkRange Fl Ml MKl (1031 * 1031) 557057 14 = true := by decide +kernel
+theorem c14_35 : checkRange Fl Ml MKl (1031 * 1031) 573441 14 = true := by decide +kernel
+theorem c14_36 : checkRange Fl Ml MKl (1031 * 1031) 589825 14 = true := by decide +kernel
+theorem c14_37 : checkRange Fl Ml MKl (1031 * 1031) 606209 14 = true := by decide +kernel
+theorem c14_38 : checkRange Fl Ml MKl (1031 * 1031) 622593 14 = true := by decide +kernel
+theorem c14_39 : checkRange Fl Ml MKl (1031 * 1031) 638977 14 = true := by decide +kernel
+theorem c14_40 : checkRange Fl Ml MKl (1031 * 1031) 655361 14 = true := by decide +kernel
+theorem c14_41 : checkRange Fl Ml MKl (1031 * 1031) 671745 14 = true := by decide +kernel
+theorem c14_42 : checkRange Fl Ml MKl (1031 * 1031) 688129 14 = true := by decide +kernel
+theorem c14_43 : checkRange Fl Ml MKl (1031 * 1031) 704513 14 = true := by decide +kernel
+theorem c14_44 : checkRange Fl Ml MKl (1031 * 1031) 720897 14 = true := by decide +kernel
+theorem c14_45 : checkRange Fl Ml MKl (1031 * 1031) 737281 14 = true := by decide +kernel
+theorem c14_46 : checkRange Fl Ml MKl (1031 * 1031) 753665 14 = true := by decide +kernel
+theorem c14_47 : checkRange Fl Ml MKl (1031 * 1031) 770049 14 = true := by decide +kernel
+theorem c14_48 : checkRange Fl Ml MKl (1031 * 1031) 786433 14 = true := by decide +kernel
+theorem c14_49 : checkRange Fl Ml MKl (1031 * 1031) 802817 14 = true := by decide +kernel
+theorem c14_50 : checkRange Fl Ml MKl (1031 * 1031) 819201 14 = true := by decide +kernel
+theorem c14_51 : checkRange Fl Ml MKl (1031 * 1031) 835585 14 = true := by decide +kernel
+theorem c14_52 : checkRange Fl Ml MKl (1031 * 1031) 851969 14 = true := by decide +kernel
+theorem c14_53 : checkRange Fl Ml MKl (1031 * 1031) 868353 14 = true := by decide +kernel
+theorem c14_54 : checkRange Fl Ml MKl (1031 * 1031) 884737 14 = true := by decide +kernel
+theorem c14_55 : checkRange Fl Ml MKl (1031 * 1031) 901121 14 = true := by decide +kernel
+theorem c14_56 : checkRange Fl Ml MKl (1031 * 1031) 917505 14 = true := by decide +kernel
+theorem c14_57 : checkRange Fl Ml MKl (1031 * 1031) 933889 14 = true := by decide +kernel
+theorem c14_58 : checkRange Fl Ml MKl (1031 * 1031) 950273 14 = true := by decide +kernel
+theorem c14_59 : checkRange Fl Ml MKl (1031 * 1031) 966657 14 = true := by decide +kernel
+theorem c14_60 : checkRange Fl Ml MKl (1031 * 1031) 983041 14 = true := by decide +kernel
+theorem c14_61 : checkRange Fl Ml MKl (1031 * 1031) 999425 14 = true := by decide +kernel
+theorem c14_62 : checkRange Fl Ml MKl (1031 * 1031) 1015809 14 = true := by decide +kernel
+theorem c14_63 : checkRange Fl Ml MKl (1031 * 1031) 1032193 14 = true := by decide +kernel
+theorem c15_0 : checkRange Fl Ml MKl (1031 * 1031) 1 15 = true :=
+  cr_glue c14_0 c14_1 (by norm_num)
+theorem c15_1 : checkRange Fl Ml MKl (1031 * 1031) 32769 15 = true :=
+  cr_glue c14_2 c14_3 (by norm_num)
+theorem c15_2 : checkRange Fl Ml MKl (1031 * 1031) 65537 15 = true :=
+  cr_glue c14_4 c14_5 (by norm_num)
+theorem c15_3 : checkRange Fl Ml MKl (1031 * 1031) 98305 15 = true :=
+  cr_glue c14_6 c14_7 (by norm_num)
+theorem c15_4 : checkRange Fl Ml MKl (1031 * 1031) 131073 15 = true :=
+  cr_glue c14_8 c14_9 (by norm_num)
+theorem c15_5 : checkRange Fl Ml MKl (1031 * 1031) 163841 15 = true :=
+  cr_glue c14_10 c14_11 (by norm_num)
+theorem c15_6 : checkRange Fl Ml MKl (1031 * 1031) 196609 15 = true :=
+  cr_glue c14_12 c14_13 (by norm_num)
+theorem c15_7 : checkRange Fl Ml MKl (1031 * 1031) 229377 15 = true :=
+  cr_glue c14_14 c14_15 (by norm_num)
+theorem c15_8 : checkRange Fl Ml MKl (1031 * 1031) 262145 15 = true :=
+  cr_glue c14_16 c14_17 (by norm_num)
+theorem c15_9 : checkRange Fl Ml MKl (1031 * 1031) 294913 15 = true :=
+  cr_glue c14_18 c14_19 (by norm_num)
+theorem c15_10 : checkRange Fl Ml MKl (1031 * 1031) 327681 15 = true :=
+  cr_glue c14_20 c14_21 (by norm_num)
+theorem c15_11 : checkRange Fl Ml MKl (1031 * 1031) 360449 15 = true :=
+  cr_glue c14_22 c14_23 (by norm_num)
+theorem c15_12 : checkRange Fl Ml MKl (1031 * 1031) 393217 15 = true :=
+  cr_glue c14_24 c14_25 (by norm_num)
+theorem c15_13 : checkRange Fl Ml MKl (1031 * 1031) 425985 15 = true :=
+  cr_glue c14_26 c14_27 (by norm_num)
+theorem c15_14 : checkRange Fl Ml MKl (1031 * 1031) 458753 15 = true :=
+  cr_glue c14_28 c14_29 (by norm_num)
+theorem c15_15 : checkRange Fl Ml MKl (1031 * 1031) 491521 15 = true :=
+  cr_glue c14_30 c14_31 (by norm_num)
+theorem c15_16 : checkRange Fl Ml MKl (1031 * 1031) 524289 15 = true :=
+  cr_glue c14_32 c14_33 (by norm_num)
+theorem c15_17 : checkRange Fl Ml MKl (1031 * 1031) 557057 15 = true :=
+  cr_glue c14_34 c14_35 (by norm_num)
+theorem c15_18 : checkRange Fl Ml MKl (1031 * 1031) 589825 15 = true :=
+  cr_glue c14_36 c14_37 (by norm_num)
+theorem c15_19 : checkRange Fl Ml MKl (1031 * 1031) 622593 15 = true :=
+  cr_glue c14_38 c14_39 (by norm_num)
+theorem c15_20 : checkRange Fl Ml MKl (1031 * 1031) 655361 15 = true :=
+  cr_glue c14_40 c14_41 (by norm_num)
+theorem c15_21 : checkRange Fl Ml MKl (1031 * 1031) 688129 15 = true :=
+  cr_glue c14_42 c14_43 (by norm_num)
+theorem c15_22 : checkRange Fl Ml MKl (1031 * 1031) 720897 15 = true :=
+  cr_glue c14_44 c14_45 (by norm_num)
+theorem c15_23 : checkRange Fl Ml MKl (1031 * 1031) 753665 15 = true :=
+  cr_glue c14_46 c14_47 (by norm_num)
+theorem c15_24 : checkRange Fl Ml MKl (1031 * 1031) 786433 15 = true :=
+  cr_glue c14_48 c14_49 (by norm_num)
+theorem c15_25 : checkRange Fl Ml MKl (1031 * 1031) 819201 15 = true :=
+  cr_glue c14_50 c14_51 (by norm_num)
+theorem c15_26 : checkRange Fl Ml MKl (1031 * 1031) 851969 15 = true :=
+  cr_glue c14_52 c14_53 (by norm_num)
+theorem c15_27 : checkRange Fl Ml MKl (1031 * 1031) 884737 15 = true :=
+  cr_glue c14_54 c14_55 (by norm_num)
+theorem c15_28 : checkRange Fl Ml MKl (1031 * 1031) 917505 15 = true :=
+  cr_glue c14_56 c14_57 (by norm_num)
+theorem c15_29 : checkRange Fl Ml MKl (1031 * 1031) 950273 15 = true :=
+  cr_glue c14_58 c14_59 (by norm_num)
+theorem c15_30 : checkRange Fl Ml MKl (1031 * 1031) 983041 15 = true :=
+  cr_glue c14_60 c14_61 (by norm_num)
+theorem c15_31 : checkRange Fl Ml MKl (1031 * 1031) 1015809 15 = true :=
+  cr_glue c14_62 c14_63 (by norm_num)
+theorem c16_0 : checkRange Fl Ml MKl (1031 * 1031) 1 16 = true :=
+  cr_glue c15_0 c15_1 (by norm_num)
+theorem c16_1 : checkRange Fl Ml MKl (1031 * 1031) 65537 16 = true :=
+  cr_glue c15_2 c15_3 (by norm_num)
+theorem c16_2 : checkRange Fl Ml MKl (1031 * 1031) 131073 16 = true :=
+  cr_glue c15_4 c15_5 (by norm_num)
+theorem c16_3 : checkRange Fl Ml MKl (1031 * 1031) 196609 16 = true :=
+  cr_glue c15_6 c15_7 (by norm_num)
+theorem c16_4 : checkRange Fl Ml MKl (1031 * 1031) 262145 16 = true :=
+  cr_glue c15_8 c15_9 (by norm_num)
+theorem c16_5 : checkRange Fl Ml MKl (1031 * 1031) 327681 16 = true :=
+  cr_glue c15_10 c15_11 (by norm_num)
+theorem c16_6 : checkRange Fl Ml MKl (1031 * 1031) 393217 16 = true :=
+  cr_glue c15_12 c15_13 (by norm_num)
+theorem c16_7 : checkRange Fl Ml MKl (1031 * 1031) 458753 16 = true :=
+  cr_glue c15_14 c15_15 (by norm_num)
+theorem c16_8 : checkRange Fl Ml MKl (1031 * 1031) 524289 16 = true :=
+  cr_glue c15_16 c15_17 (by norm_num)
+theorem c16_9 : checkRange Fl Ml MKl (1031 * 1031) 589825 16 = true :=
+  cr_glue c15_18 c15_19 (by norm_num)
+theorem c16_10 : checkRange Fl Ml MKl (1031 * 1031) 655361 16 = true :=
+  cr_glue c15_20 c15_21 (by norm_num)
+theorem c16_11 : checkRange Fl Ml MKl (1031 * 1031) 720897 16 = true :=
+  cr_glue c15_22 c15_23 (by norm_num)
+theorem c16_12 : checkRange Fl Ml MKl (1031 * 1031) 786433 16 = true :=
+  cr_glue c15_24 c15_25 (by norm_num)
+theorem c16_13 : checkRange Fl Ml MKl (1031 * 1031) 851969 16 = true :=
+  cr_glue c15_26 c15_27 (by norm_num)
+theorem c16_14 : checkRange Fl Ml MKl (1031 * 1031) 917505 16 = true :=
+  cr_glue c15_28 c15_29 (by norm_num)
+theorem c16_15 : checkRange Fl Ml MKl (1031 * 1031) 983041 16 = true :=
+  cr_glue c15_30 c15_31 (by norm_num)
+theorem c17_0 : checkRange Fl Ml MKl (1031 * 1031) 1 17 = true :=
+  cr_glue c16_0 c16_1 (by norm_num)
+theorem c17_1 : checkRange Fl Ml MKl (1031 * 1031) 131073 17 = true :=
+  cr_glue c16_2 c16_3 (by norm_num)
+theorem c17_2 : checkRange Fl Ml MKl (1031 * 1031) 262145 17 = true :=
+  cr_glue c16_4 c16_5 (by norm_num)
+theorem c17_3 : checkRange Fl Ml MKl (1031 * 1031) 393217 17 = true :=
+  cr_glue c16_6 c16_7 (by norm_num)
+theorem c17_4 : checkRange Fl Ml MKl (1031 * 1031) 524289 17 = true :=
+  cr_glue c16_8 c16_9 (by norm_num)
+theorem c17_5 : checkRange Fl Ml MKl (1031 * 1031) 655361 17 = true :=
+  cr_glue c16_10 c16_11 (by norm_num)
+theorem c17_6 : checkRange Fl Ml MKl (1031 * 1031) 786433 17 = true :=
+  cr_glue c16_12 c16_13 (by norm_num)
+theorem c17_7 : checkRange Fl Ml MKl (1031 * 1031) 917505 17 = true :=
+  cr_glue c16_14 c16_15 (by norm_num)
+theorem c18_0 : checkRange Fl Ml MKl (1031 * 1031) 1 18 = true :=
+  cr_glue c17_0 c17_1 (by norm_num)
+theorem c18_1 : checkRange Fl Ml MKl (1031 * 1031) 262145 18 = true :=
+  cr_glue c17_2 c17_3 (by norm_num)
+theorem c18_2 : checkRange Fl Ml MKl (1031 * 1031) 524289 18 = true :=
+  cr_glue c17_4 c17_5 (by norm_num)
+theorem c18_3 : checkRange Fl Ml MKl (1031 * 1031) 786433 18 = true :=
+  cr_glue c17_6 c17_7 (by norm_num)
+theorem c19_0 : checkRange Fl Ml MKl (1031 * 1031) 1 19 = true :=
+  cr_glue c18_0 c18_1 (by norm_num)
+theorem c19_1 : checkRange Fl Ml MKl (1031 * 1031) 524289 19 = true :=
+  cr_glue c18_2 c18_3 (by norm_num)
+theorem c20_0 : checkRange Fl Ml MKl (1031 * 1031) 1 20 = true :=
+  cr_glue c19_0 c19_1 (by norm_num)
+theorem check20 : checkRange Fl Ml MKl (1031 * 1031) 1 20 = true := c20_0
 
 /-- **Erdős 850, bounded.** There are no distinct `x, y ≤ 2^20` such that `x, y`, `x+1, y+1`
 and `x+2, y+2` have the same prime factors. Same predicate as Formal Conjectures `Erdos850.erdos_850`. -/
