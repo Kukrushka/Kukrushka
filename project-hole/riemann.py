@@ -166,5 +166,53 @@ def check():
     open(os.path.join(R, "results", "riemann_forecast_check.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
 
 
+# --- после проверки 2025–2026 (7 дек 2026): волна текстов в хранилищах без рецензии ---------------------------
+# Zenodo, viXra, SSRN, Hexagon, Preprints.org, Figshare, OSF Preprints, PhilPapers, Qeios, Open Science Framework, Authorea
+EXCL = ["S4306400562", "S2883122597", "S4210172589", "S7407155681", "S6309402219", "S4377196282", "S4306401127",
+        "S4306402130", "S4210177074", "S7407050956", "S4363604296"]
+NOREV = "".join(f",primary_location.source.id:!{s}" for s in EXCL)
+
+
+def wave():
+    out = ["# Волна «гипотезы Римана» в хранилищах без рецензии\n",
+           "Статьи с фразой «riemann hypothesis» в названии или аннотации (OpenAlex), по годам:\n",
+           "| год | всего | без хранилищ без рецензии | Zenodo |\n|---|---|---|---|"]
+    base = f"{API}/works?filter=title_and_abstract.search:" + urllib.parse.quote('"riemann hypothesis"')
+    for yr in range(2015, 2027):
+        n = lambda extra: get(f"{base},publication_year:{yr}{extra}&per_page=1&select=id")["meta"]["count"]
+        out.append(f"| {yr} | {n('')} | {n(NOREV)} | {n(',primary_location.source.id:S4306400562')} |")
+    open(os.path.join(R, "results", "riemann_wave.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
+
+
+def clean():
+    """Разведка (придумана ПОСЛЕ того, как увидел исход): та же проверка 2025–2026 без хранилищ без рецензии."""
+    rows = jload(P("forecast_rows.json.gz")); path = P("recent_clean.json.gz")
+    if not os.path.exists(path):
+        def work(r):
+            d = get(q(r["a"], r["b"]).replace("publication_year:2000-2026", "publication_year:2025-2026" + NOREV))
+            return r["a"] + "|" + r["b"], sum(g["count"] for g in d["group_by"])
+        with ThreadPoolExecutor(8) as ex: jsave(dict(ex.map(work, rows)), path)
+    rec = jload(path); K = max(1, len(rows) // 10)
+    y = np.array([rec[r["a"] + "|" + r["b"]] >= EVENT_NEW for r in rows], float)
+    out = ["# Разведка: свежий прогноз без хранилищ без рецензии (придумано после исхода — не проверка)\n",
+           f"Исключены источники: {', '.join(EXCL)}",
+           f"Дыр: {len(rows)}; событие (≥ {EVENT_NEW} статей 2025–2026 в журналах, arXiv, HAL и т. п.): {int(y.sum())} ({y.mean():.1%})\n"]
+    table(rows, y, out)
+    out.append("\n## Сбывшиеся из топ-10% Hole (без хранилищ без рецензии)\n")
+    for r in sorted([r for r in rows[:K] if rec[r['a'] + '|' + r['b']] >= EVENT_NEW], key=lambda r: -rec[r["a"] + "|" + r["b"]])[:20]:
+        out.append(f"- {r['a']} + {r['b']}: до 2024 — {r['old']}, 2025–26 — {rec[r['a'] + '|' + r['b']]} (через: {', '.join(r['bridges'])})")
+    open(os.path.join(R, "results", "riemann_clean.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
+
+
+def addendum():
+    """Поправка к правилам проверки 2027–2028, принятая до появления данных 2027 года."""
+    a = {"дата": time.strftime("%Y-%m-%d"), "к_списку": sha(jload(P("bridges_2027.json"))),
+         "почему": "в 2025–2026 большинство совместных упоминаний ядра гипотезы Римана — тексты в Zenodo и других хранилищах без рецензии",
+         "главное_событие": f">= {EVENT_2027} совместных статей за 2027-2028 БЕЗ источников {EXCL}",
+         "дополнительно": "то же со всеми источниками (как в исходных правилах) — отчитываться обоими числами"}
+    jsave(a, P("addendum_2027.json")); print(f"[addendum] ПЕЧАТЬ: {sha(a)}")
+
+
 if __name__ == "__main__":
-    {"prereg": prereg, "fetch": fetch, "backtest": backtest, "forecast": forecast, "check": check}[sys.argv[1]]()
+    {"prereg": prereg, "fetch": fetch, "backtest": backtest, "forecast": forecast, "check": check,
+     "wave": wave, "clean": clean, "addendum": addendum}[sys.argv[1]]()
