@@ -275,7 +275,7 @@ def pows (f : ℕ → Bool) (p L : ℕ) : ℕ → ℕ → Bool
 def walk (Rb L : ℕ) (T : ℕ → ℕ → Bool) : List ℕ → ℕ → ℕ → Bool
   | [], v, r => T v r
   | p :: ps, v, r => bif Nat.ble Rb (r * p) || Nat.blt L (v * p) then T v r
-      else walk Rb L T ps v r && pows (fun w => walk Rb L T ps w (r * p)) p L 64 (v * p)
+      else pows (fun w => walk Rb L T ps w (r * p)) p L 64 (v * p) && walk Rb L T ps v r
 
 theorem pows_sound (f : ℕ → Bool) (p L : ℕ) (hp : 0 < p) :
     ∀ k w, pows f p L k w = true → ∀ e, e < k → w * p ^ e ≤ L → f (w * p ^ e) = true := by
@@ -344,7 +344,7 @@ theorem walk_sound (Rb L : ℕ) (T : ℕ → ℕ → Bool) (hL : L < 2 ^ 64) :
       · -- p does not divide m
         have hmm : m' = m := by rw [← hmd, he0, pow_zero, one_mul]
         rw [← hmm]
-        exact ih hch' hpr' v r hv hr h.1 m' hm'0 hq' (by rw [hmm]; exact hvm)
+        exact ih hch' hpr' v r hv hr h.2 m' hm'0 hq' (by rw [hmm]; exact hvm)
           (by rw [hmm]; exact hrm)
       · have hrp : rad (p ^ e) = p := rad_prime_pow hpp (by omega)
         have hpe : p ^ e ≤ L := le_trans (Nat.le_mul_of_pos_left _ hv)
@@ -359,7 +359,7 @@ theorem walk_sound (Rb L : ℕ) (T : ℕ → ℕ → Bool) (hL : L < 2 ^ 64) :
         have hle : v * p * p ^ (e - 1) ≤ L := by
           rw [hw]
           exact le_trans (Nat.mul_le_mul_left v (Nat.le_of_dvd hm ⟨m', hmd.symm⟩)) hvm
-        have hf := pows_sound _ p L hpp.pos 64 (v * p) h.2 (e - 1) heL hle
+        have hf := pows_sound _ p L hpp.pos 64 (v * p) h.1 (e - 1) heL hle
         rw [hw] at hf
         have := ih hch' hpr' (v * p ^ e) (r * p) (Nat.mul_pos hv (pow_pos hpp.pos e))
           (Nat.mul_pos hr hpp.pos) hf m' hm'0 hq'
