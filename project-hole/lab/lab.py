@@ -137,14 +137,66 @@ def lean_closure(root, start):
 
 
 COMPARE = r'''
-open Lean Meta Elab Command in
+section LabTools
+open Lean Meta Elab Command
+
+/-- `LabCheck.X` → `X`: имена задания, переложенные в пространство LabCheck, возвращаются к именам решения. -/
+def labName (k : Name) : Name := if (`LabCheck).isPrefixOf k then k.replacePrefix `LabCheck .anonymous else k
+
+partial def labRen (e : Expr) : Expr := e.replace fun
+  | .const k ls => some (.const (labName k) ls)
+  | .proj s i b => some (.proj (labName s) i (labRen b))
+  | _ => none
+
+def labSame (a b : Expr) : MetaM Bool := do
+  if a == b then return true else isDefEq a b
+
 elab "#lab_compare " a:ident b:ident : command => liftTermElabM do
   let ca ← getConstInfo a.getId
   let cb ← getConstInfo b.getId
   unless ca.levelParams.length == cb.levelParams.length do throwError "LAB_FAIL universes {a.getId}"
-  let ta := ca.type.instantiateLevelParams ca.levelParams (cb.levelParams.map Level.param)
-  if ← isDefEq ta cb.type then logInfo m!"LAB_OK {a.getId}" else throwError "LAB_FAIL type mismatch {a.getId}"
+  let ta := (labRen ca.type).instantiateLevelParams ca.levelParams (cb.levelParams.map Level.param)
+  if ← labSame ta cb.type then logInfo m!"LAB_OK {a.getId}" else throwError "LAB_FAIL type mismatch {a.getId}"
+
+/-- Как Comparator: каждое объявление задания должно иметь в решении одноимённое с тем же типом,
+а определения — с тем же значением (теоремы задания со `sorry` сравниваются только по типу). -/
+elab "#lab_compare_all" : command => liftTermElabM do
+  let env ← getEnv
+  let mut ok : Nat := 0
+  let mut bad : Array String := #[]
+  for (n, ci) in env.constants.map₂.toList do
+    unless (`LabCheck).isPrefixOf n do continue
+    let m := n.replacePrefix `LabCheck .anonymous
+    match env.find? m with
+    | none => bad := bad.push s!"нет в решении: {m}"
+    | some cj =>
+      if ci.levelParams.length != cj.levelParams.length then
+        bad := bad.push s!"универсумы: {m}"
+      else
+        let inst := fun (e : Expr) => (labRen e).instantiateLevelParams ci.levelParams (cj.levelParams.map Level.param)
+        let tyOk ← try labSame (inst ci.type) cj.type catch _ => pure false
+        let valOk ← try (match ci, cj with
+          | .defnInfo d, .defnInfo d' => labSame (inst d.value) d'.value
+          | .defnInfo _, _ => pure false
+          | _, _ => pure true) catch _ => pure false
+        if tyOk && valOk then ok := ok + 1 else bad := bad.push s!"{if tyOk then "значение" else "тип"} не совпал: {m}"
+  logInfo m!"LAB_ALL ok={ok} bad={bad.size}"
+  for b in bad do logInfo m!"LAB_BAD {b}"
+end LabTools
 '''
+
+
+def open_scopes(body):
+    # незакрытые namespace/section задания (например, `noncomputable section` до конца файла)
+    st = []
+    for l in re.sub(r"/-.*?-/", "", body, flags=re.S).splitlines():
+        s = re.sub(r"--.*", "", l).strip()
+        mn = re.match(r"namespace\s+(\S+)", s); ms = re.match(r"(?:noncomputable\s+)?(?:public\s+)?section\b\s*(\S*)", s)
+        if mn: st.append(mn.group(1))
+        elif ms: st.append(ms.group(1))
+        elif re.match(r"end\b", s) and st: st.pop()
+    return st
+
 
 
 def lean(repo, cfgpath, work=None):
@@ -182,7 +234,7 @@ def lean(repo, cfgpath, work=None):
     imps = [l for l in ch.splitlines() if re.match(r"\s*(public\s+)?import\s", l)]
     body = "\n".join(l for l in ch.splitlines() if not re.match(r"\s*(public\s+)?import\s", l) and l.strip() != "module")
     chk = "\n".join([*(re.sub(r"^\s*public\s+", "", l) for l in imps), f"import {cfg['solution_module']}", COMPARE,
-                     "namespace LabCheck", body, "end LabCheck", ""])
+                     "namespace LabCheck", body, *(f"end {x}".rstrip() for x in reversed(open_scopes(body))), "end LabCheck", "#lab_compare_all", ""])
     for t in cfg["theorem_names"]: chk += f"#lab_compare LabCheck.{t} {t}\n#print axioms {t}\n"
     os.makedirs(os.path.join(work, "LabCheck"), exist_ok=True); open(os.path.join(work, "LabCheck", "Check.lean"), "w").write(chk)
     env = dict(os.environ); tc = open(os.path.join(work, "lean-toolchain")).read().strip()
@@ -213,6 +265,9 @@ def lean(repo, cfgpath, work=None):
         axs = [a.strip() for a in ax.group(1).split(",")] if ax else None
         extra = sorted(set(axs or []) - set(cfg["permitted_axioms"])) if axs is not None else ["?"]
         rep.append(f"Теорема `{t}`: формулировка задания {'СОВПАДАЕТ (defeq)' if okt else 'НЕ СОВПАЛА'}; аксиомы {axs}; лишние: {extra or 'нет'}")
+    al = re.search(r"LAB_ALL ok=(\d+) bad=(\d+)", txt); bads = re.findall(r"LAB_BAD (.*)", txt)
+    rep.append(f"Все объявления задания против решения (как Comparator): " + (f"совпало {al.group(1)}, расхождений {al.group(2)}" if al else "не выполнено")
+               + "".join(f"\n  - {b}" for b in bads[:30]))
     if c.returncode: rep.append("Контрольный файл упал:\n" + "\n".join(l for l in txt.splitlines() if "error" in l)[:2000])
     # повторная проверка ядром каждого модуля
     lp = sh("lake env printenv LEAN_PATH").stdout.strip(); bindir = os.path.expanduser(f"~/.elan/toolchains/{tc.replace('/', '--').replace(':', '---')}/bin")
