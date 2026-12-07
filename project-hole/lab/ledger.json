@@ -136,7 +136,8 @@
    "файлы": [],
    "статус": "проверено",
    "итог": "results/poincare_lean_check.md",
-   "проверка": "python3 lab/lab.py lean <клон openai/math> ComparatorChallenges/SmoothPoincare.json"
+   "проверка": "python3 lab/lab.py lean <клон openai/math> ComparatorChallenges/SmoothPoincare.json",
+   "оговорка": "leanchecker: 2547/2547 модулей OK (2026-12-07)"
   },
   {
    "id": "hirsch_lean",
