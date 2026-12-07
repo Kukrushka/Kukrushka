@@ -231,6 +231,16 @@
    "команды": [
     "python3 riemann.py check2029"
    ]
+  },
+  {
+   "id": "erdos850_lean",
+   "файлы": [
+    "lean_check/erdos850/Erdos850Bound.lean",
+    "lean_check/erdos850/crosscheck.py"
+   ],
+   "статус": "проверено",
+   "итог": "results/erdos850_lean.md",
+   "оговорка": "конечная граница x, y ≤ 2^20, а не решение задачи; Lean 4.34.1 + Mathlib d13f23b"
   }
  ]
 }

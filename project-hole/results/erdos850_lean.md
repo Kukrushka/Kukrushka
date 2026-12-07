@@ -1,6 +1,6 @@
 # Erdős №850 (Erdős–Woods): bound checked by the Lean kernel
 
-**Result (draft; the final run is in progress).** There are no distinct x, y ≤ 2²⁰ = 1 048 576 such that x and y,
+**Result (2026-12-07, checked).** There are no distinct x, y ≤ 2²⁰ = 1 048 576 such that x and y,
 x+1 and y+1, x+2 and y+2 have the same prime factors. The statement uses the same predicate as
 Formal Conjectures `Erdos850.erdos_850` (`Nat.primeFactors`). The proof is
 `lean_check/erdos850/Erdos850Bound.lean`: only `decide +kernel` (the Lean kernel itself), no `native_decide`,
@@ -33,6 +33,13 @@ we found no other Lean proof of a bound for №850.
 4. **M is squarefree**: each listed p is shown prime inside the kernel via gcd(p, (p−1)!) = 1 (`prime_of_gcd_fact`),
    and no p divides the product of the rest (`sqf_of_list`).
    The soundness of the check does not depend on the list of primes being complete: a missing prime would only make the check fail.
+
+## Run
+
+- Compiles without errors; `#print axioms erdos_850_le_two_pow_20` → [propext, Classical.choice, Quot.sound].
+- The first attempt, one `decide` over all 2²⁰ values, was **killed for lack of memory**.
+  The final version checks 64 blocks of 2¹⁴ as separate theorems and glues them with the lemma `cr_glue`.
+  Peak memory 2.2 GB.
 
 ## Self-checks
 
