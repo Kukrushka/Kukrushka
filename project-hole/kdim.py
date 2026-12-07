@@ -172,26 +172,31 @@ def write(tag):
     with open(os.path.join(R, f"kdim_{tag}.md"), "w") as fh: fh.write("\n".join(out) + "\n")
 
 
-def nxt(field="medicine", top=400, keep=100):
-    """Список на 2027–2028: самые сильные по парам треугольники (2010–2024), всё ещё пустые по 2026 год."""
+def nxt(field="medicine", batch=2000, cap=30000, keep=100):
+    """Список на 2027–2028: треугольники графа 2010–2024 по убыванию силы пар; проверяем пачками,
+    пока не наберём `keep` всё ещё пустых (<= HOLE статей вместе за 2010–2026), но не больше `cap` проверок."""
     names, C, W, adj, single = graph(2010, 2024, field)
     w = lambda x, y: W[(x, y)] if (x, y) in W else W[(y, x)]
     tri = [(math.exp(np.mean([math.log(w(x, y)) for x, y in itertools.combinations(t, 2)])), t) for t in cliques(C, adj, 3)]
-    tri.sort(key=lambda z: (-z[0], z[1])); rows = [{"ids": list(t), "names": [names[z] for z in t], "pairs": s} for s, t in tri[:top]]
-    tag = f"next_{field}"; fetch(tag, rows, 2010, 2026, "check.json.gz"); c = jload(P(tag, "check.json.gz"))
-    for r in rows: r["вместе_2010_2026"] = span(c[key(r)], 2010, 2026); r["вместе_2025_2026"] = span(c[key(r)], 2025, 2026)
-    empty = [r for r in rows if r["вместе_2010_2026"] <= HOLE][:keep]
+    tri.sort(key=lambda z: (-z[0], z[1])); tag = f"next_{field}"; empty = []; checked = 0
+    while len(empty) < keep and checked < min(cap, len(tri)):
+        rows = [{"ids": list(t), "names": [names[z] for z in t], "pairs": s, "ранг": checked + i + 1}
+                for i, (s, t) in enumerate(tri[checked:checked + batch])]
+        fetch(tag, rows, 2010, 2026, "check.json.gz"); c = jload(P(tag, "check.json.gz")); checked += len(rows)
+        for r in rows:
+            r["вместе_2010_2026"] = span(c[key(r)], 2010, 2026)
+            if r["вместе_2010_2026"] <= HOLE and len(empty) < keep: empty.append(r)
+        say(f"[{tag}] проверено {checked}, пустых {len(empty)}")
     f = {"вопрос": "Какие пустые треугольники заполнятся в 2027–2028?", "область": field,
-         "отбор": f"все треугольники графа 2010–2024 (рёбра >= {EDGE}), топ-{top} по силе пар, из них <= {HOLE} статей вместе за 2010–2026, первые {keep}",
+         "отбор": f"все треугольники графа 2010–2024 (рёбра >= {EDGE}) по убыванию силы пар; первые {keep}, у которых <= {HOLE} статей вместе за 2010–2026 (проверено {checked})",
          "событие": ">= 3 статей со всеми тремя понятиями вместе за 2027–2028",
          "проверка": "в 2029 году: доля событий в списке против случайных пустых треугольников того же графа",
          "список": empty}
-    jsave(f, P(tag, "forecast.json"))
+    jsave(f, P(tag, "forecast.json")); out.clear()
     say(f"# Список на 2027–2028 ({field}): пустые треугольники с самыми сильными сторонами\n")
-    say(f"Треугольников в графе: {len(tri)}; проверено сильнейших: {top}; всё ещё пустых: {len(empty)}  \nПЕЧАТЬ: {sha(f)}\n")
-    for i, r in enumerate(empty, 1): say(f"{i}. {' + '.join(r['names'])}")
+    say(f"Треугольников в графе: {len(tri)}; проверено сильнейших: {checked}; в списке: {len(empty)}  \nПЕЧАТЬ: {sha(f)}\n")
+    for i, r in enumerate(empty, 1): say(f"{i}. {' + '.join(r['names'])} (ранг силы {r['ранг']})")
     with open(os.path.join(R, f"next_2027_{field}.md"), "w") as fh: fh.write("\n".join(out) + "\n")
-
 
 if __name__ == "__main__":
     if sys.argv[1] == "next": nxt(*sys.argv[2:3]); sys.exit()
