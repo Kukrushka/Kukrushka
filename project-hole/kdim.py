@@ -198,6 +198,23 @@ def nxt(field="medicine", batch=2000, cap=30000, keep=100):
     for i, r in enumerate(empty, 1): say(f"{i}. {' + '.join(r['names'])} (ранг силы {r['ранг']})")
     with open(os.path.join(R, f"next_2027_{field}.md"), "w") as fh: fh.write("\n".join(out) + "\n")
 
+def nxt_control(field="medicine", n=3000, seed=2029):
+    """Контроль для списка 2027–2028 (запечатан 7 дек 2026, до исхода): случайные треугольники того же графа
+    (random.Random(2029).sample, без треугольников из списка), у которых <= HOLE статей вместе за 2010–2026."""
+    names, C, W, adj, single = graph(2010, 2024, field)
+    tag = f"next_{field}"; f = jload(P(tag, "forecast.json")); used = {tuple(r["ids"]) for r in f["список"]}
+    tri = sorted(t for t in cliques(C, adj, 3) if t not in used)
+    S = sorted(random.Random(seed).sample(tri, min(n, len(tri))))
+    rows = [{"ids": list(t), "names": [names[z] for z in t]} for t in S]
+    fetch(tag, rows, 2010, 2026, "control_check.json.gz"); c = jload(P(tag, "control_check.json.gz"))
+    ctrl = [r for r in rows if span(c[key(r)], 2010, 2026) <= HOLE]
+    g = {"к_прогнозу": sha(f), "отбор": f"random.Random({seed}).sample({n}) из {len(tri)} треугольников графа 2010–2024 вне списка; оставлены пустые (<= {HOLE} статей вместе за 2010–2026)",
+         "событие": f["событие"], "контроль": ctrl}
+    jsave(g, P(tag, "control.json"))
+    print(f"[{tag}] контроль: {len(ctrl)} пустых из {len(rows)}; ПЕЧАТЬ {sha(g)}")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "next": nxt(*sys.argv[2:3]); sys.exit()
+    if sys.argv[1] == "next_control": nxt_control(*sys.argv[2:3]); sys.exit()
     {"prereg": prereg, "past": past, "seal": seal, "future": future, "check": check}[sys.argv[1]](sys.argv[2])
