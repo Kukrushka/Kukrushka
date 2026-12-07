@@ -24,7 +24,16 @@ EDGE, HOLE = 5, 2
 CONF = {"f3": dict(k=3, past=(2010, 2024), fut=(2025, 2026), event=3, seed=2032, n=8000,
                    title="Свежий прогноз: пустые треугольники 2010–2024 → 2025–2026"),
         "b4": dict(k=4, past=(2000, 2014), fut=(2017, 2024), event=3, seed=2033, n=10000,
-                   title="4 измерения: пустые четвёрки 2000–2014 → 2017–2024")}
+                   title="4 измерения: пустые четвёрки 2000–2014 → 2017–2024"),
+        "b5": dict(k=5, past=(2000, 2014), fut=(2017, 2024), event=2, seed=2034, n=20000,
+                   title="5 измерений: пустые пятёрки 2000–2014 → 2017–2024"),
+        "m3": dict(k=3, past=(2000, 2014), fut=(2017, 2024), event=5, seed=2035, n=8000, field="materials",
+                   title="Материалы: пустые треугольники 2000–2014 → 2017–2024"),
+        "a3": dict(k=3, past=(2000, 2014), fut=(2017, 2024), event=5, seed=2036, n=8000, field="ai",
+                   title="ИИ: пустые треугольники 2000–2014 → 2017–2024")}
+FIELD = {"medicine": ("data/prereg_300.json", "data/pairs_300.json.gz"),
+         "materials": ("data/materials/prereg.json", "data/materials/pairs.json.gz"),
+         "ai": ("data/ai/prereg.json", "data/ai/pairs.json.gz")}
 LAB = {"holek": "Hole в k измерениях (общие соседи)", "pairs": "сила пар", "pop": "популярность"}
 out = []
 def say(s=""): print(s, flush=True); out.append(s)
@@ -32,11 +41,11 @@ P = lambda tag, name: os.path.join(D, f"{tag}_{name}")
 key = lambda r: "|".join(r["ids"])
 
 
-def graph(y0, y1):
-    pre = jload(os.path.join(HERE, "data", "prereg_300.json"))
+def graph(y0, y1, field="medicine"):
+    pre = jload(os.path.join(HERE, FIELD[field][0]))
     names = {l.split(" ", 1)[0]: l.split(" ", 1)[1] for l in pre["понятия"]}; C = sorted(names)
-    d = jload(os.path.join(HERE, "data", "pairs_300.json.gz"))
-    pc = lambda a, b: span(d[f"{a}|{b}"] if f"{a}|{b}" in d else d[f"{b}|{a}"], y0, y1)
+    d = jload(os.path.join(HERE, FIELD[field][1]))
+    pc = lambda a, b: span(d.get(f"{a}|{b}", d.get(f"{b}|{a}", {})), y0, y1)
     W = {(a, b): pc(a, b) for a, b in itertools.combinations(C, 2)}
     adj = {c: set() for c in C}
     for (a, b), n in W.items():
@@ -54,7 +63,7 @@ def cliques(C, adj, k):
 
 
 def prereg(tag):
-    cf = CONF[tag]; k = cf["k"]; names, C, W, adj, single = graph(*cf["past"])
+    cf = CONF[tag]; k = cf["k"]; names, C, W, adj, single = graph(*cf["past"], cf.get("field", "medicine"))
     rnd = random.Random(cf["seed"]); res, total = [], 0
     for t in cliques(C, adj, k):  # выборка резервуаром (алгоритм R)
         if total < cf["n"]: res.append(t)
@@ -71,7 +80,8 @@ def prereg(tag):
                      "pairs": math.exp(np.mean([math.log(w(x, y)) for x, y in itertools.combinations(t, 2)])),
                      "pop": math.exp(np.mean([math.log(single[z]) for z in t]))})
     p = {"вопрос": cf["title"], "k": k, "прошлое": f"{cf['past'][0]}-{cf['past'][1]}", "будущее": f"{cf['fut'][0]}-{cf['fut'][1]}",
-         "фигура": f"все пары из {k} понятий >= {EDGE} совместных статей в прошлом (data/pairs_300.json.gz)",
+         "область": cf.get("field", "medicine"),
+         "фигура": f"все пары из {k} понятий >= {EDGE} совместных статей в прошлом ({FIELD[cf.get('field', 'medicine')][1]})",
          "дыра": f"все {k} понятий вместе в <= {HOLE} статьях в прошлом",
          "событие": f">= {cf['event']} статей со всеми {k} понятиями вместе в будущем",
          "выборка": f"{len(rows)} из {total} фигур, резервуар random.Random({cf['seed']}) по порядку перебора, затем sorted",
@@ -162,5 +172,27 @@ def write(tag):
     with open(os.path.join(R, f"kdim_{tag}.md"), "w") as fh: fh.write("\n".join(out) + "\n")
 
 
+def nxt(field="medicine", top=400, keep=100):
+    """Список на 2027–2028: самые сильные по парам треугольники (2010–2024), всё ещё пустые по 2026 год."""
+    names, C, W, adj, single = graph(2010, 2024, field)
+    w = lambda x, y: W[(x, y)] if (x, y) in W else W[(y, x)]
+    tri = [(math.exp(np.mean([math.log(w(x, y)) for x, y in itertools.combinations(t, 2)])), t) for t in cliques(C, adj, 3)]
+    tri.sort(key=lambda z: (-z[0], z[1])); rows = [{"ids": list(t), "names": [names[z] for z in t], "pairs": s} for s, t in tri[:top]]
+    tag = f"next_{field}"; fetch(tag, rows, 2010, 2026, "check.json.gz"); c = jload(P(tag, "check.json.gz"))
+    for r in rows: r["вместе_2010_2026"] = span(c[key(r)], 2010, 2026); r["вместе_2025_2026"] = span(c[key(r)], 2025, 2026)
+    empty = [r for r in rows if r["вместе_2010_2026"] <= HOLE][:keep]
+    f = {"вопрос": "Какие пустые треугольники заполнятся в 2027–2028?", "область": field,
+         "отбор": f"все треугольники графа 2010–2024 (рёбра >= {EDGE}), топ-{top} по силе пар, из них <= {HOLE} статей вместе за 2010–2026, первые {keep}",
+         "событие": ">= 3 статей со всеми тремя понятиями вместе за 2027–2028",
+         "проверка": "в 2029 году: доля событий в списке против случайных пустых треугольников того же графа",
+         "список": empty}
+    jsave(f, P(tag, "forecast.json"))
+    say(f"# Список на 2027–2028 ({field}): пустые треугольники с самыми сильными сторонами\n")
+    say(f"Треугольников в графе: {len(tri)}; проверено сильнейших: {top}; всё ещё пустых: {len(empty)}  \nПЕЧАТЬ: {sha(f)}\n")
+    for i, r in enumerate(empty, 1): say(f"{i}. {' + '.join(r['names'])}")
+    with open(os.path.join(R, f"next_2027_{field}.md"), "w") as fh: fh.write("\n".join(out) + "\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "next": nxt(*sys.argv[2:3]); sys.exit()
     {"prereg": prereg, "past": past, "seal": seal, "future": future, "check": check}[sys.argv[1]](sys.argv[2])
