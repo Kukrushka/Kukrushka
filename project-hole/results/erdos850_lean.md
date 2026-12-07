@@ -40,6 +40,12 @@ we found no other Lean proof of a bound for №850.
 - The first attempt, one `decide` over all 2²⁰ values, was **killed for lack of memory**.
   The final version checks 64 blocks of 2¹⁴ as separate theorems and glues them with the lemma `cr_glue`.
   Peak memory 2.2 GB.
+- **Independent replay:** the `.olean` was rebuilt and re-checked from scratch with `leanchecker`.
+  It took 24 minutes and exited with code 0. Earlier the same tool correctly failed, with code 1, when the `.olean` was missing,
+  so a pass from it means something.
+- The theorem's statement, as Lean prints it:
+  `∀ (x y : ℕ), x ≠ y → x ≤ 2 ^ 20 → y ≤ 2 ^ 20 → ¬(x.primeFactors = y.primeFactors ∧
+  (x + 1).primeFactors = (y + 1).primeFactors ∧ (x + 2).primeFactors = (y + 2).primeFactors)`.
 
 ## Self-checks
 
