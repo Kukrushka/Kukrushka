@@ -6,7 +6,9 @@ instance splits `walk … Pl 1 1 = true` into kernel-checked pieces (`decide +ke
 cost, glued by `W_cons` / `PW_step` lemmas.  The Python walk mirrors the Lean `walk` exactly;
 if it did not, the generated proof would simply fail to check.
 
-usage: gen_smart.py N COST_LIMIT out.lean
+usage: gen_smart.py N COST_LIMIT out.lean            (one file)
+       gen_smart.py N COST_LIMIT Dir/Name.lean K       (K leaf modules Name/Part*.lean that build in
+                                                        parallel, Name/Defs.lean, and Name.lean)
 """
 import sys, math
 
@@ -85,7 +87,7 @@ if top is None:
 
 M = math.prod(P)
 lib = "import Erdos850SmartLib\n\nnamespace Erdos850Smart\n\n"
-Ntag = sys.argv[4] if len(sys.argv) > 4 else str(N)
+K = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 inst = f"""/-! ## Instance: N = {N} (Rb = {Rb}, {len(P)} primes, cost limit {C}) -/
 
 def Pl : List ℕ := [{", ".join(map(str, P))}]
@@ -111,9 +113,9 @@ theorem PW_step (i p r k w : ℕ) (hc : Nat.blt LLn w = false)
   unfold PW at *
   simp only [pows, hc, Bool.cond_false, Bool.and_eq_true]
   exact ⟨h1, h2⟩
-
-{chr(10).join(out)}
-
+"""
+body = chr(10).join(out)
+tail = f"""
 theorem walk_all : walk Rbn LLn Tn Pl 1 1 = true := {top}
 
 theorem erdos_850_bound : ∀ x y : ℕ, x ≠ y → x ≤ {N} → y ≤ {N} →
@@ -130,5 +132,23 @@ end Erdos850Smart
 
 #print axioms Erdos850Smart.erdos_850_bound
 """
-open(OUT, "w", encoding="utf-8").write(lib + inst)
+if K == 0:
+    open(OUT, "w", encoding="utf-8").write(lib + inst + "\n" + body + "\n" + tail)
+else:
+    import os
+    base = OUT[:-5] if OUT.endswith(".lean") else OUT
+    name = os.path.basename(base); os.makedirs(base, exist_ok=True)
+    leaves = [t for t in out if t.endswith("by decide +kernel")]
+    glue = [t for t in out if not t.endswith("by decide +kernel")]
+    open(f"{base}/Defs.lean", "w", encoding="utf-8").write(lib + inst + "\nend Erdos850Smart\n")
+    parts = []
+    for j in range(K):
+        chunk = leaves[j::K]
+        if not chunk: continue
+        parts.append(f"{name}.Part{j}")
+        open(f"{base}/Part{j}.lean", "w", encoding="utf-8").write(
+            f"import {name}.Defs\n\nnamespace Erdos850Smart\n\n" + "\n".join(chunk) + "\n\nend Erdos850Smart\n")
+    imports = "\n".join(f"import {p}" for p in parts)
+    open(base + ".lean", "w", encoding="utf-8").write(
+        f"{imports}\n\nnamespace Erdos850Smart\n\n" + "\n".join(glue) + "\n" + tail)
 print(f"N={N} Rb={Rb} primes={len(P)} total_cost={total} leaves={stats['leaves']} glue={stats['glue']} candidates={stats['cand']}")
