@@ -5,7 +5,7 @@
 | Bound | File | Method | Compile | Axioms | `leanchecker` replay |
 |---|---|---|---|---|---|
 | 2²⁰ | `Erdos850Bound.lean` | every y (below) | ok | standard 3 | passed |
-| 10⁷ | `Erdos850Bound7.lean` | every y, B = 3169 | 115 min | standard 3 | running |
+| 10⁷ | `Erdos850Bound7.lean` | every y, B = 3169 | 115 min | standard 3 | passed (exit 0, 142 min) |
 | **10¹⁰** | `Smart10.lean` + `Erdos850SmartLib.lean` | smart certificate | 47 min | standard 3 | running |
 | 10¹² | `gen_smart.py 1e12 20000` | smart certificate | running | — | — |
 
