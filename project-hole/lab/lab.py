@@ -154,7 +154,10 @@ def lean(repo, cfgpath, work=None):
     os.makedirs(work, exist_ok=True); rep = [f"# Lean-проверка: {name}\n", f"Репозиторий: {repo} @ `{commit}`; задание `{cfgpath}`\n"]
     own, ext = lean_closure(leanroot, [cfg["solution_module"], cfg["challenge_module"]])
     rep.append(f"Замыкание импортов: {len(own)} файлов; внешние пакеты: {', '.join(ext)}")
-    if set(ext) - {"Mathlib", "Lean", "Init", "Std"}: rep.append("ВНИМАНИЕ: нужны пакеты кроме Mathlib — этот режим их не подключает.")
+    core = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Lake"}
+    reqs = re.findall(r'require\s+«?([\w\-]+)»?\s+from\s+git\s*\n?\s*"([^"]+)"\s*@\s*"([0-9a-f]+)"', open(os.path.join(leanroot, "lakefile.lean")).read())
+    extra = [(n, u, r) for n, u, r in reqs if n in set(ext) - core]
+    if set(ext) - core: rep.append(f"Нужны пакеты кроме Mathlib: {', '.join(sorted(set(ext) - core))}; подключаю напрямую: {', '.join(n for n, _, _ in extra) or 'нет'} (остальные — транзитивно)")
     for m in own:
         f = m.replace(".", "/") + ".lean"; os.makedirs(os.path.join(work, os.path.dirname(f)), exist_ok=True)
         shutil.copy(os.path.join(leanroot, f), os.path.join(work, f))
@@ -163,6 +166,7 @@ def lean(repo, cfgpath, work=None):
     rev = next(p["rev"] for p in man["packages"] if p["name"] == "mathlib")
     libs = sorted({m.split(".")[0] for m in own})
     lf = ["import Lake", "open Lake DSL", "", "package LabCheck where", "  leanOptions := #[⟨`autoImplicit, false⟩]", "",
+          *(f'require «{n}» from git\n  "{u}" @ "{r}"' for n, u, r in extra),
           f'require mathlib from git\n  "https://github.com/leanprover-community/mathlib4.git" @ "{rev}"', ""]
     lf += [f"lean_lib {l} where globs := #[`{l}.+]" for l in libs] + ["lean_lib LabCheck where globs := #[`LabCheck.+]"]
     open(os.path.join(work, "lakefile.lean"), "w").write("\n".join(lf) + "\n")
@@ -187,6 +191,16 @@ def lean(repo, cfgpath, work=None):
     sh = lambda c: subprocess.run(c, shell=True, cwd=work, env=env, capture_output=True, text=True)
     print("lake update (кэш Mathlib)…", flush=True); u = sh("lake update")
     if u.returncode: rep.append("lake update упал:\n" + u.stderr[-2000:]); return finish(rep, name)
+    # версии пакетов должны совпасть с манифестом автора
+    ours = {p["name"].strip("«»"): p["rev"] for p in json.load(open(os.path.join(work, "lake-manifest.json")))["packages"]}
+    theirs = {p["name"].strip("«»"): p["rev"] for p in man["packages"]}
+    diff = [f"{k}: у нас {v[:10]}, у автора {theirs[k][:10]}" for k, v in ours.items() if k in theirs and theirs[k] != v]
+    rep.append(f"Версии пакетов совпадают с манифестом автора: {'да' if not diff else 'НЕТ'}" + "".join(f"\n  - {d}" for d in diff))
+    for n, _, _ in extra:  # патчи совместимости автора
+        pf = os.path.join(leanroot, "patches", f"{n}-lean4341.patch")
+        if os.path.exists(pf):
+            r = subprocess.run(["git", "-C", os.path.join(work, ".lake", "packages", n), "apply", pf], capture_output=True, text=True)
+            rep.append(f"Патч {os.path.basename(pf)}: {'применён' if r.returncode == 0 else 'НЕ применён: ' + r.stderr[:200]}")
     print(f"сборка {len(own)} файлов…", flush=True)
     b = sh(f"lake build {cfg['solution_module']} {cfg['challenge_module']}")
     errs = [l for l in (b.stdout + b.stderr).splitlines() if l.startswith("error")]
