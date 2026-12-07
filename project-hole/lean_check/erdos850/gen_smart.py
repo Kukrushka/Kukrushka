@@ -12,6 +12,7 @@ import sys, math
 
 N = int(float(sys.argv[1])); C = int(float(sys.argv[2])); OUT = sys.argv[3]
 sys.setrecursionlimit(1_000_000)
+sys.set_int_max_str_digits(0)
 L = N + 2
 Rb = 2
 while Rb ** 3 < 2 * L or Rb ** 3 <= N + 4:
