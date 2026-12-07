@@ -87,7 +87,7 @@ theorem lcm3_gt {y a b c : ℕ} (hy : 1 ≤ y) (ha : a ∣ y) (hb : b ∣ y + 1)
   -- (abc)^3 ≥ 8 y (y+1)(y+2) > (2y)^3
   have hcube : 2 * y < a * b * c := by
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have h3 : (a * b * c) * (a * b * c) * (a * b * c) ≤ (2 * y) * (2 * y) * (2 * y) :=
       Nat.mul_le_mul (Nat.mul_le_mul hle hle) hle
     have e : (a * b * c) * (a * b * c) * (a * b * c) = (a * a * a) * (b * b * b) * (c * c * c) := by
@@ -161,7 +161,8 @@ theorem sqf_bpOf {Rb D s : ℕ} (hD0 : 0 < D) (hDR : D < Rb * Rb * Rb)
   simp only [okDOf, Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq, Nat.blt_eq] at h
   unfold bpOf
   rcases h with h | ⟨hlo, hhi⟩
-  · simp only [h, Nat.beq_self_eq_true, cond_true]
+  · have hb : Nat.beq (s * s) D = true := by rw [h]; exact Nat.beq_refl D
+    rw [hb, Bool.cond_true]
     rw [Nat.squarefree_iff_prime_squarefree]
     intro p hp hpp
     have hs0 : 0 < s := by rcases Nat.eq_zero_or_pos s with h0 | h0 <;> [simp [h0] at h; exact h0] <;> omega
@@ -180,9 +181,9 @@ theorem sqf_bpOf {Rb D s : ℕ} (hD0 : 0 < D) (hDR : D < Rb * Rb * Rb)
       have := Nat.mul_le_mul_left (Rb * Rb) (show Rb ≤ Rb * Rb from Nat.le_mul_of_pos_left Rb hRb)
       exact this
     omega
-  · have hne : Nat.beq (s * s) D = false := by
-      rw [Nat.beq_eq_false_iff_ne]; omega
-    simp only [hne, cond_false]
+  · have hne : Nat.beq (s * s) D = false :=
+      Bool.eq_false_iff.mpr (fun h' => by rw [Nat.beq_eq] at h'; omega)
+    rw [hne, Bool.cond_false]
     rw [Nat.squarefree_iff_prime_squarefree]
     intro p hp hpp
     obtain ⟨m, hm⟩ := hpp
@@ -221,7 +222,7 @@ theorem okN_sound {Rb M R3 n : ℕ} (hM : Squarefree M) (hMc : ∀ q, q.Prime �
   have hr : ∀ q, q.Prime → q ∣ D → Rb ≤ q := by
     intro q hq hqD
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : q ∣ Nat.gcd D M := Nat.dvd_gcd hqD (hMc q hq hlt)
     rw [hDM] at h1
     exact hq.one_lt.ne' (Nat.dvd_one.mp h1)
@@ -230,7 +231,7 @@ theorem okN_sound {Rb M R3 n : ℕ} (hM : Squarefree M) (hMc : ∀ q, q.Prime �
     unfold bpOf
     cases hc : Nat.beq (isq D * isq D) D
     · simp
-    · simp only [cond_true]
+    · simp only [Bool.cond_true]
       rw [Nat.beq_eq] at hc
       exact ⟨isq D, hc.symm⟩
   have hcop : Nat.Coprime (Nat.gcd n M) (bpOf (isq D) D) := by
@@ -245,7 +246,7 @@ theorem okN_sound {Rb M R3 n : ℕ} (hM : Squarefree M) (hMc : ∀ q, q.Prime �
 /-- `okY` at y rules out a solution x < y. -/
 theorem no_sol_of_okY {Rb M R3 x y : ℕ} (hM : Squarefree M)
     (hMc : ∀ q, q.Prime → q < Rb → q ∣ M) (hR3 : R3 ≤ Rb * Rb * Rb)
-    (hxy : x < y) (hok : okY M R3 y = true)
+    (hx : 0 < x) (hxy : x < y) (hok : okY M R3 y = true)
     (h0 : x.primeFactors = y.primeFactors) (h1 : (x + 1).primeFactors = (y + 1).primeFactors)
     (h2 : (x + 2).primeFactors = (y + 2).primeFactors) : False := by
   simp only [okY, Bool.and_eq_true, Nat.ble_eq] at hok
@@ -276,7 +277,7 @@ def walk (Rb L : ℕ) (T : ℕ → ℕ → Bool) : List ℕ → ℕ → ℕ → 
   | p :: ps, v, r => bif Nat.ble Rb (r * p) || Nat.blt L (v * p) then T v r
       else walk Rb L T ps v r && pows (fun w => walk Rb L T ps w (r * p)) p L 64 (v * p)
 
-theorem pows_sound (f : ℕ → Bool) (p L : ℕ) :
+theorem pows_sound (f : ℕ → Bool) (p L : ℕ) (hp : 0 < p) :
     ∀ k w, pows f p L k w = true → ∀ e, e < k → w * p ^ e ≤ L → f (w * p ^ e) = true := by
   intro k
   induction k with
@@ -285,23 +286,18 @@ theorem pows_sound (f : ℕ → Bool) (p L : ℕ) :
     intro w h e he hle
     unfold pows at h
     cases hc : Nat.blt L w
-    · simp only [hc, cond_false, Bool.and_eq_true] at h
+    · simp only [hc, Bool.cond_false, Bool.and_eq_true] at h
       rcases e with _ | e
       · simpa using h.1
       · have := ih (w * p) h.2 e (by omega) (by rw [pow_succ] at hle; linarith [hle])
         rwa [mul_assoc, ← pow_succ'] at this
     · rw [Nat.blt_eq] at hc
       exfalso
-      have : w ≤ w * p ^ e := by
-        rcases Nat.eq_zero_or_pos p with h0 | h0
-        · rcases e with _ | e
-          · simp
-          · subst h0; simp at hle; omega
-        · exact Nat.le_mul_of_pos_right w (Nat.pos_pow_of_pos e h0)
+      have : w ≤ w * p ^ e := Nat.le_mul_of_pos_right w (pow_pos hp e)
       omega
 
 theorem walk_sound (Rb L : ℕ) (T : ℕ → ℕ → Bool) (hL : L < 2 ^ 64) :
-    ∀ (l : List ℕ), l.Chain' (· < ·) → (∀ p ∈ l, p.Prime) → ∀ v r, 0 < v → 0 < r →
+    ∀ (l : List ℕ), l.IsChain (· < ·) → (∀ p ∈ l, p.Prime) → ∀ v r, 0 < v → 0 < r →
       walk Rb L T l v r = true →
       ∀ m, 0 < m → (∀ q ∈ m.primeFactors, q ∈ l) → v * m ≤ L → r * rad m < Rb →
         T (v * m) (r * rad m) = true := by
@@ -319,9 +315,9 @@ theorem walk_sound (Rb L : ℕ) (T : ℕ → ℕ → Bool) (hL : L < 2 ^ 64) :
   | cons p ps ih =>
     intro hch hpr v r hv hr h m hm hq hvm hrm
     have hpp : p.Prime := hpr p (by simp)
-    have hpw : List.Pairwise (· < ·) (p :: ps) := List.chain'_iff_pairwise.mp hch
-    have hlt : ∀ q ∈ ps, p < q := List.rel_of_pairwise_cons hpw
-    have hch' : ps.Chain' (· < ·) := hch.tail
+    have hpw : List.Pairwise (· < ·) (p :: ps) := List.isChain_iff_pairwise.mp hch
+    have hlt : ∀ q ∈ ps, p < q := fun q hq => List.rel_of_pairwise_cons hpw hq
+    have hch' : ps.IsChain (· < ·) := hch.tail
     have hpr' : ∀ q ∈ ps, q.Prime := fun q hq => hpr q (by simp [hq])
     -- m = p^e * m' with p ∤ m'
     set e := m.factorization p with he
@@ -343,8 +339,7 @@ theorem walk_sound (Rb L : ℕ) (T : ℕ → ℕ → Bool) (hL : L < 2 ^ 64) :
     have hradm : rad m = rad (p ^ e) * rad m' := by rw [← hmd, rad_mul_coprime hcop]
     unfold walk at h
     cases hc : (Nat.ble Rb (r * p) || Nat.blt L (v * p))
-    · simp only [hc, cond_false, Bool.and_eq_true] at h
-      simp only [Bool.or_eq_false_iff, Nat.ble_eq_false, Nat.blt_eq_false] at hc
+    · simp only [hc, Bool.cond_false, Bool.and_eq_true] at h
       rcases Nat.eq_zero_or_pos e with he0 | he0
       · -- p does not divide m
         have hmm : m' = m := by rw [← hmd, he0, pow_zero, one_mul]
@@ -364,14 +359,14 @@ theorem walk_sound (Rb L : ℕ) (T : ℕ → ℕ → Bool) (hL : L < 2 ^ 64) :
         have hle : v * p * p ^ (e - 1) ≤ L := by
           rw [hw]
           exact le_trans (Nat.mul_le_mul_left v (Nat.le_of_dvd hm ⟨m', hmd.symm⟩)) hvm
-        have hf := pows_sound _ p L 64 (v * p) h.2 (e - 1) heL hle
+        have hf := pows_sound _ p L hpp.pos 64 (v * p) h.2 (e - 1) heL hle
         rw [hw] at hf
-        have := ih hch' hpr' (v * p ^ e) (r * p) (Nat.mul_pos hv (Nat.pos_pow_of_pos e hpp.pos))
+        have := ih hch' hpr' (v * p ^ e) (r * p) (Nat.mul_pos hv (pow_pos hpp.pos e))
           (Nat.mul_pos hr hpp.pos) hf m' hm'0 hq'
           (by rw [mul_assoc, hmd]; exact hvm)
           (by rw [hradm, hrp] at hrm; rw [mul_assoc]; exact hrm)
         rwa [mul_assoc, hmd, mul_assoc, ← hrp, ← hradm] at this
-    · simp only [hc, cond_true] at h
+    · simp only [hc, Bool.cond_true] at h
       simp only [Bool.or_eq_true, Nat.ble_eq, Nat.blt_eq] at hc
       -- every prime factor q of m has q ≥ p, so m = 1
       have hm1 : m = 1 := by
@@ -409,7 +404,7 @@ theorem noDiv_sound (q : ℕ) : ∀ k d, noDiv q k d = true →
     intro d h m hdm hmq
     unfold noDiv at h
     cases hc : Nat.blt q (d * d)
-    · simp only [hc, cond_false, Bool.and_eq_true, Nat.blt_eq] at h
+    · simp only [hc, Bool.cond_false, Bool.and_eq_true, Nat.blt_eq] at h
       rcases Nat.eq_or_lt_of_le hdm with h1 | h1
       · subst h1; intro hd; have := Nat.mod_eq_zero_of_dvd hd; omega
       · exact ih (d + 1) h.2 m h1 hmq
@@ -437,8 +432,11 @@ theorem not_prime_of_hasDiv (q : ℕ) : ∀ k d, 2 ≤ d → hasDiv q k d = true
     intro d hd h hq
     unfold hasDiv at h
     cases hc : Nat.blt q (d * d)
-    · simp only [hc, cond_false, Bool.or_eq_true, Nat.beq_eq] at h
-      simp only [Nat.blt_eq_false] at hc
+    · simp only [hc, Bool.cond_false, Bool.or_eq_true, Nat.beq_eq] at h
+      have hc : d * d ≤ q := by
+        by_contra h'
+        have h'' : Nat.blt q (d * d) = true := by rw [Nat.blt_eq]; omega
+        rw [h''] at hc; exact Bool.noConfusion hc
       rcases h with h | h
       · have hdq : d ∣ q := Nat.dvd_of_mod_eq_zero h
         rcases hq.eq_one_or_self_of_dvd d hdq with h1 | h1
@@ -477,11 +475,11 @@ theorem cover_sound : ∀ k (l : List ℕ) q, cover l q k = true →
       · exact ih [] (q + 1) h.2 m h3 (by omega) hm
     · unfold cover at h
       cases hc : Nat.beq p q
-      · simp only [hc, cond_false, Bool.and_eq_true] at h
+      · simp only [hc, Bool.cond_false, Bool.and_eq_true] at h
         rcases Nat.eq_or_lt_of_le h1 with h3 | h3
         · subst h3; exact absurd hm (not_prime_of_isComp h.1)
         · exact ih (p :: l) (q + 1) h.2 m h3 (by omega) hm
-      · simp only [hc, cond_true] at h
+      · simp only [hc, Bool.cond_true] at h
         rw [Nat.beq_eq] at hc
         rcases Nat.eq_or_lt_of_le h1 with h3 | h3
         · subst h3; subst hc; simp
@@ -505,7 +503,7 @@ theorem sqf_prod : ∀ l : List ℕ, List.Pairwise (· < ·) l → (∀ p ∈ l,
   | p :: l, hpw, hpr => by
     rw [List.prod_cons]
     have hp : p.Prime := hpr p (by simp)
-    have hlt : ∀ q ∈ l, p < q := List.rel_of_pairwise_cons hpw
+    have hlt : ∀ q ∈ l, p < q := fun q hq => List.rel_of_pairwise_cons hpw hq
     have ih := sqf_prod l hpw.of_cons (fun q hq => hpr q (by simp [hq]))
     refine Nat.squarefree_mul_iff.mpr ⟨?_, (Nat.prime_iff.mp hp).squarefree, ih⟩
     refine (Nat.Prime.coprime_iff_not_dvd hp).mpr (fun hd => ?_)
@@ -517,7 +515,7 @@ theorem sqf_prod : ∀ l : List ℕ, List.Pairwise (· < ·) l → (∀ p ∈ l,
 /-! ## The bounded theorem from the certificate -/
 
 theorem no_solution {Pl : List ℕ} {M Rb N : ℕ}
-    (hch : Pl.Chain' (· < ·)) (hpr : allPrime Pl = true) (hcov : cover Pl 0 Rb = true)
+    (hch : Pl.IsChain (· < ·)) (hpr : allPrime Pl = true) (hcov : cover Pl 0 Rb = true)
     (hMe : M = Pl.prod) (hR : 2 * (N + 2) ≤ Rb * Rb * Rb) (hL : N + 2 < 2 ^ 64)
     (hw : walk Rb (N + 2) (tst M (Rb * Rb * Rb)) Pl 1 1 = true)
     {x y : ℕ} (hxy : x < y) (hy : y ≤ N)
@@ -526,7 +524,7 @@ theorem no_solution {Pl : List ℕ} {M Rb N : ℕ}
   have hP := allPrime_sound Pl hpr
   have hC : ∀ q, q.Prime → q < Rb → q ∈ Pl := fun q hq hlt =>
     cover_sound Rb Pl 0 hcov q (Nat.zero_le _) (by omega) hq
-  have hM : Squarefree M := hMe ▸ sqf_prod Pl (List.chain'_iff_pairwise.mp hch) hP
+  have hM : Squarefree M := hMe ▸ sqf_prod Pl (List.isChain_iff_pairwise.mp hch) hP
   have hMc : ∀ q, q.Prime → q < Rb → q ∣ M := fun q hq hlt => hMe ▸ List.dvd_prod (hC q hq hlt)
   -- x = 0 forces y = 1, and then rad(1) ≠ rad(2)
   rcases Nat.eq_zero_or_pos x with rfl | hx0
@@ -544,7 +542,7 @@ theorem no_solution {Pl : List ℕ} {M Rb N : ℕ}
     set n := y + i with hn
     have hrad : rad n < Rb := by
       by_contra hge
-      push_neg at hge
+      push Not at hge
       have := Nat.mul_le_mul (Nat.mul_le_mul hge hge) hge
       omega
     have hq : ∀ q ∈ n.primeFactors, q ∈ Pl := fun q hqn =>
@@ -564,14 +562,14 @@ theorem no_solution {Pl : List ℕ} {M Rb N : ℕ}
         · rcases t2 with t2 | t2
           · omega
           · simpa [hn] using t2
-      exact no_sol_of_okY hM hMc le_rfl hxy hok h0 h1 h2
+      exact no_sol_of_okY hM hMc le_rfl hx0 hxy hok h0 h1 h2
   -- otherwise every radical is large: sieve lemma
   have r0 : 2 * y ≤ rad y * rad y * rad y := by
-    by_contra h; push_neg at h; exact cand 0 (by norm_num) (by simpa using h)
+    by_contra h; push Not at h; exact cand 0 (by norm_num) (by simpa using h)
   have r1 : 2 * (y + 1) ≤ rad (y + 1) * rad (y + 1) * rad (y + 1) := by
-    by_contra h; push_neg at h; exact cand 1 (by norm_num) h
+    by_contra h; push Not at h; exact cand 1 (by norm_num) h
   have r2 : 2 * (y + 2) ≤ rad (y + 2) * rad (y + 2) * rad (y + 2) := by
-    by_contra h; push_neg at h; exact cand 2 (by norm_num) h
+    by_contra h; push Not at h; exact cand 2 (by norm_num) h
   have hgt := lcm3_gt (by omega) (rad_dvd y) (rad_dvd (y + 1)) (rad_dvd (y + 2)) r0 r1 r2
   have e0 : rad y ∣ y - x := by simpa using rad_dvd_sub (i := 0) hxy (by simpa using h0)
   have e1 := rad_dvd_sub (i := 1) hxy h1
@@ -581,7 +579,7 @@ theorem no_solution {Pl : List ℕ} {M Rb N : ℕ}
   omega
 
 theorem bounded {Pl : List ℕ} {M Rb N : ℕ}
-    (hch : Pl.Chain' (· < ·)) (hpr : allPrime Pl = true) (hcov : cover Pl 0 Rb = true)
+    (hch : Pl.IsChain (· < ·)) (hpr : allPrime Pl = true) (hcov : cover Pl 0 Rb = true)
     (hMe : M = Pl.prod) (hR : 2 * (N + 2) ≤ Rb * Rb * Rb) (hL : N + 2 < 2 ^ 64)
     (hw : walk Rb (N + 2) (tst M (Rb * Rb * Rb)) Pl 1 1 = true)
     (x y : ℕ) (hxy : x ≠ y) (hx : x ≤ N) (hy : y ≤ N) :
