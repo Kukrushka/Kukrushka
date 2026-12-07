@@ -12,12 +12,11 @@
 Теорема `OAI.Geometry.Hirsch.graph_diameter_beats_polynomials`: формулировка задания СОВПАДАЕТ (defeq); аксиомы ['propext', 'Classical.choice', 'Quot.sound']; лишние: нет
 Теорема `OAI.Geometry.Hirsch.not_polynomialHirsch`: формулировка задания СОВПАДАЕТ (defeq); аксиомы ['propext', 'Classical.choice', 'Quot.sound']; лишние: нет
 Теорема `OAI.Geometry.Hirsch.theorem_1_2`: формулировка задания СОВПАДАЕТ (defeq); аксиомы ['propext', 'Classical.choice', 'Quot.sound']; лишние: нет
-Все объявления задания против решения (как Comparator): не выполнено
-Контрольный файл упал:
-error: LabCheck/Check.lean:29:16: failed to synthesize instance of type class
-error: LabCheck/Check.lean:46:36: failed to synthesize instance of type class
-error: LabCheck/Check.lean:211:0: elaboration function for `«command#lab_compare_all»` has not been implemented
-error: build failed
+Все объявления задания против решения (как Comparator): совпало 112, расхождений 0
 Повторная проверка ядром (leanchecker): 159/159 модулей OK
 
 Не покрыто: песочница Comparator (landrun), доверие к кэшу Mathlib, соответствие формулировки смыслу задачи.
+
+Отрицательный контроль (вручную, 7 дек 2026): в копии задания `dim face ≤ moves` заменено на `<` в определении графа —
+сравнение всех объявлений нашло 3 расхождения (`graph` и два его вспомогательных доказательства), а сравнение одних теорем
+по-прежнему показывало «совпадает». Значит, проверка всех объявлений действительно нужна и работает.

@@ -139,6 +139,13 @@
    "проверка": "python3 lab/lab.py lean <клон openai/math> ComparatorChallenges/SmoothPoincare.json"
   },
   {
+   "id": "hirsch_lean",
+   "файлы": [],
+   "статус": "проверено",
+   "итог": "results/lean_Hirsch.md",
+   "проверка": "python3 lab/lab.py lean <клон openai/math> ComparatorChallenges/Hirsch.json"
+  },
+  {
    "id": "riemann_backtest",
    "файлы": [
     "data/riemann/prereg.json",
