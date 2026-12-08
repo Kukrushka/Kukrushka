@@ -11,6 +11,7 @@ usage: gen_census.py N COST_LIMIT census.txt out.lean [K]   (census.txt: lines `
 import sys, math
 
 N = int(float(sys.argv[1])); C = int(float(sys.argv[2])); CENSUS = sys.argv[3]; OUT = sys.argv[4]
+PAIRS = sys.argv[5] if len(sys.argv) > 5 else None
 sys.setrecursionlimit(1_000_000)
 sys.set_int_max_str_digits(0)
 L = N + 1
@@ -84,17 +85,24 @@ if top is None:
     top = leaf_W(0, 1, 1)
 
 M = math.prod(P)
-lib = "import CensusLib\n\nnamespace Erdos850Smart\n\n"
-K = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+lib = ("import PairsLib\n" if PAIRS else "import CensusLib\n") + "\nnamespace Erdos850Smart\n\n"
+K = int(sys.argv[6]) if len(sys.argv) > 6 else 0
 Ls = [int(l.split()[0]) for l in open(CENSUS) if l.strip() and l[0] != '#']
 assert all(1 <= y <= N for y in Ls)
+Ps = []
+if PAIRS:
+    for l in open(PAIRS):
+        w = l.split()
+        if len(w) == 3 and w[0] in ('kind1', 'kind2'):
+            x = int(w[1].split('=')[1]); y = int(w[2].split('=')[1])
+            if y <= N: Ps.append((int(w[0][-1]), x, y))
 inst = f"""/-! ## Instance: N = {N} (Rb = {Rb}, {len(P)} primes, cost limit {C}) -/
 
 def Pl : List ℕ := [{", ".join(map(str, P))}]
 def Ml : ℕ := {M}
 def Rbn : ℕ := {Rb}
 def LLn : ℕ := {L}
-def Lsn : List ℕ := [{", ".join(map(str, Ls))}]
+def Lsn : List ℕ := [{", ".join(map(str, Ls))}]\ndef Psn : List (ℕ × ℕ × ℕ) := [{", ".join(f'({k}, {x}, {y})' for k, x, y in Ps)}]
 def Tn : ℕ → ℕ → Bool := tstC Ml ({Rb} * {Rb} * {Rb}) Lsn
 
 def W (i v r : ℕ) : Bool := walk Rbn LLn Tn (Pl.drop i) v r
@@ -116,6 +124,23 @@ theorem PW_step (i p r k w : ℕ) (hc : Nat.blt LLn w = false)
   exact ⟨h1, h2⟩
 """
 body = chr(10).join(out)
+pairs_thm = f"""/-- Pairs: for x < y ≤ N the pairs of either kind are EXACTLY the listed ones. -/
+theorem pairs_exact_bound : ∀ x y : ℕ, 1 ≤ x → x < y → y ≤ {N} →
+    ((x.primeFactors = y.primeFactors ∧ (x + 1).primeFactors = (y + 1).primeFactors ↔ (1, x, y) ∈ Psn) ∧
+     (x.primeFactors = (y + 1).primeFactors ∧ (x + 1).primeFactors = y.primeFactors ↔ (2, x, y) ∈ Psn)) := by
+  obtain ⟨hMsq, hMc⟩ := M_facts (Pl := Pl) (M := Ml) (Rb := {Rb})
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  exact pairs_exact (Rb := {Rb}) (M := Ml) (R3 := {Rb} * {Rb} * {Rb}) (N := {N}) (Ls := Lsn) (Ps := Psn)
+    hMsq hMc le_rfl (by norm_num) (fun y h1 h2 h3 => census_bound y h1 h2 h3)
+    (by decide +kernel) (by decide +kernel)
+
+/-- negative controls: with an empty pair list the search at y = 8 must fail (pair (2, 8) exists),
+and a non-pair is rejected by the validity check. -/
+theorem neg_ctrl_pairs : okPairs Ml ({Rb} * {Rb} * {Rb}) [] 8 = false ∧
+    pairValid Ml ({Rb} * {Rb} * {Rb}) (1, 2, 9) = false := by
+  decide +kernel
+
+""" if PAIRS else ""
 tail = f"""
 theorem walk_all : walk Rbn LLn Tn Pl 1 1 = true := {top}
 
@@ -125,6 +150,8 @@ theorem census_bound : ∀ y : ℕ, 1 ≤ y → y ≤ {N} → rad y * rad (y + 1
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by norm_num) (by norm_num) walk_all h1 h2 h3
 
+{pairs_thm}
+
 /-- negative control: with an empty list the check must fail at y = 8 (8 is a census member). -/
 theorem neg_ctrl : okC Ml ({Rb} * {Rb} * {Rb}) [] 8 = false := by
   decide +kernel
@@ -132,6 +159,7 @@ theorem neg_ctrl : okC Ml ({Rb} * {Rb} * {Rb}) [] 8 = false := by
 end Erdos850Smart
 
 #print axioms Erdos850Smart.census_bound
+{'#print axioms Erdos850Smart.pairs_exact_bound' if PAIRS else ''}
 """
 if K == 0:
     open(OUT, "w", encoding="utf-8").write(lib + inst + "\n" + body + "\n" + tail)
