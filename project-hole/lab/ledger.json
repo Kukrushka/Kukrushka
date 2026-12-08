@@ -268,6 +268,26 @@
    "статус": "проверено",
    "итог": "results/benelux_kind2.md",
    "оговорка": "вычисление на C, не проверено Lean; до 10^15 новых пар нет (50 пар, все известные семейства и (75,1215), (2,3), (35,4374)); перепись до 10^14 побайтно совпала с прогоном 10^14"
+  },
+  {
+   "id": "pi_exponent_lean",
+   "файлы": [
+    "lab/lab.py",
+    "results/lean_PiExponent.md"
+   ],
+   "статус": "проверено",
+   "итог": "results/lean_PiExponent.md",
+   "оговорка": "доказательство OpenAI (μ(π) = 2), не наше; сборка, сверка формулировки, leanchecker 870/870; песочница Comparator не запускалась"
+  },
+  {
+   "id": "cookson_hills_lean",
+   "файлы": [
+    "lean_check/CooksonHills.lean",
+    "lean_check/CooksonHillsFull.lean"
+   ],
+   "статус": "проверено",
+   "итог": "results/cookson_hills.md",
+   "оговорка": "Lean-доказательство наше, математика известна (Math.SE 5151474), опирается на μ(π) = 2 OpenAI; в Formal Conjectures на 2026-12-08 помечено research open"
   }
  ]
 }
