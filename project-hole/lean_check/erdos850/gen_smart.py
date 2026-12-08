@@ -150,5 +150,5 @@ else:
             f"import {name}.Defs\n\nnamespace Erdos850Smart\n\n" + "\n".join(chunk) + "\n\nend Erdos850Smart\n")
     imports = "\n".join(f"import {p}" for p in parts)
     open(base + ".lean", "w", encoding="utf-8").write(
-        f"{imports}\n\nnamespace Erdos850Smart\n\n" + "\n".join(glue) + "\n" + tail)
+        f"{imports}\n\n-- thousands of glue theorems: elaborate them one by one, not one thread each\nset_option Elab.async false\n\nnamespace Erdos850Smart\n\n" + "\n".join(glue) + "\n" + tail)
 print(f"N={N} Rb={Rb} primes={len(P)} total_cost={total} leaves={stats['leaves']} glue={stats['glue']} candidates={stats['cand']}")

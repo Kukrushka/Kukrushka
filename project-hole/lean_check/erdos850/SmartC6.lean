@@ -3,6 +3,9 @@ import SmartC6.Part1
 import SmartC6.Part2
 import SmartC6.Part3
 
+-- thousands of glue theorems: elaborate them one by one, not one thread each
+set_option Elab.async false
+
 namespace Erdos850Smart
 
 theorem w3 : W 2 6 6 = true := W_cons 2 5 6 6 (by decide +kernel) rfl w1 w2

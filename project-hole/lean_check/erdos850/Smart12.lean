@@ -39,6 +39,9 @@ import Smart12.Part37
 import Smart12.Part38
 import Smart12.Part39
 
+-- thousands of glue theorems: elaborate them one by one, not one thread each
+set_option Elab.async false
+
 namespace Erdos850Smart
 
 theorem w3 : PW 2 5 6 55 58593750 = true := PW_step 2 5 6 54 58593750 rfl w1 w2
