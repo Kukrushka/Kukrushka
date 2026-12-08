@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что у нас есть</title>
+<meta name="claude:search" content="Одностраничная справка на русском о том, что сделано в проекте по проверке математических доказательств на Lean: подтверждённые чужие доказательства, собственные результаты, что не доказано и что ещё в работе. Простой текст и таблицы в духе служебной записки.">
+<style>
+/* VOICE plain memo. IDEA a one-page status sheet. PICTURE the two tables. COLOUR black on white, one dark blue. TYPE system sans. LAYOUT single column, tables stack on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--line:light-dark(#ccc,#444);--acc:light-dark(#0b3d91,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:24px max(5vw,16px) 56px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:34px 0 8px;color:var(--acc)}
+.lead{font-size:18px;margin:0 0 6px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.no{border-left:4px solid var(--acc);padding:6px 0 6px 12px;margin:10px 0}
+.small{font-size:14px;color:var(--mut)}
+@media(max-width:600px){thead{display:none}tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td:first-child{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Что у нас есть</h1>
+<p class="lead">Небольшой набор проверенных, воспроизводимых результатов и умение независимо проверять чужие математические доказательства. Открытий и призов у нас нет.</p>
+<p class="meta">Состояние на 8 декабря 2026. Всё, что здесь названо, записано с отчётами и контрольными суммами в репозитории проекта.</p>
+
+<h2>1. Чужие громкие доказательства, которые мы независимо проверили</h2>
+<p class="small">Мы собрали каждое доказательство у себя, сверили формулировку с официальной, проверили аксиомы и заново прогнали все модули ядром Lean. Это проверка того, что Lean принимает доказательство, а не оценка самой математики.</p>
+<table>
+<thead><tr><th>Заявление</th><th>Автор</th><th>Что мы получили</th></tr></thead>
+<tbody>
+<tr><td>Гипотеза Римана и GRH</td><td>Алпёге с Claude; сокращённая версия Sernau</td><td>собрано 9843 из 9843, формулировка совпала с <code>RiemannHypothesis</code>, аксиомы только стандартные, повтор ядром 794 из 794 модулей</td></tr>
+<tr><td>Показатель иррациональности π равен 2</td><td>OpenAI</td><td>повтор ядром 870 из 870, формулировка совпала с заданием</td></tr>
+<tr><td>Гладкая 4D-гипотеза Пуанкаре ложна</td><td>OpenAI</td><td>повтор ядром 2547 из 2547</td></tr>
+<tr><td>Гипотеза Хирша опровергнута</td><td>OpenAI</td><td>112 объявлений совпали, повтор ядром 159 из 159, отрицательный контроль сработал</td></tr>
+</tbody>
+</table>
+
+<h2>2. Наши собственные результаты</h2>
+<table>
+<thead><tr><th>Что</th><th>Итог</th></tr></thead>
+<tbody>
+<tr><td>Перепись пар Бенилюкса до 10¹⁵ (программа на C)</td><td>26 832 числа в переписи, новых пар нет; пары второго рода дальше 1,4·10¹² по найденным источникам раньше не искали</td></tr>
+<tr><td>Проверенная в Lean перепись пар</td><td>ядро Lean доказало, что пары обоих родов до 10⁵, 10⁶ и 10⁷ в точности такие, как в нашем списке (34 пары до 10⁷), аксиомы стандартные. На 10⁹ нужна мощная машина</td></tr>
+<tr><td>Общие теоремы в Lean</td><td>связь PQ ∣ x+y+1 для обоих родов и два бесконечных семейства пар доказаны для всех k</td></tr>
+<tr><td>Гипотеза Эрдёша №850 до 10¹²</td><td>граница проверена ядром Lean без доверия к программам, повтор по 44 модулям</td></tr>
+<tr><td>Независимая сверка</td><td>наши числа совпали с OEIS A216323 (258 троек до 10⁷), с данными ABC@home (первые 15 троек и рекорды) и с независимым разложением на множители (17 639 записей, расхождений нет)</td></tr>
+</tbody>
+</table>
+
+<h2>3. Проверка чужих исследовательских проектов</h2>
+<ul>
+<li>В одном проекте заявленное «преимущество обучения 10,5%» воспроизвелось простой известной формулой без обучения (2,486% против 2,479%). Это поймали аудитом до того, как вывод стал публичным.</li>
+<li>В другом проекте до анализа зафиксированы правила и нулевые модели, найдены две ошибки (неверное распределение расстояний и потеря точности на числах порядка 10¹⁵).</li>
+</ul>
+
+<h2>4. Инструменты</h2>
+<ul>
+<li>Скрипт проверки чужих Lean-доказательств с ведением реестра.</li>
+<li>Страница-трекер ИИ-заявлений: что заявлено, что мы проверили, что осталось.</li>
+<li>Очередь тяжёлых задач для мощной машины с готовыми командами.</li>
+</ul>
+
+<h2>5. Чего у нас нет</h2>
+<div class="no">
+<ul>
+<li>Нет нового открытия: почти всё «новое» оказывалось уже известным (например, список всех соседних abc-троек до 10¹⁸ давно опубликован).</li>
+<li>Нет денег или приза: платных задач, которые мы закрываем, не нашлось.</li>
+<li>Нет оценки самой математики чужих доказательств, только проверки Lean.</li>
+<li>Официальный инструмент Comparator не запускался (его установка не разрешена).</li>
+</ul>
+</div>
+
+<h2>6. Ещё в работе</h2>
+<ul>
+<li>Проверка доказательства для подсолнухов (задача Эрдёша №20, приз $1000): сборка идёт, результата пока нет.</li>
+<li>Lean-перепись до 10⁹ и расширение границы Эрдёша №850: ждут мощной машины.</li>
+<li>Второй проект: ждёт заморозки кода и тяжёлых прогонов.</li>
+</ul>
+
+<p class="small">Наружу ничего не отправлено (OEIS, Formal Conjectures): это только по решению владельца. Новизну мы не заявляем без проверки литературы.</p>
+</main>
+</body>
+</html>
