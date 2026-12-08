@@ -62,7 +62,7 @@ def gen_W(i, v, r):
     if n1 is None: n1 = leaf_PW(i, p, r, 64, v * p)
     if n2 is None: n2 = leaf_W(i + 1, v, r)
     n = name(); stats["glue"] += 1
-    out.append(f"theorem {n} : W {i} {v} {r} = true := W_cons {i} {p} {v} {r} rfl rfl {n1} {n2}")
+    out.append(f"theorem {n} : W {i} {v} {r} = true := W_cons {i} {p} {v} {r} (by decide +kernel) rfl {n1} {n2}")
     return cost, n
 
 def gen_PW(i, p, r, k, w):
