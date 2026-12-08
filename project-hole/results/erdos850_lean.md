@@ -1,13 +1,20 @@
 # Erdős №850 (Erdős–Woods): bound checked by the Lean kernel
 
-## Update 2026-12-07 (evening): 10⁷ and 10¹⁰
+## Update 2026-12-08: 10⁷, 10¹⁰ and 10¹²
 
 | Bound | File | Method | Compile | Axioms | `leanchecker` replay |
 |---|---|---|---|---|---|
 | 2²⁰ | `Erdos850Bound.lean` | every y (below) | ok | standard 3 | passed |
 | 10⁷ | `Erdos850Bound7.lean` | every y, B = 3169 | 115 min | standard 3 | passed (exit 0, 142 min) |
-| **10¹⁰** | `Smart10.lean` + `Erdos850SmartLib.lean` | smart certificate | 47 min | standard 3 | passed (exit 0, 11 min) |
-| 10¹² | `Smart12.lean` + `Smart12/` (40 parts) | smart certificate | not built here: ~8 600 pieces, ~24 h on this 4-CPU box; built on 16 GB it ran out of memory as one file | — | — |
+| 10¹⁰ | `Smart10.lean` + `Erdos850SmartLib.lean` | smart certificate | 47 min | standard 3 | passed (exit 0, 11 min); the library module replayed separately 2026-12-08, exit 0 |
+| **10¹²** | `Smart12.lean` + `Smart12P/` (Defs + 40 parts) | smart certificate, 8 645 kernel pieces | ~1.5 h with `lake` (parts in parallel; glue 5 min) | standard 3 | passed: all 43 modules replayed one by one, every one exit 0 (96 min in total) |
+
+**10¹² details.** Rb = 12 600, 1 504 primes. As one file it ran out of memory (16 GB), so `gen_smart.py … 40` splits the
+8 645 `decide +kernel` leaves into 40 modules that build in parallel; `Smart12.lean` imports them and holds the glue
+and the final theorem. `leanchecker` replays only the declarations of the module it is given (imports are trusted),
+so each of `Erdos850SmartLib`, `Smart12P.Defs`, `Smart12P.Part0…39` and `Smart12` was replayed on its own.
+*Pitfall found on the way:* `leanchecker X` replays every module whose name starts with X, concurrently; with the parts
+in a folder `Smart12/` that meant 42 modules at once and an out-of-memory kill, so the folder is now `Smart12P/`.
 
 **The smart certificate** (`Erdos850SmartLib.lean`, a general proof, no `sorry`):
 

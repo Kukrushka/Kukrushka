@@ -35,15 +35,24 @@ on success; anything with `sorryAx` or an `error:` line is a failure.
 | bound 10^7, brute force | `lake build Erdos850Bound7` | ~2 h |
 | smart library | `lake build Erdos850SmartLib` | ~20 min |
 | bound 10^10, smart certificate | `lake build Smart10` | see results/erdos850_lean.md |
-| bound 10^12, smart certificate | first `python3 gen_smart.py 1e12 20000 Smart12.lean`, then `lake build Smart12` | hours |
+| bound 10^12, smart certificate | `lake build Smart12` (already generated and committed: `Smart12.lean` + `Smart12P/`, 42 modules; `-j` uses all cores) | ~1.5 h here; peak ~7 GB per module |
 
 Independent replay (re-checks every declaration of the compiled file from scratch, without trusting
 the elaborator):
 
 ```bash
 lake env leanchecker Erdos850Bound7      # exit code 0 = passed
+lake env leanchecker Erdos850SmartLib    # the library that Smart10 and Smart12 import
 lake env leanchecker Smart10
+# 10^12: one module at a time (each needs ~6.5 GB). Do NOT run `leanchecker Smart12P` or a bare
+# prefix: leanchecker replays every module whose name starts with the given name, all at once.
+for m in Smart12P.Defs $(seq -f 'Smart12P.Part%g' 0 39) Smart12; do
+  lake env leanchecker $m > /dev/null; echo "$m exit $?"
+done
 ```
+
+`leanchecker` replays only the declarations of the named module; its imports are trusted, which is
+why every module is named in turn (Mathlib itself is not replayed).
 
 ## 2. Benelux pair search (C, no Lean needed)
 
@@ -51,7 +60,8 @@ Needs only a C compiler (`xcode-select --install` on Mac; `gcc` on GX10) and pyt
 
 ```bash
 ./run_benelux.sh 1.4e12 8     # ~1 min on 8 cores; must print the 20 kind-1 + 22 kind-2 known pairs
-./run_benelux.sh 1e14 16      # our run; compare out/all.pairs.txt with the committed result
+./run_benelux.sh 1e14 16      # compare out/all.pairs.txt with results/benelux_1e14/pairs.txt
+./run_benelux.sh 1e15 20      # our largest run (3 h on 3 cores here); compare with results/benelux_1e15/
 ./run_benelux.sh 1e16 20      # new territory for kind 2 (GX10: all 20 cores)
 ```
 
