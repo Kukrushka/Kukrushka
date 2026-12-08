@@ -73,3 +73,8 @@ Any pair **not** of the forms below would be new:
 - kind 2: x = 2^k + 1, y = 2^k(2^k + 2), plus the sporadic (35, 4374).
 
 Send me `out/all.out` and `out/all.pairs.txt` and I will compare them.
+
+## Disk tip for big `lake build` runs (found 2026-12-08)
+`.lake/build/ir/**/*.setup.json` are per-module inputs for the `lean` call (6–7 MB each, ~31 GB for a 7000-module closure) and carry no trace
+of their own. Once a module's `.olean` exists they can be deleted without a rebuild:
+`find .lake/build/ir -name '*.setup.json' -mmin +15 -delete` (only for modules already built; not while that module is compiling).
