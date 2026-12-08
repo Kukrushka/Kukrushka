@@ -288,6 +288,17 @@
    "статус": "проверено",
    "итог": "results/cookson_hills.md",
    "оговорка": "Lean-доказательство наше, математика известна (Math.SE 5151474), опирается на μ(π) = 2 OpenAI; в Formal Conjectures на 2026-12-08 помечено research open"
+  },
+  {
+   "id": "grh_lean",
+   "файлы": [
+    "results/lean_GRH.md",
+    "results/grh_replay/replay.log",
+    "results/grh_replay/axioms.out"
+   ],
+   "статус": "проверено",
+   "итог": "results/lean_GRH.md",
+   "оговорка": "доказательство не наше (Алпёге; компактная редакция Sernau, Anthropic и Claude), lsernau/grh-lean grh-compact 72fead10; сборка 9843/9843, аксиомы стандартные, тип = RiemannHypothesis из Mathlib, leanchecker 794/794; Comparator не запускался, Mathlib из кэша; внешняя проверка уже была (mrubinst.github.io)"
   }
  ]
 }

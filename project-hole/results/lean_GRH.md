@@ -16,7 +16,7 @@ Lean-текст написан Claude; это сокращённая перер�
 | Тип `riemannHypothesis` | ровно `RiemannHypothesis` из Mathlib: `∀ s, riemannZeta s = 0 → (¬∃ n, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1/2`; `riemannZeta = HurwitzZeta.hurwitzZetaEven 0` (Mathlib) |
 | Формулировки остальных четырёх | в `src/Statements.lean`, который импортирует только Mathlib; `Challenge.lean` (задание для Comparator) импортирует тот же файл и даёт те же имена |
 | Поиск трюков мимо ядра | нет `sorry`, `native_decide`, `implemented_by`, `axiom`, `unsafe`, `addDecl`, `extern`, `debug.skipKernelTC`; совпадения «Kernel» — это математические имена (`Kernel.raises`), не мета-код |
-| Повтор ядром (`leanchecker`) по всем 794 модулям проекта, по одному | идёт (запущен 2026-12-08) |
+| Повтор ядром (`leanchecker`) по всем 794 модулям проекта, по одному | **794/794 модулей, каждый exit 0** (включая `Statements` и `Main`), сверено со списком файлов `src`; 108 мин; журнал `results/grh_replay/replay.log` |
 
 Пять теорем (`src/Main.lean`):
 - `riemannHypothesis : RiemannHypothesis` — гипотеза Римана в формулировке Mathlib;
