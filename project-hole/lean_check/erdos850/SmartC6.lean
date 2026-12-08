@@ -1,7 +1,7 @@
-import SmartC6.Part0
-import SmartC6.Part1
-import SmartC6.Part2
-import SmartC6.Part3
+import SmartC6P.Part0
+import SmartC6P.Part1
+import SmartC6P.Part2
+import SmartC6P.Part3
 
 -- thousands of glue theorems: elaborate them one by one, not one thread each
 set_option Elab.async false

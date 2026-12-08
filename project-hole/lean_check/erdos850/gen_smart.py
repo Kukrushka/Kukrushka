@@ -7,8 +7,8 @@ cost, glued by `W_cons` / `PW_step` lemmas.  The Python walk mirrors the Lean `w
 if it did not, the generated proof would simply fail to check.
 
 usage: gen_smart.py N COST_LIMIT out.lean            (one file)
-       gen_smart.py N COST_LIMIT Dir/Name.lean K       (K leaf modules Name/Part*.lean that build in
-                                                        parallel, Name/Defs.lean, and Name.lean)
+       gen_smart.py N COST_LIMIT Dir/Name.lean K       (K leaf modules NameP/Part*.lean that build in
+                                                        parallel, NameP/Defs.lean, and Name.lean)
 """
 import sys, math
 
@@ -136,7 +136,10 @@ if K == 0:
     open(OUT, "w", encoding="utf-8").write(lib + inst + "\n" + body + "\n" + tail)
 else:
     import os
-    base = OUT[:-5] if OUT.endswith(".lean") else OUT
+    main = OUT[:-5] if OUT.endswith(".lean") else OUT
+    # parts live in NameP/, not Name/: `leanchecker Name` replays every module whose name starts
+    # with Name, so keeping the parts outside that prefix lets each module be replayed on its own
+    base = main + "P"
     name = os.path.basename(base); os.makedirs(base, exist_ok=True)
     leaves = [t for t in out if t.endswith("by decide +kernel")]
     glue = [t for t in out if not t.endswith("by decide +kernel")]
@@ -149,6 +152,6 @@ else:
         open(f"{base}/Part{j}.lean", "w", encoding="utf-8").write(
             f"import {name}.Defs\n\nnamespace Erdos850Smart\n\n" + "\n".join(chunk) + "\n\nend Erdos850Smart\n")
     imports = "\n".join(f"import {p}" for p in parts)
-    open(base + ".lean", "w", encoding="utf-8").write(
+    open(main + ".lean", "w", encoding="utf-8").write(
         f"{imports}\n\n-- thousands of glue theorems: elaborate them one by one, not one thread each\nset_option Elab.async false\n\nnamespace Erdos850Smart\n\n" + "\n".join(glue) + "\n" + tail)
 print(f"N={N} Rb={Rb} primes={len(P)} total_cost={total} leaves={stats['leaves']} glue={stats['glue']} candidates={stats['cand']}")
