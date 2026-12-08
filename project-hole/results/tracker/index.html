@@ -1,0 +1,136 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.tk{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.tk-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0;text-wrap:balance}
+.tk-lead{margin:0;font-size:var(--cds-font-size-heading);max-width:62ch}
+.tk-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:var(--cds-gap-md)}
+.tk-fig{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tk-fig b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.tk-fig span{display:block;margin-top:var(--cds-gap-xs);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tk-strip{display:flex;height:22px;border-radius:var(--cds-radius);overflow:hidden;background:var(--cds-chart-grid);min-height:22px}
+.tk-strip i{display:block;height:100%}
+.tk-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin:var(--cds-gap-sm) 0 0;padding:0;list-style:none;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tk-legend li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.tk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.tk-wrap{overflow-x:auto}
+.tk-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.tk-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:8px 10px 8px 0;border-bottom:1px solid var(--color-border-line)}
+.tk-table td{vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--color-border-line)}
+.tk-claim{font-weight:var(--cds-font-weight-medium)}
+.tk-sub{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
+.tk-pill{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid currentColor}
+.tk-ok{color:var(--color-ok)}.tk-run{color:var(--color-warn)}.tk-no{color:var(--color-fg-muted)}
+.tk-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.tk-err{color:var(--color-bad)}
+@media(max-width:640px){.tk-table thead{display:none}.tk-table tr{display:grid;padding:10px 0;border-bottom:1px solid var(--color-border-line)}.tk-table td{border:0;padding:3px 0}}
+</style>
+<div class="tk">
+  <header id="top">
+    <h1 class="tk-title">Трекер ИИ-открытий в математике</h1>
+    <p class="tk-lead" id="lead">Заявлений в трекере: <b data-draw="total" data-source="total">—</b>. Мы сами независимо проверили <b data-draw="verified" data-source="counts" data-field="n" data-where="status=Проверено нами">—</b>, ещё <b data-draw="running" data-source="counts" data-field="n" data-where="status=Проверяется">—</b> проверяется сейчас.</p>
+  </header>
+
+  <section class="tk-figs" id="figures" aria-label="Итоги">
+    <div class="tk-fig"><b data-draw="f-verified" data-source="counts" data-field="n" data-where="status=Проверено нами">—</b><span>проверено нами: сборка, сверка формулировки, повтор ядром Lean</span></div>
+    <div class="tk-fig"><b data-draw="f-running" data-source="counts" data-field="n" data-where="status=Проверяется">—</b><span>проверяется сейчас</span></div>
+    <div class="tk-fig"><b data-draw="f-open" data-source="counts" data-field="n" data-where="status=Не проверено нами">—</b><span>заявлено, нами не проверено</span></div>
+  </section>
+
+  <section id="strip">
+    <h2>Доля заявлений по состоянию проверки</h2>
+    <div class="tk-strip" data-draw="strip" data-source="counts" role="img" aria-label="Доли заявлений: проверено, проверяется, не проверено"></div>
+    <ul class="tk-legend">
+      <li style="--c:var(--color-ok)">Проверено нами</li>
+      <li style="--c:var(--color-warn)">Проверяется</li>
+      <li style="--c:var(--cds-chart-muted)">Не проверено нами</li>
+    </ul>
+  </section>
+
+  <section id="claims">
+    <h2>Заявления и что именно проверено</h2>
+    <div class="tk-wrap">
+      <table class="tk-table" data-source="claims" data-row-key="id">
+        <thead><tr><th data-field="claim">Заявление</th><th data-field="status">Состояние</th><th data-field="our_check">Что проверили мы</th><th data-field="gap">Что не покрыто</th><th data-field="others">Другие проверки</th></tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="tk-note" id="how">«Проверено нами» значит: доказательство собрано на нашей машине, его формулировка сверена с официальной, аксиомы только стандартные, и каждый модуль заново проверен ядром Lean (leanchecker). Это не проверка самой математики по существу и не оценка новизны. Отчёты лежат в репозитории проекта, путь указан в каждой строке.</p>
+</div>
+<script>
+{
+  const ORDER = ['Проверено нами', 'Проверяется', 'Не проверено нами'];
+  const COLOR = {'Проверено нами': 'var(--color-ok)', 'Проверяется': 'var(--color-warn)', 'Не проверено нами': 'var(--cds-chart-muted)'};
+  const CLS = {'Проверено нами': 'tk-ok', 'Проверяется': 'tk-run', 'Не проверено нами': 'tk-no'};
+
+  dash.calc('counts', {
+    title: 'Заявлений по состоянию',
+    description: 'Число заявлений в каждом состоянии проверки.',
+    inputs: ['claims'],
+    fn: (claims) => ['Проверено нами', 'Проверяется', 'Не проверено нами'].map((status) => ({status, n: claims.filter((c) => c.status === status).length}))
+  });
+  dash.calc('total', {
+    title: 'Всего заявлений',
+    description: 'Число строк в трекере.',
+    inputs: ['claims'],
+    fn: (claims) => claims.length
+  });
+
+  const num = (name, src, status) => dash.draw(name, (el) => {
+    const d = dash.data(src);
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    if (status === undefined) { el.textContent = String(d.data); return; }
+    const r = d.data.find((x) => x.status === status);
+    el.textContent = r ? String(r.n) : '0';
+  });
+  num('total', 'total');
+  num('verified', 'counts', 'Проверено нами');
+  num('running', 'counts', 'Проверяется');
+  num('f-verified', 'counts', 'Проверено нами');
+  num('f-running', 'counts', 'Проверяется');
+  num('f-open', 'counts', 'Не проверено нами');
+
+  dash.draw('strip', (el) => {
+    const d = dash.data('counts');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const tot = d.data.reduce((s, r) => s + r.n, 0) || 1;
+    for (const r of d.data) {
+      if (!r.n) continue;
+      const i = document.createElement('i');
+      i.style.width = (100 * r.n / tot) + '%';
+      i.style.background = COLOR[r.status];
+      i.title = r.status + ': ' + r.n;
+      el.appendChild(i);
+    }
+  });
+
+  dash.draw('rows', (tb) => {
+    const d = dash.data('claims');
+    tb.replaceChildren();
+    if (d.status === 'error') {
+      const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.className = 'tk-err';
+      td.textContent = 'Не удалось загрузить список заявлений.'; return;
+    }
+    if (d.status !== 'ok') return;
+    const rows = [...d.data].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
+    for (const c of rows) {
+      const tr = tb.insertRow(); tr.dataset.key = c.id;
+      const t1 = tr.insertCell();
+      const s1 = document.createElement('span'); s1.className = 'tk-claim'; s1.textContent = c.claim; t1.appendChild(s1);
+      const s2 = document.createElement('span'); s2.className = 'tk-sub';
+      s2.textContent = [c.area, c.who, c.announced].filter(Boolean).join(' · '); t1.appendChild(s2);
+      if (c.report) { const s3 = document.createElement('span'); s3.className = 'tk-sub'; s3.textContent = c.report; t1.appendChild(s3); }
+      const t2 = tr.insertCell();
+      const p = document.createElement('span'); p.className = 'tk-pill ' + (CLS[c.status] || 'tk-no'); p.textContent = c.status; t2.appendChild(p);
+      if (c.checked_on) { const s = document.createElement('span'); s.className = 'tk-sub'; s.textContent = d3.utcFormat('%d.%m.%Y')(new Date(c.checked_on + 'T00:00:00Z')); t2.appendChild(s); }
+      tr.insertCell().textContent = c.our_check;
+      tr.insertCell().textContent = c.gap;
+      tr.insertCell().textContent = c.others;
+    }
+  });
+}
+</script>
