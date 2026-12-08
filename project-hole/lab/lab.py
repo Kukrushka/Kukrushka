@@ -207,9 +207,11 @@ def lean(repo, cfgpath, work=None):
     own, ext = lean_closure(leanroot, [cfg["solution_module"], cfg["challenge_module"]])
     rep.append(f"Замыкание импортов: {len(own)} файлов; внешние пакеты: {', '.join(ext)}")
     core = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Lake"}
-    reqs = re.findall(r'require\s+«?([\w\-]+)»?\s+from\s+git\s*\n?\s*"([^"]+)"\s*@\s*"([0-9a-f]+)"', open(os.path.join(leanroot, "lakefile.lean")).read())
-    extra = [(n, u, r) for n, u, r in reqs if n in set(ext) - core]
-    if set(ext) - core: rep.append(f"Нужны пакеты кроме Mathlib: {', '.join(sorted(set(ext) - core))}; подключаю напрямую: {', '.join(n for n, _, _ in extra) or 'нет'} (остальные — транзитивно)")
+    reqs = re.findall(r'require\s+«?([\w\-]+)»?\s+from\s+git\s*\n?\s*"([^"]+)"\s*@\s*"([0-9a-f]+)"(?:\s*/\s*"([^"]+)")?', open(os.path.join(leanroot, "lakefile.lean")).read())
+    norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())  # пакет `lemmata` импортируется как `Lemmata`; `fixed-point-theorems` как `FixedPointTheorems`
+    need = {norm(x) for x in set(ext) - core}
+    extra = [(n, u, r, sub) for n, u, r, sub in reqs if norm(n) in need]
+    if set(ext) - core: rep.append(f"Нужны пакеты кроме Mathlib: {', '.join(sorted(set(ext) - core))}; подключаю напрямую: {', '.join(e[0] for e in extra) or 'нет'} (остальные — транзитивно)")
     for m in own:
         f = m.replace(".", "/") + ".lean"; os.makedirs(os.path.join(work, os.path.dirname(f)), exist_ok=True)
         shutil.copy(os.path.join(leanroot, f), os.path.join(work, f))
@@ -218,7 +220,7 @@ def lean(repo, cfgpath, work=None):
     rev = next(p["rev"] for p in man["packages"] if p["name"] == "mathlib")
     libs = sorted({m.split(".")[0] for m in own})
     lf = ["import Lake", "open Lake DSL", "", "package LabCheck where", "  leanOptions := #[⟨`autoImplicit, false⟩]", "",
-          *(f'require «{n}» from git\n  "{u}" @ "{r}"' for n, u, r in extra),
+          *(f'require «{n}» from git\n  "{u}" @ "{r}"' + (f' / "{sub}"' if sub else '') for n, u, r, sub in extra),
           f'require mathlib from git\n  "https://github.com/leanprover-community/mathlib4.git" @ "{rev}"', ""]
     lf += [f"lean_lib {l} where globs := #[`{l}.+]" for l in libs] + ["lean_lib LabCheck where globs := #[`LabCheck.+]"]
     open(os.path.join(work, "lakefile.lean"), "w").write("\n".join(lf) + "\n")
@@ -248,17 +250,17 @@ def lean(repo, cfgpath, work=None):
     theirs = {p["name"].strip("«»"): p["rev"] for p in man["packages"]}
     diff = [f"{k}: у нас {v[:10]}, у автора {theirs[k][:10]}" for k, v in ours.items() if k in theirs and theirs[k] != v]
     rep.append(f"Версии пакетов совпадают с манифестом автора: {'да' if not diff else 'НЕТ'}" + "".join(f"\n  - {d}" for d in diff))
-    for n, _, _ in extra:  # патчи совместимости автора
+    for n, *_ in extra:  # патчи совместимости автора
         pf = os.path.join(leanroot, "patches", f"{n}-lean4341.patch")
         if os.path.exists(pf):
             r = subprocess.run(["git", "-C", os.path.join(work, ".lake", "packages", n), "apply", pf], capture_output=True, text=True)
             rep.append(f"Патч {os.path.basename(pf)}: {'применён' if r.returncode == 0 else 'НЕ применён: ' + r.stderr[:200]}")
     print(f"сборка {len(own)} файлов…", flush=True)
-    b = sh(f"lake build {cfg['solution_module']} {cfg['challenge_module']}")
+    b = sh(f"taskset -c 0-1 lake build {cfg['solution_module']} {cfg['challenge_module']}")
     errs = [l for l in (b.stdout + b.stderr).splitlines() if l.startswith("error")]
     rep.append(f"Сборка решения: {'УСПЕХ' if b.returncode == 0 else 'ОШИБКА'}" + "".join(f"\n  - {e}" for e in errs[:15]))
     if b.returncode: return finish(rep, name)
-    c = sh("lake build LabCheck.Check"); txt = c.stdout + c.stderr
+    c = sh("taskset -c 0-1 lake build LabCheck.Check"); txt = c.stdout + c.stderr
     for t in cfg["theorem_names"]:
         okt = f"LAB_OK LabCheck.{t}" in txt
         ax = re.search(rf"'{re.escape(t)}' depends on axioms: \[(.*?)\]", txt)
