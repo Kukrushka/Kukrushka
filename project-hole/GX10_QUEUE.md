@@ -26,5 +26,7 @@
 ## 6. Подсолнухи (если не закончится здесь)
 - `python3 lab/lab.py lean <openai/math> ComparatorChallenges/Sunflower.json --work <папка>` — идёт в облаке; на GX10 понадобится ≈ 30–40 ГБ диска и 24+ ГБ памяти (README OpenAI советует 24 ГБ для сборок такого размера).
 
+**Измерено 2026-12-10 в облаке (15 ГБ ОЗУ):** собрано 7270 из 7273 модулей; три модуля `OAI.Computability.BorderVNP.DiagonalCalendarGuardedRegisteredPacket`, `…DiagonalCalendarEarnedOriginalReportPoints`, `…DiagonalCalendarIssuedRowEmission` поодиночке доходят до ≈ 12,9 ГБ и убиваются по памяти (код 137, 11–27 минут). Остальные тяжёлые модули серии прошли. На GX10: `taskset`-ограничение не нужно, собрать эти три по одному, затем `lab.py` целиком (сравнение, аксиомы, leanchecker). 70 «опасных конструкций» в отчёте lab.py — слово `admit` в комментариях и обозначениях, не `sorry`/`axiom` (проверить grep'ом).
+
 ## 7. Кэш, который я удалил по ходу
 Рабочая папка сборки Эрдёша 850 (Mathlib + oleans) удалена ради места; результаты и код целы. Для повторных проверок её надо будет пересобрать (`lake build` в `lean_check/erdos850`).
