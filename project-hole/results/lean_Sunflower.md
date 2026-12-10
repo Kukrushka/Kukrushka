@@ -1,14 +1,9 @@
-> **Не итог проверки.** Этот файл записал первый, прерванный запуск lab.py 2026-12-08: в PATH не было `lake`.
-> Второй запуск остановлен вручную: сборка 7273 файлов не помещается на диск этой машины. Доказательство здесь не собиралось.
-> Список «опасных конструкций» ниже — ложные срабатывания на английское слово «admit» в комментариях.
-> Что сделано вместо этого: `results/erdos20_bridge.md`.
-
 # Lean-проверка: Sunflower
 
 Репозиторий: /home/user/openai/math @ `231fff3d84657fd4e36282e32c099d048bbe6b68`; задание `ComparatorChallenges/Sunflower.json`
 
 Замыкание импортов: 7273 файлов; внешние пакеты: FixedPointTheorems, Lean, Lemmata, Mathlib, Std
-Нужны пакеты кроме Mathlib: FixedPointTheorems, Lemmata; подключаю напрямую: нет (остальные — транзитивно)
+Нужны пакеты кроме Mathlib: FixedPointTheorems, Lemmata; подключаю напрямую: fixed-point-theorems, lemmata (остальные — транзитивно)
 Опасные конструкции (axiom/sorry/native_decide/…): 70
   - OAI.Computability.BorderVNP.BranchMixture:31: /-- Over a sufficiently large finite grid, the weighted equations admit exactly `h`
   - OAI.Computability.BorderVNP.BranchPoleRatio:44: /-- The graph equations admit exactly the ratios at points where the denominator is nonzero. -/
@@ -30,6 +25,18 @@
   - OAI.Computability.BorderVNP.DiagonalSignedDemandPacket:32: local notation "admit" => Boundary.Good (S:=S) (start:=d+1)
   - OAI.Computability.BorderVNP.DiagonalSignedDemandPacket:51: (ready : admit 0 (Boundary.seedState S G d order pos copies table words)),
   - OAI.Computability.BorderVNP.DiagonalSignedDemandPacket:54: let bottom : Admissible admit 0 := ⟨_,ready⟩
-lake update упал:
-/bin/sh: 1: lake: not found
-
+Версии пакетов совпадают с манифестом автора: да
+Патч fixed-point-theorems-lean4341.patch: НЕ применён: error: patch failed: FixedPointTheorems/apply_cubical_sperner.lean:1
+error: FixedPointTheorems/apply_cubical_sperner.lean: patch does not apply
+error: patch failed: FixedPointTheorems/brouwer.lean:1
+e
+Патч lemmata-lean4341.patch: НЕ применён: error: patch failed: lean/Lemmata/FockCircuits/CrossingCircuit.lean:84
+error: lean/Lemmata/FockCircuits/CrossingCircuit.lean: patch does not apply
+error: patch failed: lean/Lemmata/FockCircuits/Dualit
+Сборка решения: ОШИБКА
+  - error: Lean exited with code 137
+  - error: Lean exited with code 137
+  - error: Lean exited with code 137
+  - error: Lean exited with code 137
+  - error: Lean exited with code 137
+  - error: build failed
